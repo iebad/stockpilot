@@ -3,26 +3,40 @@ const User = require("../models/user.model.js");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
+const authCheck = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select("-password");
+
+        if(!user) {
+            return res.status(404).json({ Error : "User Not Found" });
+        }
+
+        
+        res.status(200).json({ user })
+    } catch (error) {
+        console.error(error.message);
+        res.status(500).json({
+        success: false,
+        message: "Server Error"
+    });
+    }
+}
+
 const userRegister = async (req, res) => {
-    const { username, name, email, password } = req.body;
+    const { name, email, password } = req.body;
 
     try {
-        if(!username || !name || !email || !password) {
+        if(!name || !email || !password) {
             return res.status(404).json({ Error : "fill all the given fields"});
         }
-        const usernameExist = await User.findOne({username});
 
-        if(usernameExist) {
-            return res.status(404).json({ Message : "Username is Already Taken"});
-        }
-        const emailExist = await User.findOne({email});
+        const emailExist = await User.findOne({ email });
 
         if(emailExist) {
             return res.status(404).json({ Message : "Email Already Exist"});
         }
     
         const registerUser = await User.create({
-            username,
             name,
             email,
             password
@@ -45,9 +59,9 @@ const userRegister = async (req, res) => {
 };
 
 const userLogin = async (req, res) => { 
-    const {username, email, password} = req.body;
+    const { email, password} = req.body;
 
-    const user = await User.findOne({ username });
+    const user = await User.findOne({ email });
 
     if(!user) {
         return res.status(404).json({ Message : "Invalid Credential"});
@@ -81,5 +95,6 @@ const userLogout = async (req, res) => {
 module.exports = {
     userRegister,
     userLogin,
-    userLogout
+    userLogout,
+    authCheck
 };

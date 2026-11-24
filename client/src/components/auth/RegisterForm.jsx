@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import api from '../../services/api'
+import { useNavigate } from 'react-router-dom';
 
 const RegisterForm = () => {
     const registerUser = async (e) => {
@@ -7,21 +8,21 @@ const RegisterForm = () => {
 
         setError("")
         try {
-            const response = await api.post("/register", {
+            const response = await api.post("/api/register", {
                 name : name,
-                username : username,
                 email : email,
                 password : password
             })
+        navigate("/owner")
         } catch (error) {
-            setError(error.response?.data?.message || "Something Went wrong. Please Try Again");
+            setError(error.response?.data?.message || "Email Already Exist");
         }
     }
 
     const [name, setName] = useState("");
-    const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const navigate = useNavigate();
 
     const [error, setError] = useState("")
 
@@ -72,28 +73,6 @@ const RegisterForm = () => {
                         }}
                     />
                 </div>
-                {/* Username Name */}
-                <div>
-                    <label
-                        htmlFor="name"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
-                    >
-                        Username
-                    </label>
-
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your username"
-                        autoComplete="username"
-                        required
-                        className={inputClass}
-                        onChange={(e) => {
-                            setUsername(e.target.value)
-                        }}
-                    />
-                </div>
 
                 {/* Email */}
                 <div>
@@ -117,6 +96,13 @@ const RegisterForm = () => {
                         }}
                     />
                 </div>
+
+
+                {error && (
+                    <p className="rounded-lg text-sm text-red-600">
+                        {error}
+                    </p>
+                )}
 
                 {/* Password */}
                 <div>
@@ -176,11 +162,6 @@ const RegisterForm = () => {
                     </label>
                 </div>
 
-                {error && (
-                    <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
-                        {error}
-                    </p>
-                )}
 
                 {/* Submit */}
                 <button
