@@ -1,0 +1,85 @@
+const express = require("express");
+const User = require("../models/user.model.js");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+
+const userRegister = async (req, res) => {
+    const { username, name, email, password } = req.body;
+
+    try {
+        if(!username || !name || !email || !password) {
+            return res.status(404).json({ Error : "fill all the given fields"});
+        }
+        const usernameExist = await User.findOne({username});
+
+        if(usernameExist) {
+            return res.status(404).json({ Message : "Username is Already Taken"});
+        }
+        const emailExist = await User.findOne({email});
+
+        if(emailExist) {
+            return res.status(404).json({ Message : "Email Already Exist"});
+        }
+    
+        const registerUser = await User.create({
+            username,
+            name,
+            email,
+            password
+        });
+
+        const token = jwt.sign(
+            {userId : registerUser._id},
+            process.env.JWT_SECRET
+        )
+
+        res.cookie("token", token, {
+            httpOnly : true,
+            maxAge : 1 * 24 * 60 * 60 * 1000
+        });
+    
+        return res.status(201).json({ Message : "User Created Successfully"});
+    } catch (error) {
+        console.error("Error", error.message);
+    }
+};
+
+const userLogin = async (req, res) => { 
+    const {username, email, password} = req.body;
+
+    const user = await User.findOne({ username });
+
+    if(!user) {
+        return res.status(404).json({ Message : "Invalid Credential"});
+    }
+
+    const comparePass = await bcrypt.compare(password, user.password);
+
+    if(!comparePass){
+        return res.status(404).json({ Message : "Invalid Credential"});
+    }
+
+        const token = jwt.sign(
+            {userId : user._id},
+            process.env.JWT_SECRET
+        )
+
+        res.cookie("token", token, {
+            httpOnly : true,
+            maxAge : 1 * 24 * 60 * 60 * 1000
+        });
+    
+
+    return res.status(200).json({ Message : "Login Successfully"});
+}
+
+const userLogout = async (req, res) => {
+    res.clearCookie("token", "");
+    return res.status(200).json({ Message : "Logout Successfully" })
+}
+
+module.exports = {
+    userRegister,
+    userLogin,
+    userLogout
+};
