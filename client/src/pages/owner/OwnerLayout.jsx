@@ -1,13 +1,29 @@
-import React from 'react'
-import OwnerDashboard from '../../components/owner/OwnerDashboard'
+import { Outlet } from "react-router-dom";
+import OwnerSidebar from "../../components/owner/OwnerSidebar";
+import OwnerNavbar from "../../components/owner/OwnerNavbar";
 
 const OwnerLayout = () => {
-  return (
-    <>
-    <div>OwnerLayout</div>
-     < OwnerDashboard />
-    </>
-  )
-}
+    return (
+        <div className="min-h-screen bg-[#F5F7F6] flex">
 
-export default OwnerLayout
+            {/* Sidebar */}
+            <OwnerSidebar />
+
+            {/* Main section */}
+            <div className="flex-1 min-w-0">
+
+                {/* Navbar */}
+                <OwnerNavbar />
+
+                {/* Page content */}
+                <main className="p-8">
+                    <Outlet />
+                </main>
+
+            </div>
+
+        </div>
+    );
+};
+
+export default OwnerLayout;

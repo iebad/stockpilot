@@ -12,7 +12,7 @@ const RegisterForm = () => {
                 name : name,
                 email : email,
                 password : password
-            })
+            });
         navigate("/owner")
         } catch (error) {
             setError(error.response?.data?.message || "Email Already Exist");

@@ -22,6 +22,24 @@ const authCheck = async (req, res) => {
     }
 }
 
+const uploadProfilePicture = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select("-password");
+
+        if (!user) {
+            return res.status(404).json({ Error : "User Not Found"});
+        };
+
+        user.profilePicture(`/uploads/profiles/${req.file.filename}`);
+
+        await user.save();
+
+        res.status(200).json({ Message : "Profile Picture Updated Successfully" });
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
 const userRegister = async (req, res) => {
     const { name, email, password } = req.body;
 
@@ -96,5 +114,6 @@ module.exports = {
     userRegister,
     userLogin,
     userLogout,
-    authCheck
+    authCheck,
+    uploadProfilePicture
 };

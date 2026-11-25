@@ -19,6 +19,10 @@ const userSchema = mongoose.Schema({
         type : String,
         enum : ["admin" ,"owner", "staff"],
         default : "owner"
+    },
+    profilePicture : {
+        type : String,
+        default : ""
     }
 }, {timestamps: true} );
 

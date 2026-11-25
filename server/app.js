@@ -4,6 +4,7 @@ const authRouter = require('./src/routes/auth.route');
 const app = express();
 const cookieParser = require("cookie-parser");
 
+app.use("/uploads", express.static("uploads"));
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended : false}));
