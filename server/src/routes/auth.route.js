@@ -8,6 +8,6 @@ router.post("/register", userRegister);
 router.post("/login", userLogin);
 router.post("/logout", userLogout);
 router.get("/auth/me", authMiddleware, authCheck);
-router.put("profile-picture", authMiddleware, upload.single("ProfilePicture") , uploadProfilePicture)
+router.put("/profile-picture", authMiddleware, upload.single("ProfilePicture") , uploadProfilePicture)
 
 module.exports = router;

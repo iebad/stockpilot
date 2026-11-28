@@ -10,6 +10,7 @@ import ProtectedRoute from './components/auth/ProtectedRoute'
 import OwnerLayout from './pages/owner/OwnerLayout'
 import OwnerDashboard from './components/owner/OwnerDashboard'
 import PublicLayout from './pages/public/PublicLayout'
+import OwnerProfile from './components/owner/OwnerProfile'
 
 const App = () => {
   return (
@@ -28,6 +29,7 @@ const App = () => {
 
         <Route path='/owner' element={<ProtectedRoute><OwnerLayout /></ProtectedRoute>} >
             <Route path='dashboard' element={ < OwnerDashboard />} />
+            <Route path='profile' element={< OwnerProfile />} />
         </Route>
      </Routes>
     </>

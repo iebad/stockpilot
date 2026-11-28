@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
+import api from "../../services/api";
 
 const navigation = [
     { name: "Dashboard", path: "/owner/dashboard", icon: "▦" },
@@ -11,6 +13,26 @@ const navigation = [
 
 
 const OwnerSidebar = () => {
+
+        const [profilePicture, setprofilePicture] = useState(null);
+
+        useEffect(() => {
+            const getProfilePicture = async () => {
+                try {
+                    const response = await api.get("/api/auth/me");
+                    
+                    setprofilePicture(response.data.user.profilePicture);
+                } catch (error) {
+                    console.error(error.message);
+                }
+            }
+        
+          return () => {
+            getProfilePicture()
+          }
+        })
+        
+
   return (
     <>
             <aside className="w-64 min-h-screen bg-[#102D2A] text-white flex flex-col">
@@ -73,7 +95,9 @@ const OwnerSidebar = () => {
                 {/* Business profile */}
                 <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold">
-                        S
+                        {profilePicture &&
+                        <img className="w-full h-full object-cover rounded-full" src={`${api.defaults.baseURL}${profilePicture}`} alt="" />
+                        }
                     </div>
 
                     <div>

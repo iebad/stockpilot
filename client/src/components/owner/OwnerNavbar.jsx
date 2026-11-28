@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import api from "../../services/api";
 
 const pageTitles = {
     "/owner/dashboard": "Dashboard",
@@ -8,11 +10,24 @@ const pageTitles = {
     "/owner/analytics": "Analytics",
     "/owner/settings": "Settings",
 };
-
 const OwnerNavbar = () => {
     const location = useLocation();
+    const [profilePicture, setProfilePicture] = useState("");
 
     const currentTitle = pageTitles[location.pathname] || "Dashboard";
+
+    useEffect(() => {
+        const loadProfilePicture = async () => {
+            try {
+                const response = await api.get("/api/auth/me");
+                setProfilePicture(response.data.user.profilePicture || "");
+            } catch (error) {
+                console.error("Failed to load profile picture:", error);
+            }
+        };
+
+        loadProfilePicture();
+    }, []);
 
     return (
         <header className="h-20 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
@@ -42,7 +57,13 @@ const OwnerNavbar = () => {
                 <div className="flex items-center gap-3 cursor-pointer">
 
                     <div className="w-10 h-10 rounded-full bg-[#D9F5E9] text-[#145C48] flex items-center justify-center font-semibold">
-                        E
+                        {profilePicture &&
+                            <img
+                                className="w-full h-full rounded-full object-cover"
+                                src={`${api.defaults.baseURL}${profilePicture}`}
+                                alt="Profile"
+                            />
+                        }
                     </div>
 
                     <div className="hidden sm:block">
