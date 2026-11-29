@@ -5,7 +5,6 @@ import api from "../../services/api";
 const navigation = [
     { name: "Dashboard", path: "/owner/dashboard", icon: "▦" },
     { name: "Products", path: "/owner/products", icon: "□" },
-    { name: "Inventory", path: "/owner/inventory", icon: "▤" },
     { name: "Sales", path: "/owner/sales", icon: "↗" },
     { name: "Analytics", path: "/owner/analytics", icon: "▥" },
     { name: "Profile", path: "/owner/profile", icon: "▥" },

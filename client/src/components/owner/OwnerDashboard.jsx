@@ -1,4 +1,39 @@
+import { useEffect } from "react";
+import { useState } from "react";
+import api from "../../services/api";
+import { useNavigate } from "react-router-dom";
+
 const OwnerDashboard = () => {
+        const [products, setProducts] = useState([]);
+        const [allProducts, setAllProducts] = useState([]);
+
+        const navigate = useNavigate();
+
+    useEffect(() => {
+      const getRecentProducts = async () => {
+        try {
+            const response = await api.get("/api/get-recent-product");
+            const allProducts = await api.get("/api/get-product");
+
+            setAllProducts(allProducts.data.getProducts)
+
+            setProducts(response.data.recentProducts)
+
+        } catch (error) {
+            console.error("Failed to Load Products")
+        }
+      }
+    
+        getRecentProducts();
+    }, [])
+
+    
+    const statusStyles = {
+        "In Stock": "bg-emerald-50 text-emerald-700",
+        "Low Stock": "bg-amber-50 text-amber-700",
+        "Out of Stock": "bg-red-50 text-red-700"
+    };
+    
     return (
         <div className="space-y-8">
 
@@ -14,7 +49,10 @@ const OwnerDashboard = () => {
                     </p>
                 </div>
 
-                <button className="bg-[#145C48] text-white px-5 py-3 rounded-xl hover:bg-[#104B3B] transition">
+                <button className="bg-[#145C48] text-white px-5 py-3 rounded-xl hover:bg-[#104B3B] transition"
+                    onClick={() => {
+                        navigate("/owner/products")
+                    }}>
                     + Add Product
                 </button>
             </div>
@@ -24,28 +62,28 @@ const OwnerDashboard = () => {
 
                 <StatCard
                     title="Total Products"
-                    value="248"
+                    value={allProducts.length}
                     change="+12 this month"
                     icon="📦"
                 />
 
                 <StatCard
                     title="Stock Value"
-                    value="Rs. 845,200"
+                    value={allProducts.reduce((sum, p) => sum + p.price, 0)}
                     change="Current inventory"
                     icon="💰"
                 />
 
                 <StatCard
-                    title="Total Sales"
-                    value="Rs. 125,450"
-                    change="+8.2% this month"
-                    icon="↗️"
+                    title="Total Units"
+                    value={allProducts.reduce((sum,p) => sum + p.quantity, 0)}
+                   change={`Across ${products.length} products`}
+                    icon="📊"
                 />
 
                 <StatCard
                     title="Low Stock Items"
-                    value="12"
+                    value={allProducts.filter(p => p.status === "Low Stock").length}
                     change="Needs attention"
                     icon="⚠️"
                 />
@@ -86,43 +124,36 @@ const OwnerDashboard = () => {
                 </div>
 
                 {/* Inventory status */}
-                <div className="bg-white border border-gray-200 rounded-2xl p-6">
+<div className="bg-white border border-gray-200 rounded-2xl p-6">
 
-                    <h3 className="font-semibold text-gray-900">
-                        Inventory Status
-                    </h3>
+    <h3 className="font-semibold text-gray-900">
+        Inventory Status
+    </h3>
 
-                    <p className="text-sm text-gray-500 mt-1 mb-6">
-                        Products stock summary
-                    </p>
+    <p className="text-sm text-gray-500 mt-1 mb-6">
+        Products stock summary
+    </p>
 
-                    <div className="space-y-5">
+    <div className="space-y-5">
 
-                        <InventoryStatus
-                            label="In Stock"
-                            count="186"
-                            percentage="75%"
-                            color="bg-emerald-500"
-                        />
+        <div className="flex justify-between">
+            <span className="text-sm text-gray-600">In Stock</span>
+            <span className="font-semibold text-green-500">{allProducts.filter(p => p.status === "In Stock").length}</span>
+        </div>
 
-                        <InventoryStatus
-                            label="Low Stock"
-                            count="42"
-                            percentage="17%"
-                            color="bg-amber-400"
-                        />
+        <div className="flex justify-between">
+            <span className="text-sm text-gray-600">Low Stock</span>
+            <span className="font-semibold text-orange-500">{allProducts.filter(p => p.status === "Low Stock").length}</span>
+        </div>
 
-                        <InventoryStatus
-                            label="Out of Stock"
-                            count="20"
-                            percentage="8%"
-                            color="bg-red-400"
-                        />
+        <div className="flex justify-between">
+            <span className="text-sm text-gray-600">Out of Stock</span>
+            <span className="font-semibold text-red-500">{allProducts.filter(p => p.status === "Out of Stock").length}</span>
+        </div>
 
-                    </div>
+    </div>
 
-                </div>
-
+</div>
             </div>
 
             {/* Recent activity */}
@@ -139,54 +170,80 @@ const OwnerDashboard = () => {
                         </p>
                     </div>
 
-                    <button className="text-sm font-medium text-[#145C48] hover:underline">
+                    <button className="text-sm font-medium text-[#145C48] hover:underline"
+                    onClick={() => {
+                        navigate("/owner/products")
+                    }}
+                    >
                         View all
                     </button>
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left">
 
-                        <thead className="bg-gray-50 text-gray-500 text-sm">
-                            <tr>
-                                <th className="px-6 py-4 font-medium">Product</th>
-                                <th className="px-6 py-4 font-medium">Category</th>
-                                <th className="px-6 py-4 font-medium">Price</th>
-                                <th className="px-6 py-4 font-medium">Stock</th>
-                                <th className="px-6 py-4 font-medium">Status</th>
+                    <table className="w-full text-sm">
+
+                        {/* Table Header */}
+                        <thead className="bg-gray-50">
+                            <tr className="text-left text-gray-500">
+                                <th className="px-5 py-4 font-medium">
+                                    Product
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Category
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Price
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Quantity
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Status
+                                </th>
                             </tr>
                         </thead>
 
-                        <tbody className="divide-y divide-gray-100">
+                        {/* Empty State */}
+                        <tbody>
+                                        {products.map((product) => (
+                            <tr className="divide-y divide-gray-100 hover:bg-gray-50 transition">
 
-                            <ProductRow
-                                name="Wireless Headphones"
-                                category="Electronics"
-                                price="Rs. 8,500"
-                                stock="24"
-                                status="In Stock"
-                            />
 
-                            <ProductRow
-                                name="Mechanical Keyboard"
-                                category="Accessories"
-                                price="Rs. 12,000"
-                                stock="8"
-                                status="Low Stock"
-                            />
+                                                        <td className="px-6 py-4">
+                                                        <span className="font-medium text-gray-900">
+                                                            {product.productName}
+                                                        </span>
+                                                        </td>
+                                                            <td className="px-6 py-4 text-gray-500 text-sm">
+                                                                {product.category}
+                                                            </td>
+                                                            <td className="px-6 py-4 text-gray-700 text-sm">
+                                                                {product.price}
+                                                            </td>
+                                                            <td className="px-6 py-4 text-gray-700 text-sm">
+                                                                {product.quantity}
+                                                            </td>
+                                                            <td className="px-6 py-4">
+                                                                <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[product.status]}`}>
+                                                                    {product.status}
+                                                                </span>
+                                                            </td>
+                            </tr>
 
-                            <ProductRow
-                                name="Gaming Mouse"
-                                category="Electronics"
-                                price="Rs. 4,500"
-                                stock="0"
-                                status="Out of Stock"
-                            />
+                                        ))}
+
 
                         </tbody>
 
                     </table>
+
                 </div>
+
 
             </div>
 
@@ -239,43 +296,6 @@ const InventoryStatus = ({ label, count, percentage, color }) => {
     );
 };
 
-const ProductRow = ({ name, category, price, stock, status }) => {
 
-    const statusStyles = {
-        "In Stock": "bg-emerald-50 text-emerald-700",
-        "Low Stock": "bg-amber-50 text-amber-700",
-        "Out of Stock": "bg-red-50 text-red-700"
-    };
-
-    return (
-        <tr className="hover:bg-gray-50 transition">
-
-            <td className="px-6 py-4">
-                <span className="font-medium text-gray-900">
-                    {name}
-                </span>
-            </td>
-
-            <td className="px-6 py-4 text-gray-500 text-sm">
-                {category}
-            </td>
-
-            <td className="px-6 py-4 text-gray-700 text-sm">
-                {price}
-            </td>
-
-            <td className="px-6 py-4 text-gray-700 text-sm">
-                {stock}
-            </td>
-
-            <td className="px-6 py-4">
-                <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[status]}`}>
-                    {status}
-                </span>
-            </td>
-
-        </tr>
-    );
-};
 
 export default OwnerDashboard;

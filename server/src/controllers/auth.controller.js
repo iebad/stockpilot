@@ -3,7 +3,7 @@ const User = require("../models/user.model.js");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-const authCheck = async (req, res) => {
+const authCheck = async (req, res, next) => {
     try {
         const user = await User.findById(req.user.userId).select("-password");
 
@@ -11,8 +11,9 @@ const authCheck = async (req, res) => {
             return res.status(404).json({ Error : "User Not Found" });
         }
 
+        req.currentUser = user;
+        next();
         
-        res.status(200).json({ user })
     } catch (error) {
         console.error(error.message);
         res.status(500).json({
@@ -20,6 +21,10 @@ const authCheck = async (req, res) => {
         message: "Server Error"
     });
     }
+}
+
+const getCurrentUser = (req, res) => {
+    return res.status(200).json({ user: req.currentUser });
 }
 
 const uploadProfilePicture = async (req, res) => {
@@ -115,5 +120,6 @@ module.exports = {
     userLogin,
     userLogout,
     authCheck,
+    getCurrentUser,
     uploadProfilePicture
 };

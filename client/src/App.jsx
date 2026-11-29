@@ -11,6 +11,8 @@ import OwnerLayout from './pages/owner/OwnerLayout'
 import OwnerDashboard from './components/owner/OwnerDashboard'
 import PublicLayout from './pages/public/PublicLayout'
 import OwnerProfile from './components/owner/OwnerProfile'
+import OwnerProducts from './components/owner/OwnerProducts'
+import OwnerSales from './components/owner/OwnerSales'
 
 const App = () => {
   return (
@@ -30,6 +32,8 @@ const App = () => {
         <Route path='/owner' element={<ProtectedRoute><OwnerLayout /></ProtectedRoute>} >
             <Route path='dashboard' element={ < OwnerDashboard />} />
             <Route path='profile' element={< OwnerProfile />} />
+            <Route path='products' element={<OwnerProducts />} />
+            <Route path='sales' element={< OwnerSales />} />
         </Route>
      </Routes>
     </>
