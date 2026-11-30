@@ -34,7 +34,7 @@ const OwnerSidebar = () => {
 
   return (
     <>
-            <aside className="w-64 min-h-screen bg-[#102D2A] text-white flex flex-col">
+            <aside className="w-64 min-h-screen bg-[#102D2A] text-white flex flex-col fixed">
 
             {/* Logo */}
             <div className="h-20 flex items-center px-7 border-b border-white/10">
@@ -76,20 +76,6 @@ const OwnerSidebar = () => {
 
             {/* Bottom navigation */}
             <div className="mt-auto px-4 pb-6">
-
-                <NavLink
-                    to="/owner/settings"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-                            isActive
-                                ? "bg-[#72E2B8] text-[#102D2A]"
-                                : "text-gray-300 hover:bg-white/10"
-                        }`
-                    }
-                >
-                    <span className="text-lg">⚙</span>
-                    Settings
-                </NavLink>
 
                 {/* Business profile */}
                 <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">

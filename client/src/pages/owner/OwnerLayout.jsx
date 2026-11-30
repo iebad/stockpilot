@@ -10,7 +10,7 @@ const OwnerLayout = () => {
             <OwnerSidebar />
 
             {/* Main section */}
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 ml-64">
 
                 {/* Navbar */}
                 <OwnerNavbar />

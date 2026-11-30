@@ -17,6 +17,16 @@ const OwnerProducts = () => {
     
     const [error, setError] = useState("");
 
+    const [editProduct, setEditProduct] = useState(null);
+
+    const [editForm, setEditForm] = useState({
+      productName : "",
+      category : "",
+      price : "",
+      quantity : "",
+    })
+
+
 
     useEffect(() => {
       const getProducts = async () => {
@@ -45,6 +55,7 @@ const OwnerProducts = () => {
                 quantity : quantity
             });
             setProductForm(false);
+            window.location.reload();
         } catch (error) {
                     setError("Failed to Add Product");
         }
@@ -54,6 +65,32 @@ const OwnerProducts = () => {
         product.productName.toLowerCase().includes(search.toLowerCase())
     );
 
+
+
+    const handleEditForm = async () => {
+      try {
+        await api.patch(`/api/update-product/${editProduct}`, editForm);
+
+        setEditProduct(null);
+
+        window.location.reload();
+
+        const response = await api.get("/products");
+        setProducts(response.data.product);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    const hanldeRemoveProduct = async (id) => {
+      await api.delete(`/api/delete-product/${id}`);
+
+      setProducts((prev) => {
+        prev.filter((product) => product._id !== id)
+      });
+
+      window.location.reload()
+    }
     
     const statusStyles = {
         "In Stock": "bg-emerald-50 text-emerald-700",
@@ -324,33 +361,110 @@ const OwnerProducts = () => {
                                 <th className="px-5 py-4 font-medium">
                                     Status
                                 </th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
 
                         {/* Empty State */}
-                        <tbody>
+                        <tbody className="divide-y divide-gray-100">
                                         {filterProducts.map((product) => (
-                            <tr key={product._id} className="divide-y divide-gray-100 hover:bg-gray-50 transition">
+                            <tr key={product._id} className="hover:bg-gray-50 transition">
 
 
                                                         <td className="px-6 py-4">
+                                                          {editProduct === product._id ? (
+                                                            <input
+                                                            type="text"
+                                                            className="outline-1 outline-[#707070] rounded-sm w-25 pl-2"
+                                                            value={editForm.productName}
+                                                            onChange={(e) => {
+                                                              setEditForm({ ...editForm, productName: e.target.value})
+                                                            }}
+                                                             />
+                                                          ) : (
                                                         <span className="font-medium text-gray-900">
                                                             {product.productName}
                                                         </span>
+                                                          )}
                                                         </td>
                                                             <td className="px-6 py-4 text-gray-500 text-sm">
-                                                                {product.category}
+                                                              {editProduct === product._id ? (
+                                                                <input
+                                                                type="text"
+                                                                className="outline-1 outline-[#707070] rounded-sm w-25 pl-2"
+                                                                value={editForm.category}
+                                                                onChange={(e) => {
+                                                                  setEditForm({ ...editForm, category : e.target.value})
+                                                                }}
+                                                                />
+                                                              ) : (
+                                                                product.category
+                                                              )}
                                                             </td>
                                                             <td className="px-6 py-4 text-gray-700 text-sm">
-                                                                {product.price}
+                                                              {editProduct === product._id ? (
+                                                                <input
+                                                                type="number"
+                                                                className="outline-1 outline-[#707070] rounded-sm w-25 pl-2"
+                                                                value={editForm.price}
+                                                                onChange={(e) => {
+                                                                  setEditForm({ ...editForm, price : e.target.value})
+                                                                }}
+                                                                 />
+                                                              ) : (
+                                                                product.price
+                                                              )}
                                                             </td>
                                                             <td className="px-6 py-4 text-gray-700 text-sm">
-                                                                {product.quantity}
+                                                              {editProduct === product._id ? (
+                                                                <input
+                                                                type="number"
+                                                                className="outline-1 outline-[#707070] rounded-sm w-15 pl-2"
+                                                                value={editForm.quantity}
+                                                                onChange={(e) => {
+                                                                  setEditForm({ ...editForm, quantity : e.target.value})
+                                                                }}
+                                                                 />
+                                                              ) : (
+                                                                product.quantity
+                                                              )}
                                                             </td>
                                                             <td className="px-6 py-4">
                                                                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[product.status]}`}>
                                                                     {product.status}
                                                                 </span>
+                                                            </td>
+                                                            <td className="py-4 text-gray-700 text-sm flex gap-4">
+                                                              {editProduct === product._id ? (
+                                                                <>
+                                                                    <button
+                                                                    onClick={handleEditForm}
+                                                                    >Save</button>
+                                                                    <button
+                                                                    onClick={() => {
+                                                                      setEditProduct(null)
+                                                                    }}
+                                                                    >Cancel</button>
+                                                                </>
+                                                              ) : (
+                                                                <>
+                                                            <button onClick={() => {
+                                                              setEditProduct(product._id);
+
+                                                              setEditForm({
+                                                                productName : product.productName,
+                                                                category : product.category,
+                                                                price : product.price,
+                                                                quantity : product.quantity
+                                                              })
+                                                            }}>Edit</button>
+                                                            <button
+                                                            onClick={() => {
+                                                              hanldeRemoveProduct(product._id)
+                                                            }}
+                                                            >Delete</button>
+                                                            </>
+                                                              )}
                                                             </td>
                             </tr>
 
