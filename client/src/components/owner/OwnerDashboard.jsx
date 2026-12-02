@@ -2,6 +2,15 @@ import { useEffect } from "react";
 import { useState } from "react";
 import api from "../../services/api";
 import { useNavigate } from "react-router-dom";
+import {
+    ResponsiveContainer,
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    Tooltip,
+    CartesianGrid
+} from "recharts";
 
 const OwnerDashboard = () => {
         const [products, setProducts] = useState([]);
@@ -26,6 +35,21 @@ const OwnerDashboard = () => {
     
         getRecentProducts();
     }, [])
+
+    const [revenue, setRevenue] = useState([]);
+
+    useEffect(() => {
+    const getRevenue = async () => {
+        try {
+            const response = await api.get("/api/analytics/revenue");
+            setRevenue(response.data.revenue);
+        } catch (error) {
+            console.error("Failed to load revenue:", error);
+        }
+    };
+
+    getRevenue();
+}, []);
 
     
     const statusStyles = {
@@ -69,7 +93,7 @@ const OwnerDashboard = () => {
 
                 <StatCard
                     title="Stock Value"
-                    value={allProducts.reduce((sum, p) => sum + p.price, 0)}
+                    value={allProducts.reduce((total, product) => total + product.price * product.quantity, 0)}
                     change="Current inventory"
                     icon="💰"
                 />
@@ -93,36 +117,56 @@ const OwnerDashboard = () => {
             {/* Main dashboard sections */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
-                {/* Sales overview */}
-                <div className="xl:col-span-2 bg-white border border-gray-200 rounded-2xl p-6">
+{/* Sales Overview */}
+<div className="xl:col-span-2 bg-white border border-gray-200 rounded-2xl p-6">
 
-                    <div className="flex items-center justify-between mb-6">
-                        <div>
-                            <h3 className="font-semibold text-gray-900">
-                                Sales Overview
-                            </h3>
+    <div className="mb-6">
+        <h3 className="font-semibold text-gray-900">
+            Sales Overview
+        </h3>
 
-                            <p className="text-sm text-gray-500 mt-1">
-                                Your sales performance
-                            </p>
-                        </div>
+        <p className="text-sm text-gray-500 mt-1">
+            Revenue from completed sales over the last 30 days.
+        </p>
+    </div>
 
-                        <select className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600 outline-none">
-                            <option>Last 7 days</option>
-                            <option>Last 30 days</option>
-                            <option>Last 12 months</option>
-                        </select>
-                    </div>
+    <div className="h-64">
 
-                    {/* Placeholder chart */}
-                    <div className="h-64 bg-[#F8FAF9] rounded-xl flex items-center justify-center border border-dashed border-gray-300">
-                        <p className="text-gray-400 text-sm">
-                            Sales chart will appear here
-                        </p>
-                    </div>
+        {revenue.length === 0 ? (
+            <div className="h-full flex items-center justify-center">
+                <p className="text-gray-400 text-sm">
+                    No revenue data available yet.
+                </p>
+            </div>
+        ) : (
+            <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={revenue}>
+                    <CartesianGrid strokeDasharray="3 3" />
 
-                </div>
+                    <XAxis dataKey="date" />
 
+                    <YAxis />
+
+                    <Tooltip
+                        formatter={(value) => [
+                            `Rs. ${Number(value).toLocaleString()}`,
+                            "Revenue"
+                        ]}
+                    />
+
+                    <Line
+                        type="monotone"
+                        dataKey="revenue"
+                        stroke="#145C48"
+                        strokeWidth={3}
+                    />
+                </LineChart>
+            </ResponsiveContainer>
+        )}
+
+    </div>
+
+</div>
                 {/* Inventory status */}
 <div className="bg-white border border-gray-200 rounded-2xl p-6">
 

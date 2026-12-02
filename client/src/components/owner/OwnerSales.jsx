@@ -406,7 +406,7 @@ function OwnerSales() {
                     </div>
 
                     <h2 className="mt-3 text-2xl font-semibold text-gray-900">
-                        {sales.length}
+                        {sales.filter((sale) => sale.status !== "Cancelled").length}
                     </h2>
                 </div>
 
@@ -417,7 +417,7 @@ function OwnerSales() {
                     </div>
 
                     <h2 className="mt-3 text-2xl font-semibold text-gray-900">
-                        Rs. {sales.reduce((total, sale) => total + sale.totalAmount, 0).toLocaleString()}
+                        Rs. {sales.filter((sale) => sale.status !== "Cancelled").reduce((total, sale) => total + sale.totalAmount, 0).toLocaleString()}
                     </h2>
                 </div>
 
@@ -428,7 +428,7 @@ function OwnerSales() {
                     </div>
 
                     <h2 className="mt-3 text-2xl font-semibold text-gray-900">
-                        {sales.length}
+                        {sales.filter((sale) => sale.status !== "Cancelled").length}
                     </h2>
                 </div>
 
@@ -469,6 +469,7 @@ function OwnerSales() {
                                 <th className="px-6 py-4 text-sm font-medium text-gray-500">Payment</th>
                                 <th className="px-6 py-4 text-sm font-medium text-gray-500">Date</th>
                                 <th className="px-6 py-4 text-sm font-medium text-gray-500">Status</th>
+                                <th></th>
                             </tr>
                         </thead>
 
@@ -502,14 +503,16 @@ function OwnerSales() {
                                         <td className="px-6 py-4 text-sm text-gray-700">
                                           {sale.status}
                                         </td>
+                                        <td>
                                         <button
                                         onClick={() => salesCancel(sale._id)}
                                         disabled={sale.status === "Cancelled"}
-                                        className="mx-4 px-2 my-2 py-2 text-sm text-white rounded-sm"
+                                        className="mx-4 px-2 my-4 py-2 text-sm text-white rounded-sm"
                                         style={{backgroundColor : sale.status === "Cancelled" ? "#cc1f1f54" : "#cc1f1f", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
                                         >
                                           {sale.status === "Cancelled" ? "Cancelled" : "Cancel Sales"}
                                         </button>
+                                        </td>
                                     </tr>
                                 ))
                             ) : (

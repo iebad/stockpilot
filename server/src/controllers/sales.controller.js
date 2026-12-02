@@ -1,5 +1,6 @@
 const Product = require("../models/product.model");
 const Sales = require("../models/sales.model");
+const mongoose = require("mongoose");
 
 
 const createSales = async (req, res) => {
@@ -58,10 +59,25 @@ const cancelSales = async (req, res) => {
     const saleId = req.params.saleId
 
     try {
-        const sales = await Sales.findByIdAndUpdate(saleId, 
+
+        const sales = await Sales.findByIdAndUpdate(saleId,
             { status : "Cancelled"},
             { new : true }
-        );
+        )
+
+        for(const item of sales.items) {
+           const product = await Product.findOne(
+                {
+                    _id : item.product,
+                    createdBy : req.user.userId
+                });
+
+                product.quantity += item.quantity;
+                
+                await product.save();
+            }
+
+        await sales.save();
 
         res.status(201).json({ Message : "Sales Cancelled Successfully"});
     } catch (error) {
@@ -69,8 +85,56 @@ const cancelSales = async (req, res) => {
     }
 }
 
+const getRevenueAnalytics = async (req, res) => {
+    try {
+        const revenue = await Sales.aggregate([
+            {
+                $match : {
+                    createdBy : new mongoose.Types.ObjectId(req.user.userId),
+                    status : "Completed",
+                    createdAt : {
+                        $gte : new Date(
+                            Date.now() - 30 * 24 * 60 * 60 * 1000
+                        )
+                    }
+                }
+            },
+            {
+                $group : {
+                    _id : {
+                        $dateToString : {
+                            format : "%Y-%m-%d",
+                            date : "$createdAt",
+                            timezone : "Asia/Karachi"
+                        }
+                    },
+                    revenue : {
+                        $sum : "$totalAmount"
+                    }
+                }
+            },
+            {
+                $sort : {_id: 1}
+            },
+            {
+                $project : {
+                    _id : 0,
+                    date : "$_id",
+                    revenue : 1
+                }
+            }
+
+        ]);
+
+        res.status(200).json({ revenue });
+    } catch (error) {
+        res.status(500).json({ Message : "Internal Server Error"});
+    }
+}
+
 module.exports = {
     createSales,
     getAllSales,
-    cancelSales
+    cancelSales,
+    getRevenueAnalytics
 };
