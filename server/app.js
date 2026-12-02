@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require ("cors");
 const authRouter = require('./src/routes/auth.route');
 const productRouter = require("./src/routes/product.route");
+const salesRouter = require("./src/routes/sales.route");
 const app = express();
 const cookieParser = require("cookie-parser");
 
@@ -14,6 +15,6 @@ app.use(cors({
     credentials : true,
 }))
 
-app.use("/api", authRouter, productRouter);
+app.use("/api", authRouter, productRouter, salesRouter);
 
 module.exports = app

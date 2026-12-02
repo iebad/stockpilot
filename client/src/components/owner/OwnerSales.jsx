@@ -1,131 +1,553 @@
+
 import { Search, Plus, Receipt, DollarSign, ShoppingCart } from "lucide-react";
+import { useEffect, useState } from "react";
+import api from "../../services/api";
 
 function OwnerSales() {
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Sales</h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Manage and track your business sales.
-          </p>
-        </div>
 
-        <button className="flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700">
-          <Plus size={18} />
-          New Sale
-        </button>
-      </div>
+    const [sales, setSales] = useState([]);
+    const [products, setProducts] = useState([]);
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-2xl border border-gray-200 bg-white p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Total Sales</p>
-            <div className="rounded-xl bg-teal-50 p-2 text-teal-600">
-              <ShoppingCart size={20} />
+    const [saleForm, setSaleForm] = useState(false);
+
+    const [customerName, setCustomerName] = useState("");
+    const [paymentMethod, setPaymentMethod] = useState("Cash");
+
+    const [items, setItems] = useState([
+        { product: "", quantity: 1 }
+    ]);
+
+    const [search, setSearch] = useState("");
+    const [error, setError] = useState("");
+
+    // Fetch Products
+    useEffect(() => {
+        const getProducts = async () => {
+            try {
+                const response = await api.get("/api/get-product");
+                setProducts(response.data.getProducts);
+            } catch (error) {
+                console.error("Failed to load products");
+            }
+        };
+
+        getProducts();
+    }, []);
+
+    // Add Product Row
+    const addItem = () => {
+        setItems([...items, { product: "", quantity: 1 }]);
+    };
+
+    // Remove Product Row
+    const removeItem = (index) => {
+        setItems(items.filter((_, i) => i !== index));
+    };
+
+    // Update Product Row
+    const updateItem = (index, field, value) => {
+        const updatedItems = [...items];
+
+        updatedItems[index][field] = value;
+
+        setItems(updatedItems);
+    };
+
+    // Calculate Total
+    const totalAmount = items.reduce((total, item) => {
+        const selectedProduct = products.find(
+            (product) => product._id === item.product
+        );
+
+        return total + (
+            selectedProduct
+                ? selectedProduct.price * Number(item.quantity)
+                : 0
+        );
+    }, 0);
+
+
+    useEffect(() => {
+      const getSales = async () => {
+        const response = await api.get("/api/get-sales");
+        
+        setSales(response.data.getSales);
+      }
+      
+
+      getSales();
+    }, []);
+
+    const salesCancel = async (saleId) => {
+      const confirmCancel = window.confirm("Are You Sure You Want to Delete This Sale?");
+
+      if(!confirmCancel) return;
+
+      await api.patch(`/api/cancel-sales/${saleId}`);
+
+      window.location.reload();
+
+    }
+    
+    // Create Sale
+    const addSale = async (e) => {
+        e.preventDefault();
+        setError("");
+
+        try {
+            await api.post("/api/sales", {
+                customerName: customerName || "Walk-in Customer",
+                paymentMethod,
+                totalAmount,
+                items: items.map((item) => ({
+                    product: item.product,
+                    quantity: Number(item.quantity)
+                }))
+            });
+
+            setSaleForm(false);
+            window.location.reload();
+
+        } catch (error) {
+            setError(
+                error.response?.data?.message || "Failed to record sale"
+            );
+        }
+    };
+
+
+    // Search Sales
+    const filterSales = sales.filter((sale) =>
+        sale.customerName?.toLowerCase().includes(search.toLowerCase())
+    );
+
+    return (
+        <div className="space-y-6">
+
+            {/* Header */}
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-2xl font-semibold text-gray-900">
+                        Sales
+                    </h1>
+
+                    <p className="mt-1 text-sm text-gray-500">
+                        Manage and track your business sales.
+                    </p>
+                </div>
+
+                <button
+                    onClick={() => {
+                        setSaleForm(true);
+                        setError("");
+                    }}
+                    className="flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
+                >
+                    <Plus size={18} />
+                    New Sale
+                </button>
             </div>
-          </div>
-          <h2 className="mt-3 text-2xl font-semibold text-gray-900">0</h2>
-        </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Total Revenue</p>
-            <div className="rounded-xl bg-green-50 p-2 text-green-600">
-              <DollarSign size={20} />
-            </div>
-          </div>
-          <h2 className="mt-3 text-2xl font-semibold text-gray-900">
-            Rs. 0
-          </h2>
-        </div>
+            {/* New Sale Popup */}
+            <div
+                className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
+                    saleForm ? "visible" : "invisible"
+                }`}
+            >
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Transactions</p>
-            <div className="rounded-xl bg-blue-50 p-2 text-blue-600">
-              <Receipt size={20} />
-            </div>
-          </div>
-          <h2 className="mt-3 text-2xl font-semibold text-gray-900">0</h2>
-        </div>
-      </div>
+                {/* Backdrop */}
+                <div
+                    className={`absolute inset-0 h-screen bg-black/50 backdrop-blur-sm transition-opacity duration-200 ${
+                        saleForm ? "opacity-100" : "opacity-0"
+                    }`}
+                    onClick={() => setSaleForm(false)}
+                ></div>
 
-      {/* Search */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-5">
-        <div className="relative max-w-sm">
-          <Search
-            size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-          />
+                {/* Form Modal */}
+                <form
+                    onSubmit={addSale}
+                    className={`relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl transition-all duration-200 ${
+                        saleForm
+                            ? "scale-100 opacity-100"
+                            : "scale-95 opacity-0"
+                    }`}
+                >
 
-          <input
-            type="text"
-            placeholder="Search sales..."
-            className="w-full rounded-xl border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-          />
-        </div>
-      </div>
+                    {/* Header */}
+                    <div className="mb-6 flex items-center justify-between">
+                        <div>
+                            <h2 className="text-xl font-semibold text-gray-900">
+                                New Sale
+                            </h2>
 
-      {/* Sales Table */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="border-b border-gray-200 bg-gray-50">
-              <tr>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Sale ID
-                </th>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Customer
-                </th>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Items
-                </th>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Amount
-                </th>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Payment
-                </th>
-                <th className="px-6 py-4 text-sm font-medium text-gray-500">
-                  Date
-                </th>
-              </tr>
-            </thead>
+                            <p className="mt-1 text-sm text-gray-500">
+                                Record a new sales transaction.
+                            </p>
+                        </div>
 
-            <tbody>
-              <tr>
-                <td colSpan="6" className="px-6 py-16 text-center">
-                  <div className="flex flex-col items-center">
-                    <div className="mb-4 rounded-2xl bg-gray-100 p-4 text-gray-400">
-                      <Receipt size={28} />
+                        <button
+                            type="button"
+                            onClick={() => setSaleForm(false)}
+                            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                        >
+                            ✕
+                        </button>
                     </div>
 
-                    <h3 className="text-base font-medium text-gray-900">
-                      No sales yet
-                    </h3>
+                    <div className="flex flex-col gap-4">
 
-                    <p className="mt-1 max-w-sm text-sm text-gray-500">
-                      Your sales transactions will appear here once you start
-                      recording sales.
-                    </p>
+                        {/* Customer Name */}
+                        <div>
+                            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                                Customer Name
+                            </label>
 
-                    <button className="mt-5 flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700">
-                      <Plus size={18} />
-                      Record your first sale
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                            <input
+                                type="text"
+                                placeholder="Walk-in Customer"
+                                value={customerName}
+                                onChange={(e) => setCustomerName(e.target.value)}
+                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                            />
+                        </div>
+
+                        {/* Payment Method */}
+                        <div>
+                            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                                Payment Method
+                            </label>
+
+                            <select
+                                value={paymentMethod}
+                                onChange={(e) => setPaymentMethod(e.target.value)}
+                                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                            >
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Card</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        {/* Products */}
+                        <div>
+                            <div className="mb-3 flex items-center justify-between">
+                                <label className="text-sm font-medium text-gray-700">
+                                    Products
+                                </label>
+
+                                <button
+                                    type="button"
+                                    onClick={addItem}
+                                    className="flex items-center gap-1 text-sm font-medium text-teal-600 hover:text-teal-700"
+                                >
+                                    <Plus size={16} />
+                                    Add Product
+                                </button>
+                            </div>
+
+                            <div className="flex flex-col gap-3">
+
+                                {items.map((item, index) => {
+
+                                    const selectedProduct = products.find(
+                                        (product) => product._id === item.product
+                                    );
+
+                                    return (
+                                        <div
+                                            key={index}
+                                            className="rounded-xl border border-gray-200 p-4"
+                                        >
+
+                                            <div className="flex items-center gap-2">
+
+                                                <select
+                                                    required
+                                                    value={item.product}
+                                                    onChange={(e) =>
+                                                        updateItem(index, "product", e.target.value)
+                                                    }
+                                                    className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-500"
+                                                >
+                                                    <option value="">
+                                                        Select Product
+                                                    </option>
+
+                                                    {products.map((product) => (
+                                                        <option
+                                                            key={product._id}
+                                                            value={product._id}
+                                                            disabled={product.quantity <= 0}
+                                                        >
+                                                            {product.productName} - Rs. {product.price}
+                                                        </option>
+                                                    ))}
+                                                </select>
+
+                                                {items.length > 1 && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeItem(index)}
+                                                        className="rounded-lg px-3 py-2 text-red-500 transition hover:bg-red-50"
+                                                    >
+                                                        ✕
+                                                    </button>
+                                                )}
+
+                                            </div>
+
+                                            <div className="mt-3 grid grid-cols-2 gap-4">
+
+                                                {/* Quantity */}
+                                                <div>
+                                                    <label className="mb-1 block text-xs text-gray-500">
+                                                        Quantity
+                                                    </label>
+
+                                                    <input
+                                                        type="number"
+                                                        min="1"
+                                                        max={selectedProduct?.quantity}
+                                                        required
+                                                        value={item.quantity}
+                                                        onChange={(e) =>
+                                                            updateItem(index, "quantity", e.target.value)
+                                                        }
+                                                        className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500"
+                                                    />
+                                                    {selectedProduct && (
+                                                        <p className="mt-1 text-xs text-gray-400">
+                                                            Available: {selectedProduct.quantity}
+                                                        </p>
+                                                    )}
+                                                </div>
+
+                                                {/* Subtotal */}
+                                                <div className="text-right">
+                                                    <label className="mb-1 block text-xs text-gray-500">
+                                                        Subtotal
+                                                    </label>
+
+                                                    <p className="py-2.5 text-sm font-semibold text-gray-900">
+                                                        Rs. {
+                                                            selectedProduct
+                                                                ? selectedProduct.price * Number(item.quantity || 0)
+                                                                : 0
+                                                        }
+                                                    </p>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    );
+                                })}
+
+                            </div>
+                        </div>
+
+                        {/* Total */}
+                        <div className="rounded-xl bg-teal-50 p-4">
+                            <div className="flex items-center justify-between">
+                                <span className="text-sm font-medium text-teal-800">
+                                    Total Amount
+                                </span>
+
+                                <span className="text-xl font-semibold text-teal-700">
+                                    Rs. {totalAmount.toLocaleString()}
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {error && (
+                        <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                            {error}
+                        </p>
+                    )}
+
+                    {/* Footer */}
+                    <div className="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-5">
+
+                        <button
+                            type="button"
+                            onClick={() => setSaleForm(false)}
+                            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            disabled={items.some(
+                                (item) =>
+                                    !item.product ||
+                                    Number(item.quantity) < 1 ||
+                                    (products.find((p) => p._id === item.product)?.quantity ?? 0) < Number(item.quantity)
+                            )}
+                            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            Record Sale
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                    <div className="flex items-center justify-between">
+                        <p className="text-sm text-gray-500">Total Sales</p>
+                        <ShoppingCart size={20} className="text-teal-600" />
+                    </div>
+
+                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                        {sales.length}
+                    </h2>
+                </div>
+
+                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                    <div className="flex items-center justify-between">
+                        <p className="text-sm text-gray-500">Total Revenue</p>
+                        <DollarSign size={20} className="text-green-600" />
+                    </div>
+
+                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                        Rs. {sales.reduce((total, sale) => total + sale.totalAmount, 0).toLocaleString()}
+                    </h2>
+                </div>
+
+                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                    <div className="flex items-center justify-between">
+                        <p className="text-sm text-gray-500">Transactions</p>
+                        <Receipt size={20} className="text-blue-600" />
+                    </div>
+
+                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                        {sales.length}
+                    </h2>
+                </div>
+
+            </div>
+
+            {/* Search */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                <div className="relative max-w-sm">
+
+                    <Search
+                        size={18}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Search sales..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="w-full rounded-xl border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                    />
+
+                </div>
+            </div>
+
+            {/* Sales Table */}
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left">
+
+                        <thead className="border-b border-gray-200 bg-gray-50">
+                            <tr>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Sale ID</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Customer</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Items</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Amount</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Payment</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Date</th>
+                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {filterSales.length > 0 ? (
+                                filterSales.map((sale) => (
+                                    <tr key={sale._id} className="border-b border-gray-100">
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                            {sale._id.slice(-6).toUpperCase()}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-sm text-gray-900">
+                                            {sale.customerName}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                            {sale.items.reduce((total, item) => total + item.quantity, 0)}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                            Rs. {sale.totalAmount}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                            {sale.paymentMethod}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                            {new Date(sale.createdAt).toLocaleDateString()}
+                                        </td>
+                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                          {sale.status}
+                                        </td>
+                                        <button
+                                        onClick={() => salesCancel(sale._id)}
+                                        disabled={sale.status === "Cancelled"}
+                                        className="mx-4 px-2 my-2 py-2 text-sm text-white rounded-sm"
+                                        style={{backgroundColor : sale.status === "Cancelled" ? "#cc1f1f54" : "#cc1f1f", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
+                                        >
+                                          {sale.status === "Cancelled" ? "Cancelled" : "Cancel Sales"}
+                                        </button>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="6" className="px-6 py-16 text-center">
+                                        <div className="flex flex-col items-center">
+                                            <div className="mb-4 rounded-2xl bg-gray-100 p-4 text-gray-400">
+                                                <Receipt size={28} />
+                                            </div>
+
+                                            <h3 className="text-base font-medium text-gray-900">
+                                                No sales yet
+                                            </h3>
+
+                                            <p className="mt-1 max-w-sm text-sm text-gray-500">
+                                                Your sales transactions will appear here once you start recording sales.
+                                            </p>
+
+                                            <button
+                                                onClick={() => setSaleForm(true)}
+                                                className="mt-5 flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
+                                            >
+                                                <Plus size={18} />
+                                                Record your first sale
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
         </div>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default OwnerSales;
