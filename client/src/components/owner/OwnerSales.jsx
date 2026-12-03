@@ -509,7 +509,7 @@ function OwnerSales() {
                                         disabled={sale.status === "Cancelled"}
                                         className="mx-4 px-2 my-4 py-2 text-sm text-white rounded-sm"
                                         style={{backgroundColor : sale.status === "Cancelled" ? "#cc1f1f54" : "#cc1f1f", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
-                                        >
+                                         >
                                           {sale.status === "Cancelled" ? "Cancelled" : "Cancel Sales"}
                                         </button>
                                         </td>

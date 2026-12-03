@@ -7,7 +7,6 @@ const navigation = [
     { name: "Products", path: "/owner/products", icon: "□" },
     { name: "Sales", path: "/owner/sales", icon: "↗" },
     { name: "Analytics", path: "/owner/analytics", icon: "▥" },
-    { name: "Profile", path: "/owner/profile", icon: "▥" },
 ];
 
 

@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import RegisterPage from './pages/auth/RegisterPage'
 import LoginPage from './pages/auth/LoginPage'
 import LandingPage from './pages/public/LandingPage'
@@ -31,6 +31,7 @@ const App = () => {
 
 
         <Route path='/owner' element={<ProtectedRoute><OwnerLayout /></ProtectedRoute>} >
+            <Route path='/owner' element={<Navigate to="/owner/dashboard" replace />} />
             <Route path='dashboard' element={ < OwnerDashboard />} />
             <Route path='products' element={<OwnerProducts />} />
             <Route path='sales' element={< OwnerSales />} />
