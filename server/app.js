@@ -17,7 +17,7 @@ app.get("/health", (req, res) => {
 });
 app.use(express.urlencoded({ extended : false}));
 app.use(cors({
-    origin : "https://stockpilot-not9.vercel.app",
+    origin : "https://stockpilot-inv.vercel.app",
     credentials : true,
 }))
 
