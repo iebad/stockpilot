@@ -48,7 +48,7 @@ const OwnerNavbar = () => {
         <header className="h-20 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
 
             {/* Page title */}
-            <div>
+            <div className="max-md:ml-10">
                 <h2 className="text-xl font-semibold text-gray-800">
                     {currentTitle}
                 </h2>

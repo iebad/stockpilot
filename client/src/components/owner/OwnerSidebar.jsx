@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import api from "../../services/api";
@@ -9,92 +10,111 @@ const navigation = [
     { name: "Analytics", path: "/owner/analytics", icon: "▥" },
 ];
 
-
 const OwnerSidebar = () => {
+    const [profilePicture, setProfilePicture] = useState(null);
+    const [isOpen, setIsOpen] = useState(false);
 
-        const [profilePicture, setprofilePicture] = useState(null);
-
-        useEffect(() => {
-            const getProfilePicture = async () => {
-                try {
-                    const response = await api.get("/api/auth/me");
-                    
-                    setprofilePicture(response.data.user.profilePicture);
-                } catch (error) {
-                    console.error(error.message);
-                }
+    useEffect(() => {
+        const getProfilePicture = async () => {
+            try {
+                const response = await api.get("/api/auth/me");
+                setProfilePicture(response.data.user.profilePicture);
+            } catch (error) {
+                console.error(error.message);
             }
-        
-          return () => {
-            getProfilePicture()
-          }
-        })
-        
+        };
 
-  return (
-    <>
-            <aside className="w-64 min-h-screen bg-[#102D2A] text-white flex flex-col fixed">
+        getProfilePicture();
+    }, []);
 
-            {/* Logo */}
-            <div className="h-20 flex items-center px-7 border-b border-white/10">
-                <h1 className="text-2xl font-bold tracking-tight">
-                    Stock<span className="text-[#72E2B8]">Pilot</span>
-                </h1>
-            </div>
+    return (
+        <>
+            {/* Mobile menu button */}
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="md:hidden fixed top-4 left-4 z-60 bg-[#102D2A] text-white p-3 rounded-xl shadow-lg"
+            >
+                {isOpen ? "✕" : "☰"}
+            </button>
 
-            {/* Navigation */}
-            <div className="px-4 py-7">
+            {/* Mobile overlay */}
+            {isOpen && (
+                <div
+                    onClick={() => setIsOpen(false)}
+                    className="md:hidden fixed inset-0 bg-black/50 z-40"
+                />
+            )}
 
-                <p className="text-xs text-gray-400 uppercase tracking-widest px-3 mb-4">
-                    Workspace
-                </p>
-
-                <nav className="space-y-1">
-                    {navigation.map((item) => (
-                        <NavLink
-                            key={item.name}
-                            to={item.path}
-                            className={({ isActive }) =>
-                                `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
-                                    isActive
-                                        ? "bg-[#72E2B8] text-[#102D2A] font-semibold"
-                                        : "text-gray-300 hover:bg-white/10 hover:text-white"
-                                }`
-                            }
-                        >
-                            <span className="text-lg w-5 text-center">
-                                {item.icon}
-                            </span>
-
-                            <span>{item.name}</span>
-                        </NavLink>
-                    ))}
-                </nav>
-
-            </div>
-
-            {/* Bottom navigation */}
-            <div className="mt-auto px-4 pb-6">
-
-                {/* Business profile */}
-                <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold">
-                        {profilePicture &&
-                        <img className="w-full h-full object-cover rounded-full" src={`${api.defaults.baseURL}${profilePicture}`} alt="" />
-                        }
-                    </div>
-
-                    <div>
-                        <p className="text-sm font-medium">My Business</p>
-                        <p className="text-xs text-gray-400">Owner Account</p>
-                    </div>
+            {/* Sidebar */}
+            <aside
+                className={`
+                    fixed top-0 left-0 z-50
+                    w-64 h-screen
+                    bg-[#102D2A] text-white
+                    flex flex-col
+                    transition-transform duration-300 ease-in-out
+                    ${isOpen ? "translate-x-0" : "-translate-x-full"}
+                    md:translate-x-0
+                `}
+            >
+                {/* Logo */}
+                <div className="h-20 flex items-center px-7 border-b border-white/10">
+                    <h1 className="text-2xl font-bold tracking-tight">
+                        Stock<span className="text-[#72E2B8]">Pilot</span>
+                    </h1>
                 </div>
 
-            </div>
+                {/* Navigation */}
+                <div className="px-4 py-7">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest px-3 mb-4">
+                        Workspace
+                    </p>
 
-        </aside>
-    </>
-  )
-}
+                    <nav className="space-y-1">
+                        {navigation.map((item) => (
+                            <NavLink
+                                key={item.name}
+                                to={item.path}
+                                onClick={() => setIsOpen(false)}
+                                className={({ isActive }) =>
+                                    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+                                        isActive
+                                            ? "bg-[#72E2B8] text-[#102D2A] font-semibold"
+                                            : "text-gray-300 hover:bg-white/10 hover:text-white"
+                                    }`
+                                }
+                            >
+                                <span className="text-lg w-5 text-center">
+                                    {item.icon}
+                                </span>
+                                <span>{item.name}</span>
+                            </NavLink>
+                        ))}
+                    </nav>
+                </div>
 
-export default OwnerSidebar
+                {/* Business profile */}
+                <div className="mt-auto px-4 pb-6">
+                    <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+                        <div className="w-10 h-10 shrink-0 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold overflow-hidden">
+                            {profilePicture && (
+                                <img
+                                    className="w-full h-full object-cover"
+                                    src={`${api.defaults.baseURL}${profilePicture}`}
+                                    alt="Business profile"
+                                />
+                            )}
+                        </div>
+
+                        <div>
+                            <p className="text-sm font-medium">My Business</p>
+                            <p className="text-xs text-gray-400">Owner Account</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </>
+    );
+};
+
+export default OwnerSidebar;
