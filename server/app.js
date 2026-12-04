@@ -10,6 +10,11 @@ const cookieParser = require("cookie-parser");
 app.use("/uploads", express.static("uploads"));
 app.use(cookieParser());
 app.use(express.json());
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "OK"
+    });
+});
 app.use(express.urlencoded({ extended : false}));
 app.use(cors({
     origin : "https://stockpilot-not9.vercel.app",
