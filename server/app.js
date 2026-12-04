@@ -12,7 +12,7 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended : false}));
 app.use(cors({
-    origin : "https://stockpilot-not9.vercel.app/",
+    origin : "https://stockpilot-not9.vercel.app",
     credentials : true,
 }))
 
