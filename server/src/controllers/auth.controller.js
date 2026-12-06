@@ -1,6 +1,9 @@
 const express = require("express");
 const User = require("../models/user.model.js");
 const bcrypt = require("bcrypt");
+const crypto = require("crypto");
+const passwordReset = require("../models/passwordReset.model.js");
+const sendEmail = require("../services/email.service.js");
 const jwt = require("jsonwebtoken");
 
 const authCheck = async (req, res, next) => {
@@ -114,6 +117,162 @@ const userLogin = async (req, res) => {
     return res.status(200).json({ Message : "Login Successfully"});
 }
 
+const forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if(!user){
+            res.status(200).json({ Message : "If the account exists, an OTP has been sent."});
+        }
+
+        const otp = crypto.randomInt(100000, 1000000).toString();
+
+        const otpHash = crypto
+        .createHash("sha256")
+        .update(otp)
+        .digest("hex");
+
+        await passwordReset.deleteMany({ userId : user.userId });
+
+        await passwordReset.create({
+            userId : req.user.userId,
+            otpHash,
+            expiresAt: new Date(Date.now() + 5 * 60 * 1000)
+        });
+
+        await sendEmail(
+            user.email,
+            "StockPilot Password Reset",
+            `<h2>Password Reset</h2>
+             <p>Your OTP is: <strong>${otp}</strong></p>
+             <p>This OTP expires in 5 minutes.</p>`
+        )
+        
+        return res.status(200).json({ Message : "If the account exists, an OTP has been sent."});
+
+    } catch (error) {
+        console.error(error.message);
+        return res.status(500).json({ Error : "Internal Server Error"});
+    }
+}
+
+const verifyResetOTP = async (req, res) => {
+    try {
+        const { email, otp } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if(!user) {
+            return res.status(400).json({ Message : "Invalid or expired OTP"});
+        }
+
+        const resetRequest = await passwordReset.findOne({
+            userId : req.user.userId
+        });
+
+        if(!resetRequest) {
+            return res.status(400).json({ Message : "Invalid or expired OTP"});
+        }
+
+        if(resetRequest.expiresAt < new Date()) {
+            await passwordReset.deleteMany({ _id : resetRequest._id });
+
+            return res.status(400).json({ Message : "OTP has expired"});
+        }
+
+        if(resetRequest.attempts >= 5) {
+            await passwordReset.deleteOne({ _id : resetRequest._id});
+
+            return res.status(429).json({ Message : "Too many attempts. Request a new OTP."});
+        }
+
+        const otpHash = crypto
+        .createHash("sha256")
+        .update(otp)
+        .digest("hex");
+
+        if(otpHash !== resetRequest.otpHash){
+            resetRequest.attempts += 1;
+            await resetRequest.save();
+
+            return res.status(400).json({ Message : "Invalid OTP"});
+        }
+
+        const resetToken = crypto.randomBytes(32).toString("hex");
+
+        const resetTokenHash = crypto
+        .createHash("sha256")
+        .update(resetToken)
+        .digest("hex");
+
+        resetRequest.resetTokenHash = resetTokenHash;
+        resetRequest.resetTokenExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
+
+        await resetRequest.save();
+        
+        return res.status(200).json({
+            Message : "OTP verified successfully",
+            resetToken
+        });
+
+    } catch (error) {
+        console.error(error.message);
+        return res.status(500).json({ Error : "Internal Server Error"});   
+    }
+}
+
+const resetPassword = async (req, res) => {
+    try {
+        const { resetToken, newPassword } = req.body;
+        
+        if(!resetToken || !newPassword){
+            return res.status(400).json({ Message : "Reset Token and new password are required" });
+        }
+
+        const resetTokenHash = crypto
+        .createHash("sha256")
+        .update(resetToken)
+        .digest("hex");
+
+        const resetRequest = await passwordReset.findOne({
+            resetTokenHash
+        });
+
+        if(!resetRequest){
+            return res.status(400).json({ Message : "Invalid or expired reset token"});
+        }
+
+        if(resetRequest.resetTokenExpiresAt < new Date()){
+            await passwordReset.deleteOne({
+                _id : resetRequest._id
+            });
+            return res.status(400).json({ Message : "Reset Token has expired"});
+        }
+
+        const user = await User.findById(resetRequest.userId);
+
+        if(!user) {
+            return res.status(404).json({ Message : "User not found" })
+        }
+
+        user.password = newPassword;
+
+        await user.save();
+
+        await passwordReset.deleteOne({
+            _id : resetRequest._id
+        })
+
+        return res.status(200).json({ Message : "Password Reset Successfully"});
+
+    } catch (error) {
+        console.error(error.message);
+        return res.status(500).json({ Error : "Internal Server Error"});
+    }
+}
+
 const userLogout = async (req, res) => {
     res.clearCookie("token", {
         httpOnly : true,
@@ -129,5 +288,8 @@ module.exports = {
     userLogout,
     authCheck,
     getCurrentUser,
-    uploadProfilePicture
+    uploadProfilePicture,
+    forgotPassword,
+    verifyResetOTP,
+    resetPassword
 };

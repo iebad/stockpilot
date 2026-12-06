@@ -13,6 +13,7 @@ const pageTitles = {
 const OwnerNavbar = () => {
     const location = useLocation();
     const [profilePicture, setProfilePicture] = useState("");
+    const [userName, setUserName] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [error, setError] = useState("");
 
@@ -21,17 +22,18 @@ const OwnerNavbar = () => {
     const currentTitle = pageTitles[location.pathname] || "Dashboard";
 
     useEffect(() => {
-        const loadProfilePicture = async () => {
+        const loadProfile = async () => {
             setError("");
             try {
                 const response = await api.get("/api/auth/me");
                 setProfilePicture(response.data.user.profilePicture || "");
+                setUserName(response.data.user.name || "");
             } catch (error) {
                 setError("Failed to load profile picture");
             }
         };
 
-        loadProfilePicture();
+        loadProfile();
     }, []);
 
     const logoutUser = async () => {
@@ -85,15 +87,32 @@ const OwnerNavbar = () => {
                     alt="Profile"
                 />
             ) : (
-                "E"
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="w-12 h-12 rounded-full bg-slate-200 text-[#066649] shrink-0"
+                >
+                  {/* Head */}
+                  <circle cx="12" cy="9.5" r="4" />
+                  {/* Shoulders */}
+                  <path d="M4.5 21.5C4.5 17.634 7.85786 14.5 12 14.5C16.1421 14.5 19.5 17.634 19.5 21.5V24H4.5V21.5Z" />
+                </svg>
+
             )}
 
         </div>
 
         <div className="hidden sm:block text-left">
-            <p className="text-sm font-medium text-gray-800">
-                Ebad
-            </p>
+                {userName ? (
+                    <p className="text-sm font-medium text-gray-800">
+                            {userName}
+                    </p>
+                ) : (
+                    <p className="text-sm font-medium text-gray-800">
+                            My Business
+                    </p>
+                )}
 
             <p className="text-xs text-gray-500">
                 Business Owner

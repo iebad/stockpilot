@@ -3,10 +3,10 @@ import api from "../../services/api";
 
 const OwnerProfile = () => {
   const [currentPicture, setCurrentPicture] = useState("");
-  const [profilePicture, setProfilePicture] = useState(null);
+  const [profilePicture, setProfilePicture] = useState("");
 
   useEffect(() => {
-    const loadProfilePicture = async () => {
+    const loadProfile = async () => {
       try {
         const response = await api.get("/api/auth/me");
         setCurrentPicture(response.data.user.profilePicture || "");
@@ -15,7 +15,7 @@ const OwnerProfile = () => {
       }
     };
 
-    loadProfilePicture();
+    loadProfile();
   }, []);
 
   const handleForm = async (e) => {
@@ -58,15 +58,25 @@ const OwnerProfile = () => {
 
           {/* Profile Picture Preview */}
           <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-gray-100 bg-teal-50">
-            <img
-              src={
-                profilePicture
-                  ? URL.createObjectURL(profilePicture)
-                  : `${api.defaults.baseURL}${currentPicture}`
-              }
-              alt="Profile Picture"
-              className="h-full w-full object-cover"
-            />
+            {currentPicture ? (
+              <img 
+                  src={`${api.defaults.baseURL}${currentPicture}`}
+                  alt="Profile Picture"
+                  className="h-full w-full object-cover"
+                />
+            ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="w-24 h-24 rounded-full bg-slate-200 text-[#066649] shrink-0"
+                >
+                  {/* Head */}
+                  <circle cx="12" cy="9.5" r="4" />
+                  {/* Shoulders */}
+                  <path d="M4.5 21.5C4.5 17.634 7.85786 14.5 12 14.5C16.1421 14.5 19.5 17.634 19.5 21.5V24H4.5V21.5Z" />
+                </svg>
+            )}
           </div>
 
           {/* Upload */}

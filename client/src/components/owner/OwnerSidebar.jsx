@@ -12,19 +12,21 @@ const navigation = [
 
 const OwnerSidebar = () => {
     const [profilePicture, setProfilePicture] = useState(null);
+    const [userName, setUserName] = useState("");
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
-        const getProfilePicture = async () => {
+        const getProfile = async () => {
             try {
                 const response = await api.get("/api/auth/me");
                 setProfilePicture(response.data.user.profilePicture);
+                setUserName(response.data.user.name);
             } catch (error) {
                 console.error(error.message);
             }
         };
 
-        getProfilePicture();
+        getProfile();
     }, []);
 
     return (
@@ -97,17 +99,38 @@ const OwnerSidebar = () => {
                 <div className="mt-auto px-4 pb-6">
                     <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
                         <div className="w-10 h-10 shrink-0 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold overflow-hidden">
-                            {profilePicture && (
+                            {profilePicture ? (
                                 <img
                                     className="w-full h-full object-cover"
                                     src={`${api.defaults.baseURL}${profilePicture}`}
                                     alt="Business profile"
                                 />
+                            ) : (
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  fill="currentColor"
+                                  aria-hidden="true"
+                                  className="w-12 h-12 rounded-full bg-slate-200 text-[#066649] shrink-0"
+                                >
+                                  {/* Head */}
+                                  <circle cx="12" cy="9.5" r="4" />
+                                  {/* Shoulders */}
+                                  <path d="M4.5 21.5C4.5 17.634 7.85786 14.5 12 14.5C16.1421 14.5 19.5 17.634 19.5 21.5V24H4.5V21.5Z" />
+                                </svg>
+                                
                             )}
                         </div>
 
                         <div>
-                            <p className="text-sm font-medium">My Business</p>
+                            {userName ? (
+                                <p className="text-sm font-medium">
+                                    {userName}
+                                </p>
+                            ) : (
+                                <p className="text-sm font-medium">
+                                    My Business
+                                </p>
+                            )}
                             <p className="text-xs text-gray-400">Owner Account</p>
                         </div>
                     </div>
