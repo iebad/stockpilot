@@ -14,6 +14,9 @@ import OwnerProfile from './components/owner/OwnerProfile'
 import OwnerProducts from './components/owner/OwnerProducts'
 import OwnerSales from './components/owner/OwnerSales'
 import OwnerAnalytics from './components/owner/OwnerAnalytics'
+import ForgotPassword from './pages/auth/ForgotPassword'
+import VerifyOTP from './pages/auth/VerifyOTP'
+import ResetPassword from './pages/auth/ResetPassword'
 
 const App = () => {
   return (
@@ -27,6 +30,9 @@ const App = () => {
             <Route path='/contact' element={<ContactPage />} />
             <Route path='/register' element={<RegisterPage />} />
             <Route path='/login' element={<LoginPage /> } />
+            <Route path='/forgot-password' element={ <ForgotPassword />} />
+            <Route path='/verify-otp' element={<VerifyOTP />} />
+            <Route path='/reset-password' element={<ResetPassword />} />
         </Route>
 
 

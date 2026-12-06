@@ -124,7 +124,7 @@ const forgotPassword = async (req, res) => {
         const user = await User.findOne({ email });
 
         if(!user){
-            res.status(200).json({ Message : "If the account exists, an OTP has been sent."});
+           return res.status(200).json({ Message : "If the account exists, an OTP has been sent."});
         }
 
         const otp = crypto.randomInt(100000, 1000000).toString();
@@ -134,10 +134,10 @@ const forgotPassword = async (req, res) => {
         .update(otp)
         .digest("hex");
 
-        await passwordReset.deleteMany({ userId : user.userId });
+        await passwordReset.deleteMany({ userId : user._id });
 
         await passwordReset.create({
-            userId : req.user.userId,
+            userId : user._id,
             otpHash,
             expiresAt: new Date(Date.now() + 5 * 60 * 1000)
         });
@@ -169,7 +169,7 @@ const verifyResetOTP = async (req, res) => {
         }
 
         const resetRequest = await passwordReset.findOne({
-            userId : req.user.userId
+            userId : user._id
         });
 
         if(!resetRequest) {

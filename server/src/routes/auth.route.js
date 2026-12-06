@@ -9,8 +9,8 @@ router.post("/login", userLogin);
 router.post("/logout", userLogout);
 router.get("/auth/me", authMiddleware, authCheck, getCurrentUser);
 router.put("/profile-picture", authMiddleware, upload.single("ProfilePicture") , uploadProfilePicture)
-router.post("/forgot-password", authMiddleware, authCheck, forgotPassword);
-router.post("/verify-reset-otp", authMiddleware, authCheck, verifyResetOTP);
-router.post("/reset-password", authMiddleware, authCheck, resetPassword);
+router.post("/forgot-password",forgotPassword);
+router.post("/verify-reset-otp", verifyResetOTP);
+router.post("/reset-password", resetPassword);
 
 module.exports = router;
