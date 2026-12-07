@@ -6,6 +6,7 @@ const LoginForm = () => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
@@ -16,8 +17,9 @@ const LoginForm = () => {
         try {
           
           const response = await api.post('/api/login', {
-            email : email,
-            password : password
+            email,
+            password,
+            rememberMe
           });
 
           navigate("/owner");
@@ -100,17 +102,23 @@ const LoginForm = () => {
                 {/* Remember Me & Forgot Password */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
 
-                    <label className="flex cursor-pointer items-center gap-2">
+                    <div className="flex cursor-pointer items-center gap-2">
                         <input
                             type="checkbox"
                             name="rememberMe"
+                            checked={rememberMe}
+                            onChange={(e) => {
+                                setRememberMe(e.target.checked);
+                            }}
                             className="h-4 w-4 accent-[#22B879]"
                         />
 
-                        <span className="text-sm text-[#71877F]">
+                        <label
+                        htmlFor='rememberMe'
+                        className="text-sm text-[#71877F]">
                             Remember me
-                        </span>
-                    </label>
+                        </label>
+                    </div>
 
                     <a
                         href="/forgot-password"

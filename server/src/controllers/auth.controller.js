@@ -87,7 +87,7 @@ const userRegister = async (req, res) => {
 };
 
 const userLogin = async (req, res) => { 
-    const { email, password} = req.body;
+    const { email, password, rememberMe} = req.body;
 
     const user = await User.findOne({ email });
 
@@ -103,14 +103,19 @@ const userLogin = async (req, res) => {
 
         const token = jwt.sign(
             {userId : user._id},
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
+            {
+                expiresIn: rememberMe ? "30d" : "1d"
+            }
         )
 
         res.cookie("token", token, {
             httpOnly : true,
             sameSite : "none",
             secure : true,
-            maxAge : 1 * 24 * 60 * 60 * 1000
+            maxAge : rememberMe ?
+            30 * 24 * 60 * 60 * 1000 :
+            1 * 24 * 60 * 60 * 1000
         });
     
 
