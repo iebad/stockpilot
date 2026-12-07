@@ -20,7 +20,19 @@ const userSchema = mongoose.Schema({
         enum : ["admin" ,"owner", "staff"],
         default : "owner"
     },
-    profilePicture : {
+    ownerId : {
+        type : mongoose.Schema.Types.ObjectId,
+        ref : "User",
+        default : null
+    },
+    permissions : {
+        type : [{
+            type : String,
+            enum : ["sales", "products", "inventory", "analytics"],
+        }],
+        default : []
+    },
+        profilePicture : {
         type : String,
         default : ""
     }

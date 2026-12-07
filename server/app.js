@@ -4,6 +4,7 @@ const authRouter = require('./src/routes/auth.route');
 const productRouter = require("./src/routes/product.route");
 const salesRouter = require("./src/routes/sales.route");
 const contactRouter = require("./src/routes/contact.route");
+const staffRouter = require("./src/routes/staff.route");
 const app = express();
 const cookieParser = require("cookie-parser");
 
@@ -22,5 +23,6 @@ app.use(cors({
 }))
 
 app.use("/api", authRouter, productRouter, salesRouter, contactRouter);
+app.use("/api/staff", staffRouter);
 
 module.exports = app
