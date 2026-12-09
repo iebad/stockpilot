@@ -60,7 +60,7 @@ const OwnerProfile = () => {
           <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-gray-100 bg-teal-50">
             {currentPicture ? (
               <img 
-                  src={`${api.defaults.baseURL}${currentPicture}`}
+                  src={currentPicture}
                   alt="Profile Picture"
                   className="h-full w-full object-cover"
                 />

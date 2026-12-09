@@ -118,7 +118,7 @@ const OwnerSidebar = () => {
                             {profilePicture ? (
                                 <img
                                     className="w-full h-full object-cover"
-                                    src={`${api.defaults.baseURL}${profilePicture}`}
+                                    src={profilePicture}
                                     alt="Business profile"
                                 />
                             ) : (

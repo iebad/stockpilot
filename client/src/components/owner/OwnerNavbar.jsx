@@ -27,7 +27,7 @@ const OwnerNavbar = () => {
             setError("");
             try {
                 const response = await api.get("/api/auth/me");
-                setProfilePicture(response.data.user.profilePicture || "");
+                setProfilePicture(response.data.user.profilePicture);
                 setUserName(response.data.user.name || "");
                 setUserRole(response.data.user.role || []);
             } catch (error) {
@@ -85,7 +85,7 @@ const OwnerNavbar = () => {
             {profilePicture ? (
                 <img
                     className="w-full h-full object-cover"
-                    src={`${api.defaults.baseURL}${profilePicture}`}
+                    src={profilePicture}
                     alt="Profile"
                 />
             ) : (
