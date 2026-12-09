@@ -28,7 +28,7 @@ const userSchema = mongoose.Schema({
     permissions : {
         type : [{
             type : String,
-            enum : ["sales", "products", "inventory", "analytics"],
+            enum : ["sales", "products", "analytics"],
         }],
         default : []
     },

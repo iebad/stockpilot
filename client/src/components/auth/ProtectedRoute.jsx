@@ -1,36 +1,44 @@
 import { useEffect, useState } from "react";
-import api from '../../services/api';
+import api from "../../services/api";
 import { Navigate } from "react-router-dom";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, permission, ownerOnly = false }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const checkLogin = async() => {
+        const checkLogin = async () => {
             try {
-              const response = await api.get("/api/auth/me");
-      
-              setUser(response.data.user);
+                const response = await api.get("/api/auth/me");
+                setUser(response.data.user);
             } catch (error) {
-              setUser(null);
+                setUser(null);
             } finally {
-              setLoading(false);
+                setLoading(false);
             }
         };
 
         checkLogin();
-    
     }, []);
 
-    if(loading) return <p>Checking Login...</p>;
+    if (loading) return <p>Checking Login...</p>;
 
-    if(!user) return <Navigate to="/login" replace />
+    if (!user) return <Navigate to="/login" replace />;
 
-    if(user.role !== "owner") {
-        return <Navigate to="/login" replace />
+    if (ownerOnly && user.role !== "owner") {
+        return <p>Access Denied</p>;
     }
-    return children;
-}
 
-export default ProtectedRoute
+    if (
+        permission &&
+        user.role !== "owner" &&
+        user.role !== "admin" &&
+        !user.permissions?.includes(permission)
+    ) {
+        return <p>Access Denied</p>;
+    }
+
+    return children;
+};
+
+export default ProtectedRoute;

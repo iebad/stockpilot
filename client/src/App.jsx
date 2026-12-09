@@ -17,6 +17,8 @@ import OwnerAnalytics from './components/owner/OwnerAnalytics'
 import ForgotPassword from './pages/auth/ForgotPassword'
 import VerifyOTP from './pages/auth/VerifyOTP'
 import ResetPassword from './pages/auth/ResetPassword'
+import OwnerStaff from './components/owner/OwnerStaff'
+import OwnerWelcome from './components/owner/OwnerWelcome'
 
 const App = () => {
   return (
@@ -37,12 +39,13 @@ const App = () => {
 
 
         <Route path='/owner' element={<ProtectedRoute><OwnerLayout /></ProtectedRoute>} >
-            <Route path='/owner' element={<Navigate to="/owner/dashboard" replace />} />
-            <Route path='dashboard' element={ < OwnerDashboard />} />
-            <Route path='products' element={<OwnerProducts />} />
-            <Route path='sales' element={< OwnerSales />} />
-            <Route path='analytics' element={< OwnerAnalytics />} />
-            <Route path='profile' element={< OwnerProfile />} />
+            <Route index element={<OwnerWelcome />} />
+            <Route path='dashboard' element={ <ProtectedRoute ownerOnly>< OwnerDashboard /></ProtectedRoute>} />
+            <Route path='products' element={<ProtectedRoute permission="products"><OwnerProducts /></ProtectedRoute>} />
+            <Route path='sales' element={<ProtectedRoute permission="sales">< OwnerSales /></ProtectedRoute>} />
+            <Route path='analytics' element={<ProtectedRoute permission="analytics">< OwnerAnalytics /></ProtectedRoute>} />
+            <Route path='profile' element={<ProtectedRoute ownerOnly>< OwnerProfile /></ProtectedRoute>} />
+            <Route path='staff' element={<ProtectedRoute ownerOnly><OwnerStaff /></ProtectedRoute>} />
         </Route>
      </Routes>
     </>

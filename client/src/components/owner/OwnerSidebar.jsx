@@ -8,12 +8,15 @@ const navigation = [
     { name: "Products", path: "/owner/products", icon: "□" },
     { name: "Sales", path: "/owner/sales", icon: "↗" },
     { name: "Analytics", path: "/owner/analytics", icon: "▥" },
+    { name: "Staff", path: "/owner/staff", icon: "▥" }
 ];
 
 const OwnerSidebar = () => {
     const [profilePicture, setProfilePicture] = useState(null);
     const [userName, setUserName] = useState("");
     const [isOpen, setIsOpen] = useState(false);
+    const [userRole, setUserRole] = useState("");
+    const [permissions, setPermissions] = useState([]);
 
     useEffect(() => {
         const getProfile = async () => {
@@ -21,6 +24,8 @@ const OwnerSidebar = () => {
                 const response = await api.get("/api/auth/me");
                 setProfilePicture(response.data.user.profilePicture);
                 setUserName(response.data.user.name);
+                setUserRole(response.data.user.role);
+                setPermissions(response.data.user.permissions || []);
             } catch (error) {
                 console.error(error.message);
             }
@@ -28,6 +33,16 @@ const OwnerSidebar = () => {
 
         getProfile();
     }, []);
+
+    const filteredNavigation = navigation.filter((item) => {
+    if (userRole === "owner" || userRole === "admin") return true;
+
+    if (item.name === "Products") return permissions.includes("products");
+    if (item.name === "Sales") return permissions.includes("sales");
+    if (item.name === "Analytics") return permissions.includes("analytics");
+
+    return false;
+    });
 
     return (
         <>
@@ -73,7 +88,7 @@ const OwnerSidebar = () => {
                     </p>
 
                     <nav className="space-y-1">
-                        {navigation.map((item) => (
+                        {filteredNavigation.map((item) => (
                             <NavLink
                                 key={item.name}
                                 to={item.path}
@@ -98,6 +113,7 @@ const OwnerSidebar = () => {
                 {/* Business profile */}
                 <div className="mt-auto px-4 pb-6">
                     <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+                    {userRole === "owner" && (
                         <div className="w-10 h-10 shrink-0 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold overflow-hidden">
                             {profilePicture ? (
                                 <img
@@ -120,6 +136,7 @@ const OwnerSidebar = () => {
                                 
                             )}
                         </div>
+                    )}
 
                         <div>
                             {userName ? (
@@ -131,7 +148,7 @@ const OwnerSidebar = () => {
                                     My Business
                                 </p>
                             )}
-                            <p className="text-xs text-gray-400">Owner Account</p>
+                            <p className="text-xs text-gray-400 first-letter:capitalize">{userRole} Account</p>
                         </div>
                     </div>
                 </div>

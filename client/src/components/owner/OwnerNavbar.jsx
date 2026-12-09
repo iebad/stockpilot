@@ -16,6 +16,7 @@ const OwnerNavbar = () => {
     const [userName, setUserName] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [error, setError] = useState("");
+    const [userRole, setUserRole] = useState("");
 
     const navigate = useNavigate();
 
@@ -28,6 +29,7 @@ const OwnerNavbar = () => {
                 const response = await api.get("/api/auth/me");
                 setProfilePicture(response.data.user.profilePicture || "");
                 setUserName(response.data.user.name || "");
+                setUserRole(response.data.user.role || []);
             } catch (error) {
                 setError("Failed to load profile picture");
             }
@@ -77,7 +79,7 @@ const OwnerNavbar = () => {
         onClick={() => setDropdownOpen(!dropdownOpen)}
         className="flex items-center gap-3 cursor-pointer"
     >
-
+        {userRole === "owner" && (
         <div className="w-10 h-10 rounded-full bg-[#D9F5E9] text-[#145C48] flex items-center justify-center font-semibold overflow-hidden">
 
             {profilePicture ? (
@@ -102,6 +104,7 @@ const OwnerNavbar = () => {
             )}
 
         </div>
+        )}
 
         <div className="hidden sm:block text-left">
                 {userName ? (
@@ -110,12 +113,12 @@ const OwnerNavbar = () => {
                     </p>
                 ) : (
                     <p className="text-sm font-medium text-gray-800">
-                            My Business
+                            StockPilot User
                     </p>
                 )}
 
-            <p className="text-xs text-gray-500">
-                Business Owner
+            <p className="text-xs text-gray-500 first-letter:capitalize">
+                {userRole} Account
             </p>
         </div>
 
@@ -125,42 +128,73 @@ const OwnerNavbar = () => {
 
     {/* Dropdown */}
     {dropdownOpen && (
-        <div className="absolute right-0 top-full mt-3 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
+<div className="absolute right-0 top-full mt-3 w-64 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden z-50">
 
+    {/* Account Information */}
+    <div className="px-4 py-4 bg-gray-50 border-b border-gray-100">
+        <p className="text-sm font-semibold text-gray-800">
+            {userName || "My Account"}
+        </p>
+
+        <span className={`inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-medium capitalize ${
+            userRole === "owner"
+                ? "bg-green-100 text-green-800"
+                : "bg-blue-100 text-blue-800"
+        }`}>
+            {userRole === "owner" ? "Business Owner" : `${userRole} Account`}
+        </span>
+
+        {userRole === "staff" && (
+            <p className="text-xs text-gray-500 mt-2">
+                Your account access is managed by your owner.
+            </p>
+        )}
+    </div>
+
+    {/* Menu Options */}
+    <div className="p-2 space-y-1">
+
+        {userRole === "owner" && (
             <button
                 onClick={() => {
                     navigate("/owner/profile");
                     setDropdownOpen(false);
                 }}
-                className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
             >
+                <span className="text-lg">👤</span>
                 My Profile
             </button>
+        )}
 
+        {userRole === "owner" && (
             <button
                 onClick={() => {
                     navigate("/owner/settings");
                     setDropdownOpen(false);
                 }}
-                className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
             >
+                <span className="text-lg">⚙</span>
                 Settings
             </button>
+        )}
 
-            <div className="border-t border-gray-100 my-1"></div>
+        <div className="border-t border-gray-100 my-1" />
 
-            <button
-                onClick={
-                    () => {
-                    logoutUser()
-                    setDropdownOpen(false);
-                }}
-                className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50"
-            >
-                Logout
-            </button>
+        <button
+            onClick={() => {
+                logoutUser();
+                setDropdownOpen(false);
+            }}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+        >
+            <span className="text-lg">↪</span>
+            Logout
+        </button>
 
-        </div>
+    </div>
+</div>
     )}
 
 </div>

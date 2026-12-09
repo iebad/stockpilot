@@ -1,6 +1,5 @@
 const Product = require("../models/product.model");
 const Sales = require("../models/sales.model");
-const mongoose = require("mongoose");
 
 
 const createSales = async (req, res) => {
@@ -10,7 +9,7 @@ const createSales = async (req, res) => {
         for(const item of items) {
             const product = await Product.findOne({
                 _id : item.product,
-                createdBy : req.user.userId
+                createdBy : req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId
             })
 
             if(product.quantity < item.quantity) {
@@ -32,7 +31,7 @@ const createSales = async (req, res) => {
             items,
             totalAmount,
             status : "Completed",
-            createdBy : req.user.userId
+            createdBy : req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId
         })
 
         res.status(201).json({ message : "Sale created successfully"});
@@ -43,7 +42,7 @@ const createSales = async (req, res) => {
 
 const getAllSales = async (req, res) => {
     try {
-        const getSales = await Sales.find({createdBy : req.user.userId});
+        const getSales = await Sales.find({createdBy : req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId});
         if(!getSales) {
             return res.status(400).json({ Message : "Cannot Get Sales"});
         }
@@ -56,11 +55,16 @@ const getAllSales = async (req, res) => {
 
 const cancelSales = async (req, res) => {
 
+    const ownerId = req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId;
+
     const saleId = req.params.saleId
 
     try {
 
-        const sales = await Sales.findByIdAndUpdate(saleId,
+        const sales = await Sales.findByIdAndUpdate(
+            { _id : saleId,
+                createdBy : ownerId
+            },
             { status : "Cancelled"},
             { new : true }
         )
@@ -87,10 +91,13 @@ const cancelSales = async (req, res) => {
 
 const getRevenueAnalytics = async (req, res) => {
     try {
+
+        const ownerId = req.currentUser.role === "staff" ? req.currentUser.ownerId : req.currentUser._id;
+
         const revenue = await Sales.aggregate([
             {
                 $match : {
-                    createdBy : new mongoose.Types.ObjectId(req.user.userId),
+                    createdBy : ownerId,
                     status : "Completed",
                     createdAt : {
                         $gte : new Date(
