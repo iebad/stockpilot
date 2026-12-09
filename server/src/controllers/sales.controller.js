@@ -1,3 +1,4 @@
+const Notification = require("../models/notification.model");
 const Product = require("../models/product.model");
 const Sales = require("../models/sales.model");
 
@@ -16,9 +17,28 @@ const createSales = async (req, res) => {
                 return res.status(400).json({ message : "Not Enough Stock"});
             }
 
+            const previousStatus = product.status;
+
             product.quantity -= item.quantity;
 
             await product.save();
+
+            if(product.status !== previousStatus && ["Low Stock", "Out of Stock"].includes(product.status)){
+                const notification = await Notification.create({
+                    ownerId : product.createdBy,
+                    productId : product._id,
+                    type : product.status,
+                    message : `${product.productName} is ${product.status.toLowerCase()}.`
+                })
+
+                const socketIO = req.app.get("io");
+
+                if(socketIO) {
+                    socketIO.to(`owner:${product.createdBy.toString()}`)
+                    .emit("newNotification", notification);
+                }
+            }
+
         }
 
         if(!customerName || !paymentMethod || !items || !totalAmount){
@@ -36,13 +56,14 @@ const createSales = async (req, res) => {
 
         res.status(201).json({ message : "Sale created successfully"});
     } catch (error) {
-        res.status(403).json({ Message : error.message});
+        console.error(error.message);
+        res.status(500).json({ Error : "Internal Server Error"});
     }
 }
 
 const getAllSales = async (req, res) => {
     try {
-        const getSales = await Sales.find({createdBy : req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId});
+        const getSales = await Sales.find({createdBy : req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId}).sort({ createdAt : -1});
         if(!getSales) {
             return res.status(400).json({ Message : "Cannot Get Sales"});
         }

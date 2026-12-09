@@ -75,7 +75,7 @@ const OwnerProducts = () => {
 
         window.location.reload();
 
-        const response = await api.get("/products");
+        const response = await api.get("/api/get-product");
         setProducts(response.data.product);
       } catch (error) {
         console.error(error);

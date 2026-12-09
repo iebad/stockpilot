@@ -10,13 +10,14 @@ const pageTitles = {
     "/owner/analytics": "Analytics",
     "/owner/settings": "Settings",
 };
-const OwnerNavbar = () => {
+const OwnerNavbar = ({ notifications = [] }) => {
     const location = useLocation();
     const [profilePicture, setProfilePicture] = useState("");
     const [userName, setUserName] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [error, setError] = useState("");
     const [userRole, setUserRole] = useState("");
+    const [notificationOpen, setNotificationOpen] = useState(false);
 
     const navigate = useNavigate();
 
@@ -66,11 +67,64 @@ const OwnerNavbar = () => {
             <div className="flex items-center gap-5">
 
                 {/* Notifications */}
-                <button className="relative w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-600">
-                    ♧
+<div className="relative">
 
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500" />
-                </button>
+    <button
+        onClick={() => setNotificationOpen(!notificationOpen)}
+        className="relative w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-600"
+    >
+        ♧
+
+        {notifications.filter(n => !n.isRead).length > 0 && (
+            <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1">
+                {notifications.filter(n => !n.isRead).length}
+            </span>
+        )}
+    </button>
+
+    {/* Notification Dropdown */}
+    {notificationOpen && (
+        <div className="absolute right-0 top-full mt-3 w-80 bg-white border border-gray-200 rounded-2xl shadow-xl z-50 overflow-hidden">
+
+            <div className="px-4 py-3 border-b border-gray-100 flex justify-between">
+                <h3 className="font-semibold text-gray-800">
+                    Notifications
+                </h3>
+                <span className="text-xs text-gray-500">
+                    {notifications.length} total
+                </span>
+            </div>
+
+            <div className="max-h-80 overflow-y-auto">
+                {notifications.length === 0 ? (
+                    <p className="text-sm text-gray-500 text-center py-8">
+                        No notifications yet
+                    </p>
+                ) : (
+                    notifications.map(notification => (
+                        <div
+                            key={notification._id}
+                            className="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"
+                        >
+                            <p className="text-sm font-medium text-gray-800">
+                                {notification.type}
+                            </p>
+
+                            <p className="text-sm text-gray-600 mt-1">
+                                {notification.message}
+                            </p>
+
+                            <p className="text-xs text-gray-400 mt-2">
+                                {new Date(notification.createdAt).toLocaleString()}
+                            </p>
+                        </div>
+                    ))
+                )}
+            </div>
+        </div>
+    )}
+
+</div>
 
 {/* Profile Dropdown */}
 <div className="relative">

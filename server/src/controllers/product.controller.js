@@ -1,3 +1,4 @@
+const Notification = require("../models/notification.model");
 const Product = require("../models/product.model");
 
 
@@ -38,6 +39,23 @@ const addProduct = async (req, res) => {
             createdBy : req.currentUser.role === "staff" ?
             req.currentUser.ownerId : req.user.userId
         });
+
+        if(createProduct.status === "Low Stock" || createProduct.status === "Out of Stock") {
+            const notification = await Notification.create({
+                ownerId : createProduct.createdBy,
+                productId : createProduct._id,
+                type : createProduct.status,
+                message : `${createProduct.productName} is ${createProduct.status.toLowerCase()}.`
+            })
+
+            const io = req.app.get("io");
+    
+            if(io){
+                io.to(`owner:${createProduct.createdBy.toString()}`)
+                .emit("newNotification", notification)
+            }
+        }
+
     
         return res.status(201).json({
             Message: "Product Created Successfully",
@@ -57,6 +75,10 @@ const updateProduct = async (req, res) => {
 
         const { productName, category, price, quantity } = req.body;
 
+        const numericQuantity = Number(quantity);
+
+        const status = numericQuantity === 0 ? "Out of Stock" : numericQuantity >= 10 ? "In Stock" : "Low Stock";
+
         const product = await Product.findOneAndUpdate(
             { _id : req.params.id,
                 createdBy : ownerId
@@ -65,10 +87,12 @@ const updateProduct = async (req, res) => {
                 productName,
                 category,
                 price,
-                quantity
+                quantity,
+                status
             },
             { new : true }
         )
+
 
         if(!product) {
             return res.status(404).json({ Message : "Product not found"});

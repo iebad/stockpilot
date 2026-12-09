@@ -6,6 +6,7 @@ const salesRouter = require("./src/routes/sales.route");
 const contactRouter = require("./src/routes/contact.route");
 const staffRouter = require("./src/routes/staff.route");
 const analyticsRouter = require("./src/routes/analytics.route");
+const notificationRouter = require("./src/routes/notification.route");
 const app = express();
 const cookieParser = require("cookie-parser");
 
@@ -19,11 +20,15 @@ app.get("/health", (req, res) => {
 });
 app.use(express.urlencoded({ extended : false}));
 app.use(cors({
-    origin : "https://stockpilot-inv.vercel.app",
+    origin : [
+    "http://localhost:5173",
+    "https://stockpilot-inv.vercel.app"
+    ],
     credentials : true,
 }))
 
 app.use("/api", authRouter, productRouter, salesRouter, contactRouter, analyticsRouter);
 app.use("/api/staff", staffRouter);
+app.use("/api/notifications", notificationRouter);
 
 module.exports = app
