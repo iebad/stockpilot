@@ -25,6 +25,11 @@ const userSchema = mongoose.Schema({
         ref : "User",
         default : null
     },
+    lowStockThreshold : {
+        type : Number,
+        enum : [5, 10, 20],
+        default : 10
+    },
     permissions : {
         type : [{
             type : String,

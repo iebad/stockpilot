@@ -1,5 +1,6 @@
 const Notification = require("../models/notification.model");
 const Product = require("../models/product.model");
+const User = require("../models/user.model");
 
 
 const getAllProducts = async (req, res) => {
@@ -75,9 +76,12 @@ const updateProduct = async (req, res) => {
 
         const { productName, category, price, quantity } = req.body;
 
+        const owner = await User.findById(ownerId).select("lowStockThreshold");
+        
+        const threshold = owner?.lowStockThreshold ?? 10;
         const numericQuantity = Number(quantity);
 
-        const status = numericQuantity === 0 ? "Out of Stock" : numericQuantity >= 10 ? "In Stock" : "Low Stock";
+        const status = numericQuantity === 0 ? "Out of Stock" : numericQuantity <= threshold ? "Low Stock" : "In Stock";
 
         const product = await Product.findOneAndUpdate(
             { _id : req.params.id,
@@ -87,10 +91,12 @@ const updateProduct = async (req, res) => {
                 productName,
                 category,
                 price,
-                quantity,
+                quantity : numericQuantity,
                 status
             },
-            { new : true }
+            { new : true,
+                runValidators : true
+             }
         )
 
 

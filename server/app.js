@@ -7,6 +7,7 @@ const contactRouter = require("./src/routes/contact.route");
 const staffRouter = require("./src/routes/staff.route");
 const analyticsRouter = require("./src/routes/analytics.route");
 const notificationRouter = require("./src/routes/notification.route");
+const settingsRouter = require("./src/routes/settings.route");
 const app = express();
 const cookieParser = require("cookie-parser");
 
@@ -30,5 +31,6 @@ app.use(cors({
 app.use("/api", authRouter, productRouter, salesRouter, contactRouter, analyticsRouter);
 app.use("/api/staff", staffRouter);
 app.use("/api/notifications", notificationRouter);
+app.use("/api/settings", settingsRouter);
 
 module.exports = app

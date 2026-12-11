@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import RegisterPage from './pages/auth/RegisterPage'
 import LoginPage from './pages/auth/LoginPage'
 import LandingPage from './pages/public/LandingPage'
@@ -19,6 +19,7 @@ import VerifyOTP from './pages/auth/VerifyOTP'
 import ResetPassword from './pages/auth/ResetPassword'
 import OwnerStaff from './components/owner/OwnerStaff'
 import OwnerWelcome from './components/owner/OwnerWelcome'
+import OwnerSettings from './components/owner/OwnerSettings'
 
 const App = () => {
   return (
@@ -46,6 +47,7 @@ const App = () => {
             <Route path='analytics' element={<ProtectedRoute permission="analytics">< OwnerAnalytics /></ProtectedRoute>} />
             <Route path='profile' element={<ProtectedRoute ownerOnly>< OwnerProfile /></ProtectedRoute>} />
             <Route path='staff' element={<ProtectedRoute ownerOnly><OwnerStaff /></ProtectedRoute>} />
+            <Route path='settings' element={<ProtectedRoute ownerOnly><OwnerSettings /></ProtectedRoute>} />
         </Route>
      </Routes>
     </>

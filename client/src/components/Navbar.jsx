@@ -1,8 +1,34 @@
 import { useState } from "react";
+import api from "../services/api";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [profile, setProfile] = useState("");
+    const [dropdownBtn, setDropdownBtn] = useState(false);
 
+    const navigate = useNavigate();
+
+    const logoutUser = async () => {
+        await api.post("/api/logout");
+        window.location.reload();
+    }
+    
+    useEffect(() => {
+        const getProfile = async () => {
+            try {
+              const response = await api.get("/api/auth/me");
+              setProfile(response.data.user);
+            } catch (error) {
+              console.error(error.message);
+            }
+        }
+    
+      getProfile();
+      
+    }, [])
+    
     const navLinks = [
         { name: "Home", href: "/" },
         { name: "Features", href: "/features" },
@@ -11,6 +37,7 @@ const Navbar = () => {
     ];
 
     const closeMenu = () => setIsOpen(false);
+
 
     return (
         <header className="sticky top-0 z-50 border-b border-[#DDEBE5] bg-[#F1F8F5]/95 backdrop-blur-md">
@@ -69,6 +96,23 @@ const Navbar = () => {
                 </div>
 
                 {/* Desktop Actions */}
+                {profile ? (
+                <button className="flex gap-4 items-center cursor-pointer hover:bg-gray-200 transition-all px-2 py-2 rounded-2xl"
+                    onClick={() => setDropdownBtn(!dropdownBtn)}
+                    >
+                            {profile.profilePicture ? (
+                                <div className="w-10 h-10 overflow-hidden rounded-full">
+                                        <img src={profile.profilePicture} alt="" />
+                                </div>
+                            ) : (
+                                ""
+                            )}
+                        <div className="text-start">
+                            <h3 className="text-sm font-medium px-2 first-letter:capitalize">{profile.name}</h3>
+                            <h4 className="first-letter:capitalize text-sm bg-green-200 rounded-full px-2">{profile.role} Account</h4>
+                        </div>
+                    </button>
+                ) : (
                 <div className="hidden items-center gap-3 md:flex">
                     <a
                         href="/login"
@@ -84,6 +128,74 @@ const Navbar = () => {
                         Get Started
                     </a>
                 </div>
+                )}
+
+<div className={`absolute right-30 top-full mt-3 w-64 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden z-50 ${dropdownBtn ? "block" : "hidden"}`}>
+    {/* Account Information */}
+    <div className="px-4 py-4 bg-gray-50 border-b border-gray-100">
+        <p className="text-sm font-semibold text-gray-800">
+            {profile.name || "My Account"}
+        </p>
+
+        <span className={`inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-medium capitalize ${
+            profile.role === "owner"
+                ? "bg-green-100 text-green-800"
+                : "bg-blue-100 text-blue-800"
+        }`}>
+            {profile.role === "owner" ? "Business Owner" : `${profile.role} Account`}
+        </span>
+
+        {profile.role === "staff" && (
+            <p className="text-xs text-gray-500 mt-2">
+                Your account access is managed by your owner.
+            </p>
+        )}
+    </div>
+
+    {/* Menu Options */}
+    <div className="p-2 space-y-1">
+
+        {profile.role === "owner" && (
+            <button
+                onClick={() => {
+                    navigate("/owner/profile");
+                    setDropdownBtn(false);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+            >
+                <span className="text-lg">👤</span>
+                My Profile
+            </button>
+        )}
+
+        {profile.role === "owner" && (
+            <button
+                onClick={() => {
+                    navigate("/owner/settings");
+                    setDropdownBtn(false);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+            >
+                <span className="text-lg">⚙</span>
+                Settings
+            </button>
+        )}
+
+        <div className="border-t border-gray-100 my-1" />
+
+        <button
+            onClick={() => {
+                logoutUser();
+                setDropdownBtn(false);
+            }}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+        >
+            <span className="text-lg">↪</span>
+            Logout
+        </button>
+
+    </div>
+</div>
 
                 {/* Mobile Menu Button */}
                 <button

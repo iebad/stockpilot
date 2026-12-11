@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const User = require("./user.model");
 
 const productSchema = mongoose.Schema({
     productName : {
@@ -34,13 +35,18 @@ const productSchema = mongoose.Schema({
     }
 }, {timestamps : true});
 
-productSchema.pre("save", function () {
+productSchema.pre("save", async function () {
+
+    const owner = await User.findById(this.createdBy).select("lowStockThreshold");
+
+    const threshold = owner?.lowStockThreshold ?? 10;
+
     if(this.quantity === 0) {
         this.status = "Out of Stock";
-    }else if (this.quantity >= 10) {
-        this.status = "In Stock";
-    } else {
+    }else if (this.quantity <= threshold) {
         this.status = "Low Stock";
+    } else {
+        this.status = "In Stock";
     }
 })
 
