@@ -30,6 +30,8 @@ const getCurrentUser = (req, res) => {
     return res.status(200).json({ user: req.currentUser });
 }
 
+// Update User Info
+
 const uploadProfilePicture = async (req, res) => {
     try {
         const user = await User.findById(req.user.userId).select("-password");
@@ -45,6 +47,77 @@ const uploadProfilePicture = async (req, res) => {
         res.status(200).json({ Message : "Profile Picture Updated Successfully" });
     } catch (error) {
         console.error(error.message);
+    }
+}
+
+const updateProfile = async (req, res) => {
+    try {
+        const { name, email } = req.body;
+
+        if( !name && !email ) {
+            return res.status(400).json({ Message : "Name and email are required"});
+        }
+
+        const existingUser = await User.findOne({ email : email, _id : {$ne: req.user.userId} });
+
+        if(existingUser){
+            return res.status(409).json({ Message : "Email already in use"})
+        }
+
+        const user = await User.findByIdAndUpdate(
+            req.user.userId,
+            {
+                name,
+                email
+            },
+            {
+                new : true,
+                runValidators : true
+            }
+        ).select("-password");
+
+        if(!user){
+            return res.status(404).json({ Message : "User not found"});
+        }
+
+        res.status(200).json({ Message : "Profile Updated Successfully", user});
+    } catch (error) {
+        console.error(error.message);
+        return res.status(500).json({ Error : "Internal Server Error"});
+    }
+}
+
+const changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword} = req.body;
+
+        if(!currentPassword || !newPassword){
+            return res.status(400).json({ Message : "Please fill all fields"});
+        }
+
+        const user = await User.findById(req.user.userId);
+
+        if(!user){
+            return res.status(400).json({ Message : "User not found"});
+        }
+
+        const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+        if(!isMatch){
+            return res.status(400).json({ Message : "Correct password is incorrect"});
+        }
+
+        if(currentPassword === newPassword) {
+            return res.status(400).json({ Message : "New password must be different"});
+        }
+
+        user.password = newPassword;
+        await user.save();
+
+        res.status(200).json({ Message : "Password changed successfully"});
+    } catch (error) {
+        console.error(error.message);
+        return res.status(500).json({ Error : "Internal Server Error"});
     }
 }
 
@@ -296,5 +369,7 @@ module.exports = {
     uploadProfilePicture,
     forgotPassword,
     verifyResetOTP,
-    resetPassword
+    resetPassword,
+    updateProfile,
+    changePassword
 };

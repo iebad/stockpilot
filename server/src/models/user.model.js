@@ -40,6 +40,26 @@ const userSchema = mongoose.Schema({
         profilePicture : {
         type : String,
         default : ""
+    },
+    businessName : {
+        type : String,
+        trim : true,
+        default : ""
+    },
+    businessEmail : {
+        type : String,
+        trim : true,
+        default : ""
+    },
+    businessPhone : {
+        type : String,
+        trim : true,
+        default : ""
+    },
+    businessAddress : {
+        type : String,
+        trim : true,
+        default : ""
     }
 }, {timestamps: true} );
 
