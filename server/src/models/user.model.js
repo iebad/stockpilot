@@ -30,6 +30,11 @@ const userSchema = mongoose.Schema({
         enum : [5, 10, 20],
         default : 10
     },
+    theme : {
+        type : String,
+        enum : ["light", "dark"],
+        default : "light"
+    },
     permissions : {
         type : [{
             type : String,

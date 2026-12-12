@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import api from "../../services/api";
 
 const navigation = [
+    { name: "Home", path: "/", icon: "|^|" },
     { name: "Dashboard", path: "/owner/dashboard", icon: "▦" },
     { name: "Products", path: "/owner/products", icon: "□" },
     { name: "Sales", path: "/owner/sales", icon: "↗" },

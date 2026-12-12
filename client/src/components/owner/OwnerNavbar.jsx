@@ -50,7 +50,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
     }
 
     return (
-        <header className="h-20 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
+        <header className="h-20 bg-white dark:bg-gray-700 border-b border-gray-200 px-8 flex items-center justify-between">
 
             {/* Page title */}
             <div className="max-md:ml-10">
@@ -207,7 +207,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
 
     {/* Menu Options */}
     <div className="p-2 space-y-1">
-
+ 
         {userRole === "owner" && (
             <button
                 onClick={() => {

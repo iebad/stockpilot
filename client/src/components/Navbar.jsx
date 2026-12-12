@@ -2,13 +2,16 @@ import { useState } from "react";
 import api from "../services/api";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import useThemeToggle from "../hooks/useThemeToggle";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [profile, setProfile] = useState("");
     const [dropdownBtn, setDropdownBtn] = useState(false);
-
+    
     const navigate = useNavigate();
+
+    const { theme , handleThemeToggle} = useThemeToggle();
 
     const logoutUser = async () => {
         await api.post("/api/logout");
@@ -40,7 +43,7 @@ const Navbar = () => {
 
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[#DDEBE5] bg-[#F1F8F5]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-50 border-b border-[#DDEBE5] bg-[#F1F8F5]/95 dark:bg-[#06443F] backdrop-blur-md">
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
 
                 {/* Logo */}
@@ -49,7 +52,7 @@ const Navbar = () => {
                     className="flex items-center gap-2.5"
                     onClick={closeMenu}
                 >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06443F]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06443F] dark:bg-white">
                         <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -60,16 +63,14 @@ const Navbar = () => {
                                 d="M4 7.5L12 3L20 7.5L12 12L4 7.5Z"
                                 fill="#22B879"
                             />
-                            <path
+                            <path className="stroke-white dark:stroke-[#06443F]"
                                 d="M4 12L12 16.5L20 12"
-                                stroke="white"
                                 strokeWidth="2"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                             />
-                            <path
+                            <path className="stroke-white dark:stroke-[#06443F]"
                                 d="M4 16.5L12 21L20 16.5"
-                                stroke="white"
                                 strokeWidth="2"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
@@ -77,7 +78,7 @@ const Navbar = () => {
                         </svg>
                     </div>
 
-                    <span className="text-xl font-bold tracking-tight text-[#06443F]">
+                    <span className="text-xl font-bold tracking-tight text-[#06443F] dark:text-white">
                         Stock<span className="text-[#22B879]">Pilot</span>
                     </span>
                 </a>
@@ -88,12 +89,22 @@ const Navbar = () => {
                         <a
                             key={link.name}
                             href={link.href}
-                            className="text-sm font-medium text-[#49655E] transition-colors hover:text-[#22B879]"
+                            className="text-sm font-medium text-[#49655E] dark:text-[#f5f5f5] transition-colors hover:text-[#22B879]"
                         >
                             {link.name}
                         </a>
                     ))}
                 </div>
+
+                {profile && (
+                                <button
+                                    onClick={handleThemeToggle}
+                                    className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+                                    title="Toggle theme"
+                                >
+                                    {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+                                </button>
+                )}
 
                 {/* Desktop Actions */}
                 {profile ? (
@@ -108,7 +119,7 @@ const Navbar = () => {
                                 ""
                             )}
                         <div className="text-start">
-                            <h3 className="text-sm font-medium px-2 first-letter:capitalize">{profile.name}</h3>
+                            <h3 className="text-sm font-medium px-2 first-letter:capitalize dark:text-white">{profile.name}</h3>
                             <h4 className="first-letter:capitalize text-sm bg-green-200 rounded-full px-2">{profile.role} Account</h4>
                         </div>
                     </button>
@@ -154,6 +165,18 @@ const Navbar = () => {
 
     {/* Menu Options */}
     <div className="p-2 space-y-1">
+        {profile.role === "owner" && (
+            <button
+                onClick={() => {
+                    navigate("/owner/dashboard");
+                    setDropdownBtn(false);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+            >
+                <span className="text-lg">🏠</span>
+                Dashboard
+            </button>
+        )}
 
         {profile.role === "owner" && (
             <button

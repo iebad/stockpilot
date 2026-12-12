@@ -7,6 +7,15 @@ const OwnerSettings = () => {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
+    const [businessName, setBusinessName] = useState("");
+    const [businessEmail, setBusinessEmail] = useState("");
+    const [businessPhone, setBusinessPhone] = useState("");
+    const [businessAddress, setBusinessAddress] = useState("");
+    
+    const [businessLoading, setBusinessLoading] = useState(true);
+    const [businessSaving, setBusinessSaving] = useState(false);
+    const [businessMessage, setBusinessMessage] = useState("");
+    const [businessError, setBusinessError] = useState("");
 
     useEffect(() => {
         const fetchSettings = async () => {
@@ -40,6 +49,50 @@ const OwnerSettings = () => {
             setSaving(false);
         }
     };
+
+    useEffect(() => {
+    const fetchBusiness = async () => {
+        try {
+            const response = await api.get("/api/settings/business");
+
+            setBusinessName(response.data.business.businessName || "");
+            setBusinessEmail(response.data.business.businessEmail || "");
+            setBusinessPhone(response.data.business.businessPhone || "");
+            setBusinessAddress(response.data.business.businessAddress || "");
+
+        } catch (error) {
+            setBusinessError(error.response?.data?.Message || "Failed to load business information");
+        } finally {
+            setBusinessLoading(false);
+        }
+    };
+
+    fetchBusiness();
+}, []);
+
+const handleBusinessSave = async () => {
+    setBusinessSaving(true);
+    setBusinessMessage("");
+    setBusinessError("");
+
+    try {
+        const response = await api.patch("/api/settings/business", {
+            businessName,
+            businessEmail,
+            businessPhone,
+            businessAddress
+        });
+
+        setBusinessMessage(response.data.Message);
+
+    } catch (error) {
+        setBusinessError(
+            error.response?.data?.Message || "Failed to update business information"
+        );
+    } finally {
+        setBusinessSaving(false);
+    }
+};
 
     return (
         <div className="space-y-8">
@@ -129,6 +182,100 @@ const OwnerSettings = () => {
                 )}
 
             </div>
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 max-w-3xl">
+
+    <div className="mb-6">
+        <h2 className="text-lg font-semibold text-gray-800">
+            Business Profile
+        </h2>
+        <p className="text-sm text-gray-500 mt-1">
+            Manage your business information.
+        </p>
+    </div>
+
+    {businessLoading ? (
+        <p className="text-sm text-gray-500">
+            Loading business information...
+        </p>
+    ) : (
+        <div className="space-y-5">
+
+            <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Business Name
+                </label>
+                <input
+                    type="text"
+                    value={businessName}
+                    onChange={(e) => setBusinessName(e.target.value)}
+                    placeholder="Enter business name"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Business Email
+                </label>
+                <input
+                    type="email"
+                    value={businessEmail}
+                    onChange={(e) => setBusinessEmail(e.target.value)}
+                    placeholder="Enter business email"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Business Phone
+                </label>
+                <input
+                    type="tel"
+                    value={businessPhone}
+                    onChange={(e) => setBusinessPhone(e.target.value)}
+                    placeholder="Enter business phone"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Business Address
+                </label>
+                <textarea
+                    value={businessAddress}
+                    onChange={(e) => setBusinessAddress(e.target.value)}
+                    placeholder="Enter business address"
+                    rows="3"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500 resize-none"
+                />
+            </div>
+
+            <button
+                onClick={handleBusinessSave}
+                disabled={businessSaving}
+                className="px-6 py-3 rounded-xl bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+            >
+                {businessSaving ? "Saving..." : "Save Changes"}
+            </button>
+
+            {businessMessage && (
+                <p className="text-sm text-green-600">
+                    {businessMessage}
+                </p>
+            )}
+
+            {businessError && (
+                <p className="text-sm text-red-600">
+                    {businessError}
+                </p>
+            )}
+
+        </div>
+    )}
+
+</div>
         </div>
     );
 };

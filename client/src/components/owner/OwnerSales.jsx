@@ -486,7 +486,25 @@ function OwnerSales() {
                                         </td>
 
                                         <td className="px-6 py-4 text-sm text-gray-700">
-                                            {sale.items.reduce((total, item) => total + item.quantity, 0)}
+                                            <div className="flex flex-col gap-1">
+                                                {sale.items.map((item, index) => {
+                                                    const selectedProduct =
+                                                        typeof item.product === "object" && item.product !== null
+                                                            ? item.product
+                                                            : products.find(
+                                                                (product) => product._id === item.product
+                                                            );
+                                                        
+                                                    return (
+                                                        <span key={item._id || index}>
+                                                            {selectedProduct?.productName || "Product unavailable"}
+                                                            <span className="ml-1 text-gray-400">
+                                                                × {item.quantity}
+                                                            </span>
+                                                        </span>
+                                                    );
+                                                })}
+                                            </div>
                                         </td>
 
                                         <td className="px-6 py-4 text-sm text-gray-700">

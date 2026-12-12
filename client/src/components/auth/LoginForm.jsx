@@ -22,7 +22,10 @@ const LoginForm = () => {
             rememberMe
           });
 
+
           navigate("/owner");
+
+          window.location.reload();
           
         } catch (error) {
           setError("Invalid Credentials");
