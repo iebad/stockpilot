@@ -1,9 +1,6 @@
 # StockPilot
 
-StockPilot is a full-stack inventory and sales management application for
-business owners and staff. It includes product management, sales tracking,
-analytics, staff permissions, notifications, authentication, and account
-settings.
+StockPilot is a full-stack inventory and sales management SaaS application designed for business owners and their staff. It provides a centralized platform for managing products, tracking sales, monitoring business performance, managing staff permissions, and handling business operations.
 
 ## Features
 
@@ -123,9 +120,7 @@ npm run dev --prefix client
 
 ## API routes
 
-The backend exposes routes under `/api`, including authentication, products,
-sales, contact, staff, analytics, notifications, and settings. The health
-endpoint is available at `/health`.
+The SaaS backend exposes routes under `/api`, including authentication, products, sales, contact, staff, analytics, notifications, and settings. The health endpoint is available at `/health`.
 
 ## Production build
 
