@@ -2,7 +2,16 @@ import { useState } from "react";
 import api from "../services/api";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import useThemeToggle from "../hooks/useThemeToggle";
+import { NavLink } from "react-router-dom";
+import { motion, LayoutGroup, easeInOut} from "framer-motion";
+import {
+    Settings,
+    LayoutDashboard,
+    LogOut,
+    User
+} from "lucide-react";
+
+
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +20,38 @@ const Navbar = () => {
     
     const navigate = useNavigate();
 
-    const { theme , handleThemeToggle} = useThemeToggle();
+
+    const menuItems = [
+        {
+            label: "Dashboard",
+            href: "/owner/dashboard",
+            icon: <LayoutDashboard className="w-4 h-4 text-[#050505] dark:text-[#f1f1f1]" />,
+            show: profile?.role === "owner",
+        },
+        {
+            label: "My Profile",
+            href: "/owner/profile",
+            icon: <User className="w-4 h-4 text-[#050505] dark:text-[#f1f1f1]" />,
+            show: profile?.role === "owner",
+        },
+        {
+            label: "Settings",
+            href: "/owner/settings",
+            icon: <Settings className="w-4 h-4 text-[#050505] dark:text-[#f1f1f1]" />,
+            show: profile?.role === "owner",
+        },
+    ];
+
+    const handleNavigation = (path) => {
+        navigate(path);
+        setDropdownBtn(false);
+    };
+
+    const handleLogout = () => {
+        logoutUser();
+        setDropdownBtn(false);
+    };
+
 
     const logoutUser = async () => {
         await api.post("/api/logout");
@@ -40,75 +80,105 @@ const Navbar = () => {
     ];
 
     const closeMenu = () => setIsOpen(false);
+    const closeDropdown = () => setDropdownBtn(false);
 
+    
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[#DDEBE5] bg-[#F1F8F5]/95 dark:bg-[#06443F] backdrop-blur-md">
+        <header className="fixed top-0 w-full z-50 backdrop-blur-md">
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+                {/* Mobile Menu Button */}
+                <button
+                    type="button"
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="flex h-10 w-10 z-50 items-center justify-center rounded-xl text-[#019c59] transition-colors hover:bg-[#E1F0E9] md:hidden"
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isOpen}
+                    aria-controls="mobile-menu"
+                >
+                    <span className="relative flex h-3 w-6 items-center justify-center">
+
+                        {/* Top Line */}
+                        <motion.span
+                            className="absolute h-0.5 w-6 rounded-full bg-current"
+                            animate={{
+                                top: isOpen ? "50%" : "0%",
+                                rotate: isOpen ? 45 : 0,
+                                y: isOpen ? "-50%" : 0,
+                            }}
+                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                        />
+
+                        {/* Bottom Line */}
+                        <motion.span
+                            className="absolute h-0.5 w-6 rounded-full bg-current"
+                            animate={{
+                                top: isOpen ? "50%" : "100%",
+                                rotate: isOpen ? -45 : 0,
+                                y: isOpen ? "-50%" : "-100%",
+                            }}
+                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                        />
+
+                    </span>
+                </button>
 
                 {/* Logo */}
                 <a
                     href="/"
-                    className="flex items-center gap-2.5"
+                    className="flex items-center gap-2"
                     onClick={closeMenu}
                 >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06443F] dark:bg-white">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            className="h-6 w-6"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M4 7.5L12 3L20 7.5L12 12L4 7.5Z"
-                                fill="#22B879"
-                            />
-                            <path className="stroke-white dark:stroke-[#06443F]"
-                                d="M4 12L12 16.5L20 12"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                            <path className="stroke-white dark:stroke-[#06443F]"
-                                d="M4 16.5L12 21L20 16.5"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                    </div>
-
-                    <span className="text-xl font-bold tracking-tight text-[#06443F] dark:text-white">
-                        Stock<span className="text-[#22B879]">Pilot</span>
-                    </span>
+                <img className="hidden sm:flex size-10" src="./src/public/images/stockpilot-icon.png" alt="StockPilot Image" />
+                <div className="stockpilot sm:flex hidden text-xl sm:text-2xl tracking-tighter text-[#050505] dark:text-[#f1f1f1]">stockpilot</div>
                 </a>
 
                 {/* Desktop Navigation */}
-                <div className="hidden items-center gap-8 md:flex">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            className="text-sm font-medium text-[#49655E] dark:text-[#f5f5f5] transition-colors hover:text-[#22B879]"
-                        >
-                            {link.name}
-                        </a>
-                    ))}
+                <div className="hidden items-center gap-2 md:flex bg-[#050505] dark:bg-[#f1f1f1] rounded-full py-1 px-1">
+                    <LayoutGroup>
+                        {navLinks.map((link) => (
+                            <NavLink
+                                key={link.name}
+                                to={link.href}
+                                end={link.href === "/"}
+                                className="relative rounded-full px-5 py-3 text-[13px] font-light transition-colors "
+                            >
+                                {({ isActive }) => (
+                                    <>
+                                        {isActive && (
+                                            <motion.span
+                                                layoutId="active-nav-pill"
+                                                className="absolute inset-0 rounded-full bg-[#019c59]"
+                                                transition={{
+                                                    type: "tween",
+                                                    duration : 0.3,
+                                                    ease : easeInOut
+                                                }}
+                                            />
+                                        )}
+
+                                        <span
+                                            className={`relative z-10 ${
+                                                isActive
+                                                    ? "text-[#f1f1f1] dark:text-[#050505] font-medium"
+                                                    : "text-[#f1f1f1] dark:text-[#050505]"
+                                            }`}
+                                        >
+                                            {link.name}
+                                        </span>
+                                    </>
+                                )}
+                            </NavLink>
+                        ))}
+                    </LayoutGroup>
                 </div>
 
-                {profile && (
-                                <button
-                                    onClick={handleThemeToggle}
-                                    className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
-                                    title="Toggle theme"
-                                >
-                                    {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
-                                </button>
-                )}
-
+<div>
                 {/* Desktop Actions */}
                 {profile ? (
-                <button className="flex gap-4 items-center cursor-pointer hover:bg-gray-200 transition-all px-2 py-2 rounded-2xl"
+                <button className={`flex gap-4 relative items-center cursor-pointer rounded-full ${dropdownBtn == true ? "border border-[#019c59] p-0.5" : "border border-[#707070] p-0.5"}`}
+                type="button"
                     onClick={() => setDropdownBtn(!dropdownBtn)}
                     >
                             {profile.profilePicture ? (
@@ -118,148 +188,112 @@ const Navbar = () => {
                             ) : (
                                 ""
                             )}
-                        <div className="text-start">
-                            <h3 className="text-sm font-medium px-2 first-letter:capitalize dark:text-white">{profile.name}</h3>
-                            <h4 className="first-letter:capitalize text-sm bg-green-200 rounded-full px-2">{profile.role} Account</h4>
-                        </div>
                     </button>
                 ) : (
-                <div className="hidden items-center gap-3 md:flex">
+                <div className="items-center gap-3 flex">
                     <a
                         href="/login"
-                        className="rounded-xl px-5 py-2.5 text-sm font-semibold text-[#06443F] transition-colors hover:bg-[#E1F0E9]"
+                        className="rounded-full px-5 py-2.5 text-sm font-normal text-[#06443F] transition-colors hover:bg-[#019c5915] lg:flex hidden"
                     >
                         Login
                     </a>
 
                     <a
                         href="/register"
-                        className="rounded-xl bg-[#06443F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#086157] hover:shadow-md"
+                        className="rounded-full bg-[#019c59] px-5 py-2.5 text-sm font-normal text-white shadow-sm transition-all hover:bg-[#00854b] hover:shadow-md flex"
                     >
                         Get Started
                     </a>
                 </div>
                 )}
+            <div className="absolute ml-15 top-18">
 
-<div className={`absolute right-30 top-full mt-3 w-64 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden z-50 ${dropdownBtn ? "block" : "hidden"}`}>
-    {/* Account Information */}
-    <div className="px-4 py-4 bg-gray-50 border-b border-gray-100">
-        <p className="text-sm font-semibold text-gray-800">
-            {profile.name || "My Account"}
-        </p>
-
-        <span className={`inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-medium capitalize ${
-            profile.role === "owner"
-                ? "bg-green-100 text-green-800"
-                : "bg-blue-100 text-blue-800"
-        }`}>
-            {profile.role === "owner" ? "Business Owner" : `${profile.role} Account`}
-        </span>
-
-        {profile.role === "staff" && (
-            <p className="text-xs text-gray-500 mt-2">
-                Your account access is managed by your owner.
-            </p>
-        )}
-    </div>
-
-    {/* Menu Options */}
-    <div className="p-2 space-y-1">
-        {profile.role === "owner" && (
-            <button
-                onClick={() => {
-                    navigate("/owner/dashboard");
-                    setDropdownBtn(false);
-                }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+            {/* Dropdown */}
+            <div
+                className={`absolute right-0 top-full mt-3 w-64 p-2 bg-white/95 dark:bg-zinc-900 backdrop-blur-sm border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl shadow-xl shadow-zinc-900/5 dark:shadow-zinc-950/20 z-20 transition-all duration-200 origin-top-right ${
+                    dropdownBtn
+                        ? "opacity-100 scale-100 visible"
+                        : "opacity-0 scale-95 invisible pointer-events-none"
+                }`}
             >
-                <span className="text-lg">🏠</span>
-                Dashboard
-            </button>
-        )}
 
-        {profile.role === "owner" && (
-            <button
-                onClick={() => {
-                    navigate("/owner/profile");
-                    setDropdownBtn(false);
-                }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-            >
-                <span className="text-lg">👤</span>
-                My Profile
-            </button>
-        )}
+                {/* Account Information */}
+                <div className="px-3 py-3 mb-2 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl">
+                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 first-letter:capitalize">
+                        {profile?.name || "My Account"}
+                    </p>
 
-        {profile.role === "owner" && (
-            <button
-                onClick={() => {
-                    navigate("/owner/settings");
-                    setDropdownBtn(false);
-                }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-            >
-                <span className="text-lg">⚙</span>
-                Settings
-            </button>
-        )}
+                    <span
+                        className={`inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-medium capitalize ${
+                            profile?.role === "owner"
+                                ? "bg-green-100 text-green-800 dark:bg-green-500/10 dark:text-green-400"
+                                : "bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-400"
+                        }`}
+                    >
+                        {profile?.role === "owner"
+                            ? "Business Owner"
+                            : `${profile?.role || "User"} Account`}
+                    </span>
 
-        <div className="border-t border-gray-100 my-1" />
+                    {profile?.role === "staff" && (
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
+                            Your account access is managed by your owner.
+                        </p>
+                    )}
+                </div>
 
-        <button
-            onClick={() => {
-                logoutUser();
-                setDropdownBtn(false);
-            }}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
-        >
-            <span className="text-lg">↪</span>
-            Logout
-        </button>
+                {/* Menu Options */}
+                <div className="space-y-1">
+                    {menuItems
+                        .filter((item) => item.show)
+                        .map((item) => (
+                            <button
+                                key={item.label}
+                                type="button"
+                                onClick={() => handleNavigation(item.href)}
+                                className="w-full flex items-center gap-3 p-3 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 rounded-xl transition-all duration-200 cursor-pointer group border border-transparent hover:border-zinc-200/50 dark:hover:border-zinc-700/50"
+                            >
+                                {item.icon}
 
-    </div>
-</div>
+                                <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">
+                                    {item.label}
+                                </span>
+                            </button>
+                        ))}
+                </div>
 
-                {/* Mobile Menu Button */}
+                <div className="my-2 border-t border-zinc-200 dark:border-zinc-800" />
+
+                {/* Logout */}
                 <button
                     type="button"
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-[#06443F] transition-colors hover:bg-[#E1F0E9] md:hidden"
-                    aria-label={isOpen ? "Close menu" : "Open menu"}
-                    aria-expanded={isOpen}
-                    aria-controls="mobile-menu"
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 p-3 duration-200 bg-red-500/10 rounded-xl hover:bg-red-500/20 cursor-pointer border border-transparent hover:border-red-500/30 transition-all group"
                 >
-                    {isOpen ? (
-                        <svg
-                            className="h-6 w-6"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                        >
-                            <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
-                    ) : (
-                        <svg
-                            className="h-6 w-6"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                        >
-                            <path d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    )}
+                    <LogOut className="w-4 h-4 text-red-500 group-hover:text-red-600" />
+
+                    <span className="text-sm font-medium text-red-500 group-hover:text-red-600">
+                        Logout
+                    </span>
                 </button>
+            </div>
+        </div>
+
+</div>
+
+
+
+
+
             </nav>
 
             {/* Mobile Navigation */}
             <div
                 id="mobile-menu"
-                className={`overflow-hidden border-t border-[#DDEBE5] bg-[#F1F8F5] transition-all duration-300 md:hidden ${
+                className={`overflow-hidden z-20 py-20 top-0 h-screen border-t absolute w-full border-[#DDEBE5] dark:bg-[#050505] bg-[#F1F8F5] md:hidden ${
                     isOpen
-                        ? "max-h-96 opacity-100"
-                        : "max-h-0 border-transparent opacity-0"
+                        ? "max-w-full transition-all duration-500"
+                        : "border-transparent max-w-0 transition-all duration-500"
                 }`}
             >
                 <div className="space-y-2 px-5 py-5">
@@ -268,29 +302,12 @@ const Navbar = () => {
                             key={link.name}
                             href={link.href}
                             onClick={closeMenu}
-                            className="block rounded-lg px-4 py-3 text-sm font-medium text-[#49655E] transition-colors hover:bg-[#E1F0E9] hover:text-[#06443F]"
+                            className="block rounded-lg px-4 py-3 text-xl font-medium text-[#050505] dark:text-[#f1f1f1] transition-colors"
                         >
                             {link.name}
                         </a>
                     ))}
 
-                    <div className="flex flex-col gap-3 border-t border-[#DDEBE5] pt-4">
-                        <a
-                            href="/login"
-                            onClick={closeMenu}
-                            className="rounded-xl border border-[#06443F] px-5 py-3 text-center text-sm font-semibold text-[#06443F]"
-                        >
-                            Login
-                        </a>
-
-                        <a
-                            href="/register"
-                            onClick={closeMenu}
-                            className="rounded-xl bg-[#06443F] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#086157]"
-                        >
-                            Get Started
-                        </a>
-                    </div>
                 </div>
             </div>
         </header>

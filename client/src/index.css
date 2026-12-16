@@ -1,3 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 @import "tailwindcss";
+
+
+@font-face {
+    font-family: "stockpilot";
+    src: url("./assets/fonts/Sackers-Gothic-Light.woff2");
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "stockpilot-md";
+    src: url("./assets/fonts/Sackers-Gothic-Medium.woff2");
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "Inter";
+}
+
+.stockpilot {
+    font-family: "stockpilot";
+}
+
+.stockpilot-md {
+    font-family: "stockpilot-md";
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(to right, rgba(100, 116, 139, 0.062) 0.5px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.062) 0.5px, transparent 1px);
+
+    background-size: 100px 100px;
+}
+
+.glow-card {
+  box-shadow:
+    inset 0 -80px 60px -30px #019c59,
+    inset 0 -40px 30px -8px rgba(102, 244, 156, 0.5),
+    inset 0 -20px 20px -6px rgba(255, 255, 255, 0.4),
+    inset 0 6px 6px -2px rgba(35, 255, 119, 0.15);
+}
 
 @custom-variant dark (&:where(.dark, .dark *));

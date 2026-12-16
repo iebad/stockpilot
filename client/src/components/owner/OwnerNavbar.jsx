@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../services/api";
+import ThemeToggle from "../ThemeToggle";
+import useThemeToggle from "../../hooks/useThemeToggle";
+
 
 const pageTitles = {
     "/owner/dashboard": "Dashboard",
@@ -13,11 +16,14 @@ const pageTitles = {
 const OwnerNavbar = ({ notifications = [] }) => {
     const location = useLocation();
     const [profilePicture, setProfilePicture] = useState("");
+    const [profile, setProfile] = useState("");
     const [userName, setUserName] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [error, setError] = useState("");
     const [userRole, setUserRole] = useState("");
     const [notificationOpen, setNotificationOpen] = useState(false);
+    
+    const { theme , handleThemeToggle} = useThemeToggle();
 
     const navigate = useNavigate();
 
@@ -31,6 +37,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
                 setProfilePicture(response.data.user.profilePicture);
                 setUserName(response.data.user.name || "");
                 setUserRole(response.data.user.role || []);
+                setProfile(response.data.user)
             } catch (error) {
                 setError("Failed to load profile picture");
             }
@@ -65,6 +72,11 @@ const OwnerNavbar = ({ notifications = [] }) => {
 
             {/* Right side */}
             <div className="flex items-center gap-5">
+
+                
+                {profile && (
+                                <ThemeToggle/>
+                )}
 
                 {/* Notifications */}
 <div className="relative">
