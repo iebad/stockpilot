@@ -20,10 +20,12 @@ import ResetPassword from './pages/auth/ResetPassword'
 import OwnerStaff from './components/owner/OwnerStaff'
 import OwnerWelcome from './components/owner/OwnerWelcome'
 import OwnerSettings from './components/owner/OwnerSettings'
+import Preloader from './components/Preloader'
 
 const App = () => {
   return (
     <>
+    <Preloader>
      <Routes>
         <Route path='*' element={<NotFound />} />
         <Route element={<PublicLayout />} >
@@ -50,6 +52,7 @@ const App = () => {
             <Route path='settings' element={<ProtectedRoute ownerOnly><OwnerSettings /></ProtectedRoute>} />
         </Route>
      </Routes>
+     </Preloader>
     </>
   )
 }

@@ -20,7 +20,7 @@ const STYLES = `
 }
 
 .fcb-section {
-  --cta-void: #050506;
+  --cta-void: #05050583;
   --cta-ink: #0a0a0b;
   --cta-paper: #f1f1f1;
   --cta-signal: #019c59;
@@ -28,7 +28,6 @@ const STYLES = `
 
   position: relative;
   z-index: 2;
-  background: #050505;
   color: var(--cta-paper);
   padding: clamp(3rem, 8vw, 5.5rem) var(--page-gutter, 1.25rem)
     clamp(4rem, 10vw, 6.5rem);
@@ -121,7 +120,6 @@ const STYLES = `
   align-items: center;
   gap: 0.7rem;
   margin: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: var(--cta-eyebrow);
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -138,7 +136,6 @@ const STYLES = `
 .fcb-heading {
   margin: 0;
   max-width: 14ch;
-  font-family: var(--font-display, Georgia, "Times New Roman", serif);
   font-size: var(--cta-heading);
   font-weight: 500;
   line-height: 1.05;
@@ -150,8 +147,8 @@ const STYLES = `
 .fcb-body {
   margin: 0;
   max-width: 34ch;
-  font-family: var(--font-body, system-ui, sans-serif);
   font-size: var(--cta-body);
+  font-weight : 200;
   line-height: 1.45;
   color: color-mix(in srgb, var(--cta-paper) 72%, transparent);
 }
@@ -164,18 +161,16 @@ const STYLES = `
   margin-top: clamp(0.2rem, 1.5cqh, 0.65rem);
 }
 
-.fcb-primary {
+.fcb-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: var(--cta-btn-y) var(--cta-btn-x);
   border-radius: 999px;
   background: var(--cta-signal);
-  color: #fff;
-  font-family: var(--font-body, system-ui, sans-serif);
-  font-size: var(--cta-action);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  color: #f1f1f1;
+  font-size: 1.2rem;
+  font-weight: 400;
   text-decoration: none;
   box-shadow:
     0 1px 0 color-mix(in srgb, white 22%, transparent) inset,
@@ -185,42 +180,16 @@ const STYLES = `
     transform 160ms ease;
 }
 
-.fcb-primary:hover {
+.fcb-btn:hover {
   background: color-mix(in srgb, var(--cta-signal) 88%, white);
   transform: translateY(-1px);
 }
 
-.fcb-primary:focus-visible {
+.fcb-btn:focus-visible {
   outline: 2px solid var(--cta-signal-soft);
   outline-offset: 3px;
 }
 
-.fcb-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: calc(var(--cta-btn-y) * 0.85) 0.35rem;
-  color: color-mix(in srgb, var(--cta-paper) 78%, transparent);
-  font-family: var(--font-body, system-ui, sans-serif);
-  font-size: var(--cta-action);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--cta-paper) 28%, transparent);
-  text-underline-offset: 0.28em;
-  transition:
-    color 160ms ease,
-    text-decoration-color 160ms ease;
-}
-
-.fcb-secondary:hover {
-  color: var(--cta-paper);
-  text-decoration-color: color-mix(in srgb, var(--cta-paper) 55%, transparent);
-}
-
-.fcb-secondary:focus-visible {
-  outline: 2px solid var(--cta-signal-soft);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
 
 @container (max-height: 22rem) {
   .fcb-eyebrow {
@@ -275,11 +244,11 @@ const STYLES = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fcb-primary {
+  .fcb-btn {
     transition: none;
   }
 
-  .fcb-primary:hover {
+  .fcb-btn:hover {
     transform: none;
   }
 }
@@ -1130,14 +1099,14 @@ function GradientBlinds({
 }
 
 const FinalCtaBanner = function FinalCtaBanner({
-  eyebrow = "Start a project",
-  heading = "Let's make your business look the way it deserves.",
-  body = "Tell us about your business. We will set up a free discovery call and follow with a written proposal.",
-  primaryLabel = "Book a discovery call",
-  primaryHref = "/contact",
-  secondaryLabel = "Message us on WhatsApp",
-  secondaryHref = "https://wa.me/",
-  gradientColors = ["#FF5A6E", "#d0112b", "#6b0a16", "#1a0508"],
+  eyebrow = "",
+  heading = "",
+  body = "",
+  primaryLabel = "",
+  primaryHref = "",
+  secondaryLabel = "",
+  secondaryHref = "",
+  gradientColors = "",
   className = "",
 }) {
   useInjectStyles();
@@ -1146,7 +1115,6 @@ const FinalCtaBanner = function FinalCtaBanner({
     <section
       className={`fcb-section${className ? ` ${className}` : ""}`}
       style={{
-        backgroundColor: "#050505",
         color: "#f4f1ea",
         padding: 0,
       }}
@@ -1154,7 +1122,6 @@ const FinalCtaBanner = function FinalCtaBanner({
     >
       <div
         className="fcb-banner"
-        style={{ backgroundColor: "#050505" }}
       >
         <div className="fcb-blinds" aria-hidden="true">
           <GradientBlinds
@@ -1190,16 +1157,12 @@ const FinalCtaBanner = function FinalCtaBanner({
 
         <div className="fcb-copy">
           <p className="fcb-eyebrow">
-            <span
-              className="fcb-eyebrowRule"
-              aria-hidden="true"
-            />
             {eyebrow}
           </p>
 
           <h2
             id="final-cta-heading"
-            className="fcb-heading"
+            className="fcb-heading stockpilot tracking-tighter"
           >
             {heading}
           </h2>
@@ -1209,20 +1172,11 @@ const FinalCtaBanner = function FinalCtaBanner({
           <div className="fcb-actions">
             <a
               href={primaryHref}
-              className="fcb-primary"
+              className="fcb-btn"
             >
               {primaryLabel}
-              <span aria-hidden="true"> →</span>
             </a>
 
-            <a
-              href={secondaryHref}
-              className="fcb-secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {secondaryLabel}
-            </a>
           </div>
         </div>
       </div>

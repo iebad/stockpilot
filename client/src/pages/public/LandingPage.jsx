@@ -257,12 +257,12 @@ const step = [
            <section className="px-6 lg:px-8 py-24 dark:bg-[#050505]">
             <FinalCtaBanner
               eyebrow="STOCKPILOT"
-                heading="Take control of your inventory."
+                heading="take control of your inventory."
                 body="Manage products, track sales, and grow your business with StockPilot."
                 primaryLabel="Get Started"
                 primaryHref="/register"
                 secondaryLabel="Explore Features"
-                secondaryHref="#features"
+                secondaryHref="/features"
                 gradientColors={["#019c59", "#087443", "#052b20", "#050506"]}
             />
             </section>

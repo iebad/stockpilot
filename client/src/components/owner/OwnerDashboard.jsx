@@ -15,12 +15,14 @@ import {
 const OwnerDashboard = () => {
         const [products, setProducts] = useState([]);
         const [allProducts, setAllProducts] = useState([]);
+        const [loading, setLoading] = useState(true);
 
         const navigate = useNavigate();
 
     useEffect(() => {
       const getRecentProducts = async () => {
         try {
+            setLoading(true);
             const response = await api.get("/api/get-recent-product");
             const allProducts = await api.get("/api/get-product");
 
@@ -30,6 +32,8 @@ const OwnerDashboard = () => {
 
         } catch (error) {
             console.error("Failed to Load Products")
+        } finally {
+            setLoading(false);
         }
       }
     
