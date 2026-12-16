@@ -1129,7 +1129,7 @@ function GradientBlinds({
   );
 }
 
-function CTABanner({
+const FinalCtaBanner = function FinalCtaBanner({
   eyebrow = "Start a project",
   heading = "Let's make your business look the way it deserves.",
   body = "Tell us about your business. We will set up a free discovery call and follow with a written proposal.",
@@ -1230,4 +1230,4 @@ function CTABanner({
   );
 }
 
-export default CTABanner;
+export default FinalCtaBanner;
