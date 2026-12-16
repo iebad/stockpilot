@@ -14,7 +14,7 @@ import HeroSectionBg from "../../components/HeroSectionBg";
 import SpecularBtn from "../../components/SpecularBtn";
 import TiltCard from "../../components/TiltCard";
 import StepsTimeline from "../../components/StepsTimeline";
-import CtaBanner from "../../components/CTABanner";
+import CTABanner from "../../components/CTABanner";
 
 const LandingPage = () => {
 
@@ -255,7 +255,7 @@ const step = [
 
             {/* CTA */}
            <section className="px-6 lg:px-8 py-24 dark:bg-[#050505]">
-            <CtaBanner
+            <CTABanner
               eyebrow="STOCKPILOT"
                 heading="Take control of your inventory."
                 body="Manage products, track sales, and grow your business with StockPilot."
