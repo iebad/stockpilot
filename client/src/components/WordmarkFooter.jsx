@@ -9,6 +9,30 @@ function cn(...inputs) {
 
 const tap =
   "max-md:inline-flex max-md:min-h-11 max-md:items-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center";
+  
+const scrollToTop = () => {
+  const startPosition = window.scrollY;
+  const duration = 1200;
+  const startTime = performance.now();
+
+  const animate = (currentTime) => {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    // Ease-in-out animation
+    const ease = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+    window.scrollTo(0, startPosition * (1 - ease));
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    }
+  };
+
+  requestAnimationFrame(animate);
+};
 
 export function WordmarkFooter({
   name,
@@ -134,8 +158,11 @@ export function WordmarkFooter({
 
         {credit && (
           <a
-            href={credit.href}
-            className={cn("hover:text-foreground sm:ml-auto", tap)}
+            onClick={scrollToTop}
+            className={cn(
+              "hover:text-foreground cursor-pointer sm:ml-auto dark:text-[#f1f1f1] text-[#050505]",
+              tap
+            )}
           >
             {credit.label}
           </a>

@@ -20,7 +20,9 @@
 body {
     font-family: "Inter";
 }
-
+html {
+    scroll-behavior: smooth;
+}
 .stockpilot {
     font-family: "stockpilot";
 }

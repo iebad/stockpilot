@@ -96,14 +96,9 @@ const step = [
     seed={4}
 />
 </div>
-                <div className="w-full mx-auto px-6 lg:px-8 py-28 flex justify-center gap-16">
+                <div className="w-full mx-auto px-6 lg:px-8 py-28 flex justify-center items-center h-screen gap-16">
 
                     <div className="relative z-10 flex flex-col items-center">
-{/* 
-                        <div className="inline-flex items-center gap-2 bg-[#E8F7F0] text-[#145C48] px-4 py-2 rounded-full text-sm font-semibold mb-7">
-                            <span className="w-2 h-2 bg-[#145C48] rounded-full" />
-                            Smarter inventory management
-                        </div> */}
 
                         <h1 className="stockpilot text-[#050505] dark:text-[#f1f1f1] max-sm:leading-11 max-sm:mt-20 w-full sm:w-[80%] text-center text-5xl md:w-[58%] md:text-5xl lg:text-[3.8rem] font-bold leading-[1.1] tracking-tighter">
                             take control of your
@@ -112,7 +107,7 @@ const step = [
 
                         <p className="text-[#050505] dark:text-[#f1f1f1] text-md text-center font-light leading-relaxed mt-7 max-w-xl">
                             Manage products, track sales and understand your
-                            business performance. all from one simple platform.
+                            business performance. all from one simple platform
                         </p>
 
                         <div className="flex flex-wrap max-sm:flex-col items-center gap-4 mt-9">
