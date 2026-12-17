@@ -35,7 +35,7 @@ export function WordmarkFooter({
         {/* Brand information */}
         <div className="md:col-span-5">
             <div className="flex gap-2 items-center">
-                <img className="size-12" src="./src/public/images/stockpilot-icon.png" alt="" />
+                <img className="size-12" src="/images/stockpilot-icon.png" alt="" />
                 <span
                   className="block stockpilot text-[25px] font-semibold dark:text-[#f1f1f1] text-[#050505] leading-none tracking-[-0.02em]"
                   >

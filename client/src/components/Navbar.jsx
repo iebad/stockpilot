@@ -130,7 +130,7 @@ const Navbar = () => {
                     className="flex items-center gap-2"
                     onClick={closeMenu}
                 >
-                <img className="hidden sm:flex size-10" src="./src/public/images/stockpilot-icon.png" alt="StockPilot Image" />
+                <img className="hidden sm:flex size-10" src="/images/stockpilot-icon.png" alt="StockPilot Image" />
                 <div className="stockpilot sm:flex hidden text-xl sm:text-2xl tracking-tighter text-[#050505] dark:text-[#f1f1f1]">stockpilot</div>
                 </a>
 
