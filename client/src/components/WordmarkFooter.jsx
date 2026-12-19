@@ -49,7 +49,7 @@ export function WordmarkFooter({
   return (
     <footer
       className={cn(
-        "relative overflow-hidden bg-[#f1f1f1] dark:bg-[#050505] text-foreground border-t border-gray-500",
+        "relative overflow-hidden bg-[#f1f1f1] dark:bg-[#050505] text-foreground border-t border-gray-200 dark:border-gray-950",
         className
       )}
       {...props}

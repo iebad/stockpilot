@@ -86,7 +86,7 @@ const Navbar = () => {
 
     return (
         <header className="sticky top-0 w-full z-50">
-            <nav className="mx-auto absolute flex w-full backdrop-blur-md items-center justify-between px-5 py-4 lg:px-8">
+            <nav className="mx-auto absolute flex w-full backdrop-blur-md items-center justify-between md:justify-around px-5 py-4 lg:px-8">
 
                 {/* Mobile Menu Button */}
                 <button

@@ -96,7 +96,7 @@ const step = [
     seed={4}
 />
 </div>
-                <div className="w-full mx-auto px-6 lg:px-8 py-28 flex justify-center items-center h-screen gap-16">
+                <div className="flex justify-center items-center h-screen gap-16">
 
                     <div className="relative z-10 flex flex-col items-center">
 
@@ -140,7 +140,7 @@ const step = [
                                       onClick={() => console.log('clicked')}
                                       className="text-[17px] dark:text-[#f1f1f1] text-[#019c59] hover:bg-[#019c591c] hover:transition-all hover:duration-300"
                                     >
-                                      Explore Feature
+                                      Explore Features
                                     </SpecularBtn>
                             </Link>
 

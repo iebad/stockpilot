@@ -1,6 +1,6 @@
 import {
-  Send,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { useState } from "react";
 import api from "../services/api";
@@ -33,6 +33,12 @@ try {
     console.log("Contact form data:");
 
     setSubmitted(true);
+    
+       setTimeout(() => {
+      setSubmitted(false);
+    }, 5000)
+
+
     setContactName("");
     setEmail("");
     setSubject("");
@@ -42,17 +48,17 @@ try {
   return (
     <>
               {/* Contact Form */}
-          <div className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm md:p-10 lg:col-span-3">
-            <h2 className="text-2xl font-bold text-gray-900">
+          <div className="rounded-3xl bg-white dark:bg-[#0f0f0f] p-7 shadow-sm md:p-10 lg:col-span-3">
+            <h2 className="text-3xl font-semibold dark:text-[#f1f1f1] text-[#050505]">
               Send us a message
             </h2>
 
-            <p className="mt-2 text-sm text-gray-500">
-              Fill out the form below and let us know how we can help.
+            <p className="mt-2 text-sm font-light text-gray-500">
+              Fill out the form below and let us know how we can help
             </p>
 
             {submitted && (
-              <div className="mt-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+              <div className="mt-6 flex items-center font-light gap-3 rounded-full dark:bg-green-950 bg-green-50 p-4 text-sm dark:text-green-200 text-green-800">
                 <CheckCircle2 size={20} />
                 Form submitted locally. Email delivery is not configured yet.
               </div>
@@ -62,7 +68,7 @@ try {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  <label className="mb-2 block text-sm font-light text-[#050505] dark:text-[#f1f1f1]">
                     Your Name
                   </label>
                   <input
@@ -75,12 +81,12 @@ try {
                     }
                     placeholder="Enter your name"
                     required
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-[#145C48] focus:ring-2 focus:ring-[#145C48]/10"
+                    className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  <label className="mb-2 block text-sm font-light text-[#050505] dark:text-[#f1f1f1]">
                     Email Address
                   </label>
                   <input
@@ -92,13 +98,13 @@ try {
                     }}
                     placeholder="you@example.com"
                     required
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-[#145C48] focus:ring-2 focus:ring-[#145C48]/10"
+                    className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                <label className="mb-2 block text-sm font-light text-[#050505] dark:text-[#f1f1f1]">
                   Subject
                 </label>
                 <input
@@ -110,12 +116,12 @@ try {
                   }}
                   placeholder="What is this about?"
                   required
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-[#145C48] focus:ring-2 focus:ring-[#145C48]/10"
+                  className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                <label className="mb-2 block text-sm font-light text-[#050505] dark:text-[#f1f1f1]">
                   Message
                 </label>
                 <textarea
@@ -127,16 +133,16 @@ try {
                   placeholder="Write your message here..."
                   rows={6}
                   required
-                  className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-[#145C48] focus:ring-2 focus:ring-[#145C48]/10"
+                  className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                 />
               </div>
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#145C48] px-6 py-3.5 font-semibold text-white transition hover:bg-[#104936] sm:w-auto"
+                className="flex items-center gap-3 group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
               >
                 Send Message
-                <Send size={18} />
+                <ArrowRight size={19} className="group-hover:-rotate-45 transition-all duration-300"/>
               </button>
 
             </form>

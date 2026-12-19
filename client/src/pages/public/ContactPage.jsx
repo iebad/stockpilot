@@ -12,94 +12,89 @@ import ContactForm from "../../components/ContactForm";
 const ContactPage = () => {
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] text-gray-800">
+    <div className="min-h-screen bg-[#f1f1f1] dark:bg-[#050505]">
 
       {/* Hero */}
-      <section className="bg-[#0D241D] px-6 py-20 text-center text-white md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#75D6AA]">
-            <MessageSquare size={28} />
-          </div>
-
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-[#75D6AA]">
+      <section className="h-150 flex justify-center text-center">
+        <div className="flex-col w-full mx-auto px-6 lg:px-8 flex justify-center items-center">
+          <span className="text-sm w-fit font-normal text-[#019c59] border py-1 px-3 rounded-full border-[#019c59]">
             Contact Us
-          </p>
-
-          <h1 className="text-4xl font-bold md:text-5xl">
-            Let's Start a Conversation
+          </span>
+          <h1 className="stockpilot text-[#050505] dark:text-[#f1f1f1] max-sm:leading-11 max-sm:mt-5 w-full sm:w-[80%] text-center text-4xl md:w-[58%] md:text-5xl lg:text-[3.8rem] font-bold leading-[1.1] tracking-tighter">
+              let's start a
+              <span className="bg-linear-to-tr from-[#019c59] to-[#006d3e] bg-clip-text text-transparent"> conversation</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-300">
+          <p className="text-[#050505] dark:text-[#f1f1f1] text-md text-center font-light leading-relaxed mt-7 max-w-xl">
             Have a question, suggestion, or need help with StockPilot?
-            We'd love to hear from you.
+            We'd love to hear from you
           </p>
         </div>
       </section>
 
       {/* Contact Content */}
-      <section className="px-6 py-16 md:py-20">
+      <section className="px-6 pb-15">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-5">
 
           {/* Contact Information */}
-          <div className="lg:col-span-2">
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-[#145C48]">
-              Get in Touch
-            </p>
+          <div className="lg:col-span-2 flex flex-col justify-between my-5">
+            <div>
+                <span className="text-sm font-normal text-[#019c59] border py-1 px-3 rounded-full border-[#019c59]">
+                  Get in Touch
+                </span>
 
-            <h2 className="text-3xl font-bold text-gray-900">
-              We'd love to hear from you.
-            </h2>
+                <h2 className="text-5xl mt-5 font-semibold dark:text-[#f1f1f1] text-[#050505]">
+                  We'd love to hear from you.
+                </h2>
 
-            <p className="mt-4 leading-7 text-gray-500">
-              Whether you're experiencing an issue or simply want to share
-              your feedback, send us a message using the contact form.
-            </p>
+                <p className="mt-4 font-light leading-7 text-gray-500">
+                  Whether you're experiencing an issue or simply want to share
+                  your feedback, send us a message using the contact form.
+                </p>
+            </div>
 
-            <div className="mt-10 space-y-7">
+
+            <div className="mt-10 space-y-4">
 
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F7F0] text-[#145C48]">
-                  <Mail size={22} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-[#0f0f0f] text-[#019c59]">
+                  <Mail size={16} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="mt-1 text-sm text-gray-500">
-                    Contact email coming soon
+                  <p className="mt-1 font-light dark:text-[#f1f1f1] text-[#050505]">
+                    contact@stockpilot.com
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F7F0] text-[#145C48]">
-                  <Phone size={22} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-[#0f0f0f] text-[#019c59]">
+                  <Phone size={16} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Phone</h3>
-                  <p className="mt-1 text-sm text-gray-500">
-                    Phone support coming soon
+                  <p className="mt-1 font-light dark:text-[#f1f1f1] text-[#050505]">
+                    +92 123 456 7890
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F7F0] text-[#145C48]">
-                  <MapPin size={22} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-[#0f0f0f] text-[#019c59]">
+                  <MapPin size={16} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Location</h3>
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 font-light dark:text-[#f1f1f1] text-[#050505]">
                     Karachi, Pakistan
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F7F0] text-[#145C48]">
-                  <Clock size={22} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white dark:bg-[#0f0f0f] text-[#019c59]">
+                  <Clock size={16} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Availability</h3>
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 font-light dark:text-[#f1f1f1] text-[#050505]">
                     Send us a message anytime
                   </p>
                 </div>
