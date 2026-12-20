@@ -1,6 +1,6 @@
 import api from '../../services/api'
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const LoginForm = () => {
 
@@ -33,22 +33,22 @@ const LoginForm = () => {
     };
   
     const inputClass =
-        "w-full rounded-xl border border-[#DDEBE5] bg-[#F8FBF9] px-4 py-3 text-sm text-[#163D36] outline-none transition focus:border-[#22B879] focus:ring-2 focus:ring-[#22B879]/15 placeholder:text-[#9AAFA7]";
+        "w-full rounded-xl bg-[#f1f1f1] px-4 py-3 text-sm text-[#163D36] outline-none transition focus:border-[#22B879] placeholder:text-[#9AAFA7]";
 
     return (
         <div className="w-full max-w-md">
 
             {/* Heading */}
-            <div className="mb-8">
-                <p className="mb-2 text-sm font-semibold text-[#22B879]">
-                    WELCOME BACK
-                </p>
+            <div className="mb-8 flex flex-col max-sm:items-center max-sm:text-center">
+            <span className="text-sm w-fit font-normal text-[#019c59] border py-1 px-3 rounded-full border-[#019c59]">
+              Welcome Back
+            </span>
 
-                <h2 className="text-3xl font-bold tracking-tight text-[#06443F]">
+                <h2 className="text-3xl mt-5 font-bold tracking-tight text-[#050505]">
                     Login to your account
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#71877F]">
+                <p className="mt-2 text-sm leading-6 text-gray-500">
                     Welcome back! Please enter your details.
                 </p>
             </div>
@@ -60,7 +60,7 @@ const LoginForm = () => {
                 <div>
                     <label
                         htmlFor="email"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
+                        className="mb-2 block text-sm font-semibold text-[#050505]"
                     >
                         Email
                     </label>
@@ -103,9 +103,11 @@ const LoginForm = () => {
                 </div>
 
                 {/* Remember Me & Forgot Password */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
 
                     <div className="flex cursor-pointer items-center gap-2">
+                        <label
+                        className="text-sm text-[#050505] flex gap-2 items-center">
                         <input
                             type="checkbox"
                             name="rememberMe"
@@ -113,22 +115,27 @@ const LoginForm = () => {
                             onChange={(e) => {
                                 setRememberMe(e.target.checked);
                             }}
-                            className="h-4 w-4 accent-[#22B879]"
+                            className="peer sr-only"
                         />
-
-                        <label
-                        htmlFor='rememberMe'
-                        className="text-sm text-[#71877F]">
+                          <span className="flex h-4 w-4 items-center justify-center rounded bg-[#f1f1f1] text-transparent transition-all duration-200 group-hover:border-[#019c59] peer-checked:border-[#019c59] peer-checked:bg-[#019c59] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#22B879]/50">
+                              <svg
+                                viewBox="0 0 12 10"
+                                fill="none"
+                                className="h-2.5 w-2.5 stroke-current stroke-2"
+                              >
+                                <path d="M1 5.2L4.2 8.4L11 1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </span>
                             Remember me
                         </label>
                     </div>
 
-                    <a
-                        href="/forgot-password"
-                        className="text-sm font-semibold text-[#07865A] hover:underline"
+                    <Link
+                        to="/forgot-password"
+                        className="text-sm font-semibold text-[#019c59] hover:underline"
                     >
                         Forgot password?
-                    </a>
+                    </Link>
 
                 </div>
                 {error && (
@@ -140,7 +147,7 @@ const LoginForm = () => {
                 {/* Submit */}
                 <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#06443F] py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#086157] hover:shadow-lg active:scale-[0.98]"
+                    className="flex w-full justify-center items-center gap-3 group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                 >
                     Login
                 </button>
@@ -152,7 +159,7 @@ const LoginForm = () => {
                 Don't have an account?{" "}
                 <a
                     href="/register"
-                    className="font-bold text-[#07865A] hover:underline"
+                    className="font-bold text-[#019c59] hover:underline"
                 >
                     Create account
                 </a>
