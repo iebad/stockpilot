@@ -215,7 +215,8 @@ const OwnerProfile = () => {
             <input
                 type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                maxLength={16}
+                onChange={(e) => setName(e.target.value.slice(0, 16))}
                 required
                 className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500"
             />

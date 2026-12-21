@@ -27,23 +27,23 @@ const RegisterForm = () => {
     const [error, setError] = useState("")
 
     const inputClass =
-        "w-full rounded-xl border border-[#DDEBE5] bg-[#F8FBF9] px-4 py-3 text-sm text-[#163D36] outline-none transition focus:border-[#22B879] focus:ring-2 focus:ring-[#22B879]/15 placeholder:text-[#9AAFA7]";
+        "w-full rounded-xl bg-[#f1f1f1] px-4 py-3 text-sm text-[#163D36] outline-none transition focus:border-[#22B879] placeholder:text-[#9AAFA7]";
   return (
 
 
         <div className="w-full max-w-md">
 
             {/* Heading */}
-            <div className="mb-8">
-                <p className="mb-2 text-sm font-semibold text-[#22B879]">
-                    GET STARTED
-                </p>
+            <div className="mb-8 flex flex-col max-sm:items-center max-sm:text-center">
+            <span className="text-sm w-fit font-normal text-[#019c59] border py-1 px-3 rounded-full border-[#019c59]">
+                    Get Started
+            </span>
 
-                <h2 className="text-3xl font-bold tracking-tight text-[#06443F]">
+                <h2 className="text-3xl mt-5 font-bold tracking-tight text-[#050505]">
                     Create your account
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#71877F]">
+                <p className="mt-2 text-sm leading-6 text-gray-500">
                     Start managing your inventory with StockPilot.
                 </p>
             </div>
@@ -55,7 +55,7 @@ const RegisterForm = () => {
                 <div>
                     <label
                         htmlFor="name"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
+                        className="mb-2 block text-sm font-semibold text-[#050505]"
                     >
                         Full Name
                     </label>
@@ -78,7 +78,7 @@ const RegisterForm = () => {
                 <div>
                     <label
                         htmlFor="email"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
+                        className="mb-2 block text-sm font-semibold text-[#050505]"
                     >
                         Email Address
                     </label>
@@ -108,7 +108,7 @@ const RegisterForm = () => {
                 <div>
                     <label
                         htmlFor="password"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
+                        className="mb-2 block text-sm font-semibold text-[#050505]"
                     >
                         Password
                     </label>
@@ -127,38 +127,51 @@ const RegisterForm = () => {
                         }}
                     />
 
-                    <p className="mt-2 text-xs text-[#91A49C]">
+                    <p className="mt-2 text-xs text-gray-400">
                         Use at least 8 characters.
                     </p>
                 </div>
 
                 {/* Terms */}
-                <div className="flex items-start gap-3">
+                <div className="items-start gap-3">
+
+                    <label
+                        htmlFor="terms"
+                        className="text-[13px] text-[#050505] gap-1 items-start flex max-sm:flex-col"
+                    >
+                    <div className='flex items-center'>
                     <input
                         type="checkbox"
                         id="terms"
                         required
-                        className="mt-1 h-4 w-4 accent-[#22B879]"
+                        className="peer sr-only"
                     />
-
-                    <label
-                        htmlFor="terms"
-                        className="text-xs leading-5 text-[#71877F]"
-                    >
-                        I agree to the{" "}
+                    <span className="flex h-3 w-3 mr-1 items-center justify-center rounded bg-[#f1f1f1] text-transparent transition-all duration-200 group-hover:border-[#019c59] peer-checked:border-[#019c59] peer-checked:bg-[#019c59] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#22B879]/50">
+                      <svg
+                        viewBox="0 0 12 10"
+                        fill="none"
+                        className="h-2.5 w-2.5 stroke-current stroke-2"
+                      >
+                        <path d="M1 5.2L4.2 8.4L11 1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                        I agree to the
+                    </div>
+                    <div className='flex gap-1'>
                         <a
                             href="/terms"
-                            className="font-semibold text-[#07865A] hover:underline"
+                            className="font-semibold text-[#019c59] hover:underline"
                         >
                             Terms of Service
-                        </a>{" "}
-                        and{" "}
+                        </a>
+                        and
                         <a
                             href="/privacy"
-                            className="font-semibold text-[#07865A] hover:underline"
+                            className="font-semibold text-[#019c59] hover:underline"
                         >
                             Privacy Policy
-                        </a>.
+                        </a>
+                    </div>
                     </label>
                 </div>
 
@@ -166,7 +179,7 @@ const RegisterForm = () => {
                 {/* Submit */}
                 <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#06443F] py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#086157] hover:shadow-lg active:scale-[0.98]"
+                    className="flex w-full justify-center items-center gap-3 group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                 >
                     Create Account
                 </button>
@@ -178,7 +191,7 @@ const RegisterForm = () => {
                 Already have an account?{" "}
                 <a
                     href="/login"
-                    className="font-bold text-[#07865A] hover:underline"
+                    className="font-bold text-[#019c59] hover:underline"
                 >
                     Login
                 </a>

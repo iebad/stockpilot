@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import ThemeToggle from "../ThemeToggle";
 import useThemeToggle from "../../hooks/useThemeToggle";
+import { Bell } from "lucide-react";
+import { color } from "framer-motion";
 
 
 const pageTitles = {
@@ -57,21 +59,21 @@ const OwnerNavbar = ({ notifications = [] }) => {
     }
 
     return (
-        <header className="h-20 bg-white border-b border-gray-200 px-8 flex items-center justify-between">
+        <header className="h-25 sm:px-8 flex items-center justify-end sm:justify-between">
 
             {/* Page title */}
-            <div className="max-md:ml-10">
-                <h2 className="text-xl font-semibold text-gray-800">
+            <div className="hidden sm:block max-md:ml-10">
+                <h2 className="text-2xl font-bold dark:text-[#f1f1f1] text-[#050505]">
                     {currentTitle}
                 </h2>
 
-                <p className="text-sm text-gray-500">
-                    Welcome back to StockPilot
+                <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">
+                    {new Date().toDateString()}
                 </p>
             </div>
 
             {/* Right side */}
-            <div className="flex items-center gap-5">
+            <div className="flex items-center sm:gap-5">
 
                 
                 {profile && (
@@ -83,23 +85,21 @@ const OwnerNavbar = ({ notifications = [] }) => {
 
     <button
         onClick={() => setNotificationOpen(!notificationOpen)}
-        className="relative w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-600"
+        className="relative w-11 h-11 rounded-full dark:hover:bg-zinc-900 hover:bg-gray-50 flex items-center justify-center dark:text-[#f1f1f1] text-[#050505]"
     >
-        ♧
+        <Bell size={18} />
 
         {notifications.filter(n => !n.isRead).length > 0 && (
-            <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1">
-                {notifications.filter(n => !n.isRead).length}
-            </span>
+            <span className="absolute top-3 right-3.5 bg-red-600 h-1.5 w-1.5 rounded-full"/>
         )}
     </button>
 
     {/* Notification Dropdown */}
     {notificationOpen && (
-        <div className="absolute right-0 top-full mt-3 w-80 bg-white border border-gray-200 rounded-2xl shadow-xl z-50 overflow-hidden">
+        <div className="absolute -right-20 sm:right-0 top-full mt-3 w-80 dark:bg-zinc-900 bg-white  rounded-2xl shadow-xl z-50 overflow-hidden">
 
-            <div className="px-4 py-3 border-b border-gray-100 flex justify-between">
-                <h3 className="font-semibold text-gray-800">
+            <div className="px-4 py-3 border-b dark:border-[#242424] border-gray-100 flex justify-between">
+                <h3 className="font-semibold dark:text-[#f1f1f1] text-[#050505]">
                     Notifications
                 </h3>
                 <span className="text-xs text-gray-500">
@@ -116,13 +116,15 @@ const OwnerNavbar = ({ notifications = [] }) => {
                     notifications.map(notification => (
                         <div
                             key={notification._id}
-                            className="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"
+                            className="px-4 py-3 border-b dark:border-[#242424] border-gray-100 dark:hover:bg-[#050505] hover:bg-gray-50"
                         >
-                            <p className="text-sm font-medium text-gray-800">
+                            <p className="text-sm font-medium dark:text-[#f1f1f1] text-[#050505]"
+                            style={{color : notification.type == "Out of Stock" ? "#d81717" : "#d87e18"}}
+                            >
                                 {notification.type}
                             </p>
 
-                            <p className="text-sm text-gray-600 mt-1">
+                            <p className="text-sm text-gray-500 mt-1">
                                 {notification.message}
                             </p>
 
@@ -139,7 +141,9 @@ const OwnerNavbar = ({ notifications = [] }) => {
 </div>
 
 {/* Profile Dropdown */}
-<div className="relative">
+<div className="relative dark:hover:bg-zinc-900 hover:bg-gray-50 p-1 max-sm:mr-8 sm:pr-4 rounded-full"
+style={{backgroundColor : dropdownOpen && "#8a8a8a36"}}
+>
 
     <button
         onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -174,11 +178,11 @@ const OwnerNavbar = ({ notifications = [] }) => {
 
         <div className="hidden sm:block text-left">
                 {userName ? (
-                    <p className="text-sm font-medium text-gray-800">
+                    <p className="text-sm font-medium dark:text-[#f1f1f1] text-[#050505]">
                             {userName}
                     </p>
                 ) : (
-                    <p className="text-sm font-medium text-gray-800">
+                    <p className="text-sm font-medium dark:text-[#f1f1f1] text-[#050505]">
                             StockPilot User
                     </p>
                 )}
@@ -187,8 +191,6 @@ const OwnerNavbar = ({ notifications = [] }) => {
                 {userRole} Account
             </p>
         </div>
-
-        <span className="text-gray-400">⌄</span>
 
     </button>
 

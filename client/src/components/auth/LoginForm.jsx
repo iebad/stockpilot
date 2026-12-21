@@ -83,7 +83,7 @@ const LoginForm = () => {
                 <div>
                     <label
                         htmlFor="password"
-                        className="mb-2 block text-sm font-semibold text-[#244D43]"
+                        className="mb-2 block text-sm font-semibold text-[#050505]"
                     >
                         Password
                     </label>

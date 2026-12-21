@@ -85,14 +85,13 @@ const Navbar = () => {
     
 
     return (
-        <header className="sticky top-0 w-full z-50">
-            <nav className="mx-auto absolute flex w-full backdrop-blur-md items-center justify-between md:justify-around px-5 py-4 lg:px-8">
+        <>
 
                 {/* Mobile Menu Button */}
                 <button
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
-                    className="flex h-10 w-10 z-50 items-center justify-center rounded-xl text-[#019c59] transition-colors hover:bg-[#E1F0E9] md:hidden"
+                    className="flex top-5 left-5 h-10 w-10 absolute z-50 items-center justify-center rounded-xl text-[#019c59] transition-colors hover:bg-[#E1F0E9] md:hidden"
                     aria-label={isOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-menu"
@@ -123,6 +122,8 @@ const Navbar = () => {
 
                     </span>
                 </button>
+        <header className="sticky top-0 w-full z-30">
+            <nav className="mx-auto absolute flex w-full backdrop-blur-md items-center justify-between md:justify-around px-5 py-4 lg:px-8">
 
                 {/* Logo */}
                 <a
@@ -130,8 +131,8 @@ const Navbar = () => {
                     className="flex items-center gap-2"
                     onClick={closeMenu}
                 >
-                <img className="hidden sm:flex size-10" src="/images/stockpilot-icon.png" alt="StockPilot Image" />
-                <div className="stockpilot sm:flex hidden text-xl sm:text-2xl tracking-tighter text-[#050505] dark:text-[#f1f1f1]">stockpilot</div>
+                <img className="hidden md:flex size-10" src="/images/stockpilot-icon.png" alt="StockPilot Image" />
+                <div className="stockpilot md:flex hidden text-xl sm:text-2xl tracking-tighter text-[#050505] dark:text-[#f1f1f1]">stockpilot</div>
                 </a>
 
                 {/* Desktop Navigation */}
@@ -290,7 +291,7 @@ const Navbar = () => {
             {/* Mobile Navigation */}
             <div
                 id="mobile-menu"
-                className={`overflow-hidden z-20 py-20 top-0 h-screen border-t absolute w-full border-[#DDEBE5] dark:bg-[#050505] bg-[#F1F8F5] md:hidden ${
+                className={`overflow-hidden z-40 py-20 top-0 h-screen border-t absolute w-full border-[#DDEBE5] dark:bg-[#050505] bg-[#F1F8F5] md:hidden ${
                     isOpen
                         ? "max-w-full transition-all duration-500"
                         : "border-transparent max-w-0 transition-all duration-500"
@@ -311,6 +312,7 @@ const Navbar = () => {
                 </div>
             </div>
         </header>
+        </>
     );
 };
 

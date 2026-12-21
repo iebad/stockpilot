@@ -36,18 +36,14 @@ const OwnerLayout = () => {
     
 
     return (
-        <div className="min-h-screen bg-[#F5F7F6] flex">
+        <div className="min-h-screen dark:bg-[#050505] bg-[#f1f1f1] flex">
 
-            {/* Sidebar */}
             <OwnerSidebar />
 
-            {/* Main section */}
             <div className="flex-1 min-w-0 md:ml-64">
 
-                {/* Navbar */}
                 <OwnerNavbar notifications={notifications}/>
 
-                {/* Page content */}
                 <main className="p-8">
                     <Outlet />
                 </main>
