@@ -2,14 +2,16 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import api from "../../services/api";
+import { createPortal } from "react-dom";
+import { ChartNoAxesColumn, Home, LayoutDashboard, LogOut, Package, Settings2, SquarePaddingLeft, TrendingUp, UserGroup } from "lucide-react";
 
 const navigation = [
-    { name: "Home", path: "/", icon: "|^|" },
-    { name: "Dashboard", path: "/owner/dashboard", icon: "▦" },
-    { name: "Products", path: "/owner/products", icon: "□" },
-    { name: "Sales", path: "/owner/sales", icon: "↗" },
-    { name: "Analytics", path: "/owner/analytics", icon: "▥" },
-    { name: "Staff", path: "/owner/staff", icon: "▥" }
+    { name: "Home", path: "/", icon: Home },
+    { name: "Dashboard", path: "/owner/dashboard", icon: LayoutDashboard },
+    { name: "Products", path: "/owner/products", icon: Package },
+    { name: "Sales", path: "/owner/sales", icon: TrendingUp },
+    { name: "Analytics", path: "/owner/analytics", icon: ChartNoAxesColumn },
+    { name: "Staff", path: "/owner/staff", icon: UserGroup }
 ];
 
 const OwnerSidebar = () => {
@@ -18,6 +20,8 @@ const OwnerSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [userRole, setUserRole] = useState("");
     const [permissions, setPermissions] = useState([]);
+    const [error, setError] = useState("");
+    const [logoutConfirmBtn, setLogoutConfirmBtn] = useState(false);
 
     useEffect(() => {
         const getProfile = async () => {
@@ -35,6 +39,13 @@ const OwnerSidebar = () => {
         getProfile();
     }, []);
 
+        useEffect(() => {
+        document.body.style.overflow = logoutConfirmBtn ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [logoutConfirmBtn]);
+
     const filteredNavigation = navigation.filter((item) => {
     if (userRole === "owner" || userRole === "admin") return true;
 
@@ -45,115 +56,161 @@ const OwnerSidebar = () => {
     return false;
     });
 
+    const logoutUser = async () => {
+        setError("");
+        try {
+            const response = await api.post("/api/logout");
+            window.location.reload();
+        } catch (error) {
+            setError("Something Went Wrong");
+        }
+    }
+
     return (
         <>
+{logoutConfirmBtn &&
+  createPortal(
+    <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
+      <div
+        onClick={() => setLogoutConfirmBtn(false)}
+        className="absolute inset-0 bg-black/30"
+      />
+      <div className="relative z-10 flex h-60 w-80 flex-col justify-center rounded-4xl bg-white text-black shadow-2xl">
+        {error ? (
+          <p className="mx-5 text-center text-sm text-red-600">{error}</p>
+        ) : (
+        <>
+        <h2 className="text-center text-red-600 text-2xl mt-5">
+            Logout
+        </h2>
+        <p className="text-center text-[#050505] my-4">Are you sure you want to logout?</p>
+        <button
+          type="button"
+          onClick={logoutUser}
+          className=" cursor-pointer border-t border-[#f1f1f1] hover:bg-[#f1f1f1] text-[#050505] py-5"
+        >
+          Confirm
+        </button>
+        <button
+          type="button"
+          onClick={() => setLogoutConfirmBtn(false)}
+          className=" cursor-pointer border-t border-[#f1f1f1] rounded-b-4xl hover:bg-[#f1f1f1] text-[#050505] py-5"
+        >
+          Cancel
+        </button>
+        </>    
+        )}
+      </div>
+    </div>,
+    document.body
+  )}
             {/* Mobile menu button */}
-            <button
+            {createPortal(
+
+                <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden fixed top-4 left-4 z-60 bg-[#102D2A] text-white p-3 rounded-xl shadow-lg"
-            >
-                {isOpen ? "✕" : "☰"}
-            </button>
+                className="md:hidden fixed top-6 left-4 text-[#050505] bg-[#ffffff7e] p-3 rounded-full"
+                >
+                    <SquarePaddingLeft size={25}/>
+            </button>,
+            document.body
+            )}
 
             {/* Mobile overlay */}
             {isOpen && (
                 <div
                     onClick={() => setIsOpen(false)}
+                    onTouchMove={() => setIsOpen(false)}
+                    onWheel={() => setIsOpen(false)}
                     className="md:hidden fixed inset-0 bg-black/50 z-40"
                 />
             )}
 
             {/* Sidebar */}
+            {createPortal(
             <aside
                 className={`
-                    fixed top-0 left-0 z-50
-                    w-64 h-screen
-                    bg-[#102D2A] text-white
+                    overflow-y-auto
+                    scrollbar-thin
+                    scrollbar-thumb-[#019c59]
+                    fixed inset-3 z-50
+                    w-64 rounded-4xl
+                    bg-white dark:bg-zinc-950 text-white
                     flex flex-col
-                    transition-transform duration-300 ease-in-out
-                    ${isOpen ? "translate-x-0" : "-translate-x-full"}
+                    transition-transform duration-600 ease-in-out
+                    ${isOpen ? "translate-x-0" : "-translate-x-110"}
                     md:translate-x-0
                 `}
             >
+
                 {/* Logo */}
-                <div className="h-20 flex items-center px-7 border-b border-white/10">
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        Stock<span className="text-[#72E2B8]">Pilot</span>
-                    </h1>
-                </div>
+                <a href="/" className="flex items-center px-6 py-7 gap-2">
+                    <img className="size-8" src="/images/stockpilot-icon.png" alt="StockPilot Icon" />
+                    <div className="stockpilot flex text-xl sm:text-[23px] tracking-tighter text-[#050505] dark:text-[#f1f1f1]">
+                        stockpilot
+                    </div>
+                </a>
 
                 {/* Navigation */}
                 <div className="px-4 py-7">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest px-3 mb-4">
+                    <p className="text-xs text-gray-500 uppercase tracking-widest px-3 mb-4">
                         Workspace
                     </p>
 
                     <nav className="space-y-1">
-                        {filteredNavigation.map((item) => (
+                        {filteredNavigation.map((item) => {
+                            const Icon = item.icon;
+                            return (
                             <NavLink
                                 key={item.name}
                                 to={item.path}
                                 onClick={() => setIsOpen(false)}
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+                                    `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${
                                         isActive
-                                            ? "bg-[#72E2B8] text-[#102D2A] font-semibold"
-                                            : "text-gray-300 hover:bg-white/10 hover:text-white"
+                                            ? "bg-[#019c59] text-[#f1f1f1] shadow-lg"
+                                            : "text-gray-500 hover:bg-white/10 hover:text-[#050505]"
                                     }`
                                 }
                             >
-                                <span className="text-lg w-5 text-center">
-                                    {item.icon}
-                                </span>
-                                <span>{item.name}</span>
+
+                                    <Icon size={18} className="shrink-0"/>
+                                    <span>{item.name}</span>
+
                             </NavLink>
-                        ))}
+                        );
+})}
                     </nav>
                 </div>
 
                 {/* Business profile */}
-                <div className="mt-auto px-4 pb-6">
-                    <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
-                    {userRole === "owner" && (
-                        <div className="w-10 h-10 shrink-0 rounded-full bg-[#72E2B8] flex items-center justify-center text-[#102D2A] font-bold overflow-hidden">
-                            {profilePicture ? (
-                                <img
-                                    className="w-full h-full object-cover"
-                                    src={profilePicture}
-                                    alt="Business profile"
-                                />
-                            ) : (
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="currentColor"
-                                  aria-hidden="true"
-                                  className="w-12 h-12 rounded-full bg-slate-200 text-[#066649] shrink-0"
-                                >
-                                  {/* Head */}
-                                  <circle cx="12" cy="9.5" r="4" />
-                                  {/* Shoulders */}
-                                  <path d="M4.5 21.5C4.5 17.634 7.85786 14.5 12 14.5C16.1421 14.5 19.5 17.634 19.5 21.5V24H4.5V21.5Z" />
-                                </svg>
-                                
-                            )}
-                        </div>
-                    )}
-
-                        <div>
-                            {userName ? (
-                                <p className="text-sm font-medium">
-                                    {userName}
-                                </p>
-                            ) : (
-                                <p className="text-sm font-medium">
-                                    My Business
-                                </p>
-                            )}
-                            <p className="text-xs text-gray-400 first-letter:capitalize">{userRole} Account</p>
-                        </div>
-                    </div>
+                <div className="mt-auto flex flex-col items-start px-4 pb-6">
+                    <p className="text-xs text-gray-500 uppercase tracking-widest px-3 mb-4">
+                        General
+                    </p>
+                    <NavLink
+                    to="/owner/settings"
+                    className={({ isActive }) =>
+                     `flex items-center gap-3 px-4 py-3 rounded-2xl w-full transition-all ${
+                         isActive
+                             ? "bg-[#019c59] text-[#f1f1f1] shadow-lg"
+                             : "text-gray-500 hover:text-[#050505]"
+                     }`}
+                    >
+                        <Settings2 size={18}/>
+                        Settings</NavLink>
+                    <button onClick={() => {
+                        setLogoutConfirmBtn(true)
+                    }}
+                    className="hover:text-red-600 text-gray-500 w-full flex gap-3 py-3 px-4 cursor-pointer">
+                        <LogOut size={18}/>
+                        Logout
+                    </button>
                 </div>
-            </aside>
+            </aside>,
+            document.body
+            )}
+
         </>
     );
 };

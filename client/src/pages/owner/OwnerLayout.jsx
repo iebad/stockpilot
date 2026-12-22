@@ -44,7 +44,7 @@ const OwnerLayout = () => {
 
                 <OwnerNavbar notifications={notifications}/>
 
-                <main className="p-8">
+                <main className="px-8 pb-8">
                     <Outlet />
                 </main>
 
