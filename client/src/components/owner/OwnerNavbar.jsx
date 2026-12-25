@@ -10,10 +10,11 @@ import { createPortal } from "react-dom";
 const pageTitles = {
     "/owner/dashboard": "Dashboard",
     "/owner/products": "Products",
-    "/owner/inventory": "Inventory",
     "/owner/sales": "Sales",
     "/owner/analytics": "Analytics",
     "/owner/settings": "Settings",
+    "/owner/staff": "Staff",
+    "/owner/profile": "Profile",
 };
 const OwnerNavbar = ({ notifications = [] }) => {
     const location = useLocation();

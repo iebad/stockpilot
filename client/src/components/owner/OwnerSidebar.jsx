@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import api from "../../services/api";
 import { createPortal } from "react-dom";
-import { ChartNoAxesColumn, Home, LayoutDashboard, LogOut, Package, Settings2, SquarePaddingLeft, TrendingUp, UserGroup } from "lucide-react";
+import { ChartNoAxesColumn, LayoutDashboard, LogOut, Package, Settings2, SquarePaddingLeft, TrendingUp, UserGroup } from "lucide-react";
 
 const navigation = [
-    { name: "Home", path: "/", icon: Home },
     { name: "Dashboard", path: "/owner/dashboard", icon: LayoutDashboard },
     { name: "Products", path: "/owner/products", icon: Package },
     { name: "Sales", path: "/owner/sales", icon: TrendingUp },
@@ -164,12 +163,13 @@ const OwnerSidebar = () => {
                             <NavLink
                                 key={item.name}
                                 to={item.path}
+                                end={item.path === "/"}
                                 onClick={() => setIsOpen(false)}
                                 className={({ isActive }) =>
                                     `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${
                                         isActive
                                             ? "bg-[#019c59] text-[#f1f1f1] shadow-lg"
-                                            : "text-gray-500 hover:bg-white/10 hover:text-[#050505]"
+                                            : "text-gray-500 hover:bg-black/5 dark:hover:bg-white/5 dark:hover:text-[#f1f1f1] hover:text-[#050505]"
                                     }`
                                 }
                             >
@@ -184,7 +184,7 @@ const OwnerSidebar = () => {
                 </div>
 
                 {/* Business profile */}
-                <div className="mt-auto flex flex-col items-start px-4 pb-6">
+                <div className="mt-auto flex flex-col items-start px-4 pb-6 space-y-1">
                     <p className="text-xs text-gray-500 uppercase tracking-widest px-3 mb-4">
                         General
                     </p>
@@ -194,7 +194,7 @@ const OwnerSidebar = () => {
                      `flex items-center gap-3 px-4 py-3 rounded-2xl w-full transition-all ${
                          isActive
                              ? "bg-[#019c59] text-[#f1f1f1] shadow-lg"
-                             : "text-gray-500 hover:text-[#050505]"
+                             : "text-gray-500 hover:bg-black/5 dark:hover:bg-white/5 dark:hover:text-[#f1f1f1] hover:text-[#050505]"
                      }`}
                     >
                         <Settings2 size={18}/>
@@ -202,7 +202,7 @@ const OwnerSidebar = () => {
                     <button onClick={() => {
                         setLogoutConfirmBtn(true)
                     }}
-                    className="hover:text-red-600 text-gray-500 w-full flex gap-3 py-3 px-4 cursor-pointer">
+                    className="hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-950 rounded-2xl text-gray-500 w-full flex gap-3 py-3 px-4 cursor-pointer">
                         <LogOut size={18}/>
                         Logout
                     </button>

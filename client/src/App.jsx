@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import RegisterPage from './pages/auth/RegisterPage'
 import LoginPage from './pages/auth/LoginPage'
 import LandingPage from './pages/public/LandingPage'
@@ -18,7 +18,6 @@ import ForgotPassword from './pages/auth/ForgotPassword'
 import VerifyOTP from './pages/auth/VerifyOTP'
 import ResetPassword from './pages/auth/ResetPassword'
 import OwnerStaff from './components/owner/OwnerStaff'
-import OwnerWelcome from './components/owner/OwnerWelcome'
 import OwnerSettings from './components/owner/OwnerSettings'
 import Preloader from './components/Preloader'
 
@@ -42,7 +41,7 @@ const App = () => {
 
 
         <Route path='/owner' element={<ProtectedRoute><OwnerLayout /></ProtectedRoute>} >
-            <Route index element={<OwnerWelcome />} />
+            <Route index element={<Navigate to="/owner/dashboard" replace />} />
             <Route path='dashboard' element={ <ProtectedRoute ownerOnly>< OwnerDashboard /></ProtectedRoute>} />
             <Route path='products' element={<ProtectedRoute permission="products"><OwnerProducts /></ProtectedRoute>} />
             <Route path='sales' element={<ProtectedRoute permission="sales">< OwnerSales /></ProtectedRoute>} />
