@@ -115,7 +115,7 @@ const removeProduct = async (req, res) => {
     try {
         const ownerId = req.currentUser.role === "staff" ? req.currentUser.ownerId : req.user.userId;
     
-        const product = await Product.findByIdAndDelete({
+        const product = await Product.findOneAndDelete({
             _id : req.params.id,
             createdBy : ownerId
         });

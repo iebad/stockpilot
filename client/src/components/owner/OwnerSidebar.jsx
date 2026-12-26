@@ -108,7 +108,7 @@ const OwnerSidebar = () => {
 
                 <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden fixed top-6 left-4 text-[#050505] bg-[#ffffff7e] p-3 rounded-full"
+                className="md:hidden fixed top-7.25 left-8 dark:text-[#050505] text-[#f1f1f1] bg-[#019c59] p-2 rounded-full"
                 >
                     <SquarePaddingLeft size={25}/>
             </button>,

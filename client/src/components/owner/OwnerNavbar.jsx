@@ -54,7 +54,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
         <header className="h-25 sm:px-8 flex items-center justify-end sm:justify-between">
 
             {/* Page title */}
-            <div className="hidden sm:block max-md:ml-10">
+            <div className="hidden sm:block max-md:ml-17">
                 <h2 className="text-2xl font-bold dark:text-[#f1f1f1] text-[#050505]">
                     {currentTitle}
                 </h2>

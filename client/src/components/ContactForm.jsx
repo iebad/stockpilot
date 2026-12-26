@@ -81,7 +81,7 @@ try {
                     }
                     placeholder="Enter your name"
                     required
-                    className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
+                    className="w-full rounded-full bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                   />
                 </div>
 
@@ -98,7 +98,7 @@ try {
                     }}
                     placeholder="you@example.com"
                     required
-                    className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
+                    className="w-full rounded-full bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                   />
                 </div>
               </div>
@@ -116,7 +116,7 @@ try {
                   }}
                   placeholder="What is this about?"
                   required
-                  className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
+                  className="w-full rounded-full bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                 />
               </div>
 
@@ -133,7 +133,7 @@ try {
                   placeholder="Write your message here..."
                   rows={6}
                   required
-                  className="w-full rounded-xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
+                  className="w-full rounded-3xl bg-[#f1f1f1] dark:bg-[#050505] text-[#050505] dark:text-[#f1f1f1] font-light px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#145C48]/10"
                 />
               </div>
 
