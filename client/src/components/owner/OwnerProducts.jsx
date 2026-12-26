@@ -126,7 +126,7 @@ const OwnerProducts = () => {
           <div className="bg-black/50 backdrop-blur-sm w-full h-full" onClick={() => {
             setDeleteProductId(null)
           }}/>
-            <div className="dark:bg-zinc-900 bg-white absolute rounded-4xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-5 flex flex-col items-center">
+            <div className="dark:bg-zinc-950 bg-white absolute rounded-4xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-5 flex flex-col items-center">
                 <Trash size={30} color="#fb2c36"/>
                 <h3 className="dark:text-[#f1f1f1] text-[#050505] text-2xl text-center my-3">Confirm Product Deletion</h3>
                 <p className="text-gray-500 text-sm text-center mb-4">Are you sure you want to delete this product? <br />
@@ -167,7 +167,7 @@ const OwnerProducts = () => {
              {/* Form Modal */}
              <form
              onSubmit={addProduct}
-               className={`relative z-10 w-full max-w-md rounded-4xl dark:bg-zinc-900 bg-white p-7 shadow-2xl transition-all duration-200 ${
+               className={`relative z-10 w-full max-w-md rounded-4xl dark:bg-zinc-950 bg-white p-7 shadow-2xl transition-all duration-200 ${
                  productForm
                    ? "scale-100 opacity-100"
                    : "scale-95 opacity-0"
@@ -302,7 +302,7 @@ const OwnerProducts = () => {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
 
                 {/* Total Products */}
-                <div className="dark:bg-zinc-900 shadow-sm flex flex-col justify-between bg-white rounded-4xl p-5">
+                <div className="dark:bg-zinc-950 shadow-sm flex flex-col justify-between bg-white rounded-4xl p-5">
                     <p className="text-sm text-[#050505] dark:text-[#f1f1f1]">
                         Total Products
                     </p>
@@ -313,7 +313,7 @@ const OwnerProducts = () => {
                 </div>
 
                 {/* In Stock */}
-                <div className="bg-white dark:bg-zinc-900 flex flex-col justify-between shadow-sm rounded-4xl p-5">
+                <div className="bg-white dark:bg-zinc-950 flex flex-col justify-between shadow-sm rounded-4xl p-5">
                     <p className="text-sm text-[#050505] dark:text-[#f1f1f1]">
                         In Stock
                     </p>
@@ -324,7 +324,7 @@ const OwnerProducts = () => {
                 </div>
 
                 {/* Out of Stock */}
-                <div className="bg-white dark:bg-zinc-900 flex flex-col justify-between shadow-sm rounded-4xl p-5">
+                <div className="bg-white dark:bg-zinc-950 flex flex-col justify-between shadow-sm rounded-4xl p-5">
                     <p className="text-sm text-[#050505] dark:text-[#f1f1f1]">
                         Out of Stock
                     </p>
@@ -345,10 +345,10 @@ const OwnerProducts = () => {
             </div>
 
             {/* Products Section */}
-            <div className="bg-white dark:bg-zinc-900 pb-2 rounded-4xl overflow-hidden">
+            <div className="bg-white dark:bg-zinc-950 pb-2 rounded-4xl overflow-x-clip">
 
                 {/* Search */}
-                <div className="p-7 border-b dark:border-[#242424] border-gray-100">
+                <div className="sticky top-0 dark:bg-zinc-950 bg-white rounded-t-4xl p-7 border-b dark:border-[#0f0f0f] border-gray-100">
                     <div className="relative max-w-sm">
 
                         <Search
@@ -401,7 +401,7 @@ const OwnerProducts = () => {
                         </thead>
 
                         {/* Empty State */}
-                        <tbody className="divide-y dark:divide-[#242424] divide-gray-100">
+                        <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                                         {filterProducts.map((product) => (
                             <tr key={product._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition">
 
@@ -482,7 +482,7 @@ const OwnerProducts = () => {
                                                                     onClick={handleEditForm}
                                                                     >Save</button>
                                                                     <button
-                                                                    className="bg-zinc-900 dark:bg-[#f1f1f1] dark:text-[#050505] cursor-pointer py-2 px-4 rounded-full"
+                                                                    className="bg-zinc-950 dark:bg-[#f1f1f1] dark:text-[#050505] cursor-pointer py-2 px-4 rounded-full"
                                                                     onClick={() => {
                                                                       setEditProduct(null)
                                                                     }}

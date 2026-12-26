@@ -93,7 +93,7 @@ const items = [
     {
         label: "Low Stock",
         count: lowStock,
-        bg: "bg-zinc-900",
+        bg: "bg-zinc-950",
         arch : "from-white/35 via-white/15 to-transparent",
     },
     {
@@ -152,7 +152,7 @@ const items = [
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
 {/* Sales Overview */}
-<div className="xl:col-span-2 dark:bg-zinc-900 bg-white shadow-md rounded-4xl p-6">
+<div className="xl:col-span-2 dark:bg-zinc-950 bg-white shadow-md rounded-4xl p-6">
 
     <div className="mb-6">
         <h3 className="font-semibold text-2xl text-[#050505] dark:text-[#f1f1f1]">
@@ -255,7 +255,7 @@ const items = [
                 {/* Inventory status */}
 <div>
 
-<div className="dark:bg-zinc-900 bg-white rounded-4xl p-6 shadow-md">
+<div className="dark:bg-zinc-950 bg-white rounded-4xl p-6 shadow-md">
     <h3 className="font-semibold text-2xl dark:text-[#f1f1f1] text-[#050505]">
         Inventory Status
     </h3>
@@ -292,7 +292,7 @@ const items = [
             </div>
 
             {/* Recent activity */}
-            <div className="bg-white dark:bg-zinc-900 shadow-md rounded-4xl mt-12 overflow-hidden">
+            <div className="bg-white dark:bg-zinc-950 shadow-md rounded-4xl mt-12 overflow-hidden">
 
                 <div className="p-6 flex items-center justify-between">
                     <div>
@@ -344,7 +344,7 @@ const items = [
                         </thead>
 
                         {/* Empty State */}
-                        <tbody className="divide-y dark:divide-[#242424] divide-gray-100">
+                        <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                                         {products.map((product) => (
                             <tr className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition">
 
@@ -389,7 +389,7 @@ const items = [
 const StatCard = ({ title, value, change, icon }) => {
     const Icon = icon;
     return (
-        <div className="group dark:bg-zinc-900 bg-white rounded-4xl p-5 first:from-[#00b365] first:via-[#008048] first:via-65% first:to-[#005a33] first:bg-linear-to-tr shadow-sm">
+        <div className="group dark:bg-zinc-950 bg-white rounded-4xl p-5 first:from-[#00b365] first:via-[#008048] first:via-65% first:to-[#005a33] first:bg-linear-to-tr shadow-sm">
 
             <div className="flex items-center justify-between">
                 <p className="text-sm dark:text-[#f1f1f1] text-[#050505] group-first:text-white">{title}</p>

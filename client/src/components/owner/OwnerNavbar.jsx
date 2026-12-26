@@ -77,7 +77,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
 
     <button
         onClick={() => setNotificationOpen(!notificationOpen)}
-        className="relative w-11 h-11 rounded-full z-50 dark:hover:bg-zinc-900 hover:bg-gray-50 flex items-center justify-center dark:text-[#f1f1f1] text-[#050505]"
+        className="relative w-11 h-11 rounded-full z-50 dark:hover:bg-zinc-950 hover:shadow-sm cursor-pointer hover:bg-gray-50 flex items-center justify-center dark:text-[#f1f1f1] text-[#050505]"
     >
         <Bell size={18} />
 
@@ -96,7 +96,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
         >
 
         </div>
-        <div className="absolute -right-20 sm:right-40 top-20 mt-3 w-80 dark:bg-zinc-900 bg-white  rounded-2xl shadow-xl z-50 overflow-hidden">
+        <div className="absolute -right-20 sm:right-40 top-20 mt-3 w-80 dark:bg-zinc-950 bg-white rounded-2xl shadow-xl z-50 overflow-hidden">
 
             <div className="px-4 py-3 border-b dark:border-[#242424] border-gray-100 flex justify-between">
                 <h3 className="font-semibold dark:text-[#f1f1f1] text-[#050505]">
@@ -148,7 +148,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
     <NavLink
         to="/owner/profile"
     >
-<div className="relative dark:hover:bg-zinc-900 hover:bg-gray-50 p-1 max-sm:mr-8 sm:pr-4 rounded-full flex items-center gap-3 cursor-pointer">
+<div className="relative dark:hover:bg-zinc-950 hover:shadow-sm hover:bg-gray-50 p-1 max-sm:mr-8 sm:pr-4 rounded-full flex items-center gap-3 cursor-pointer">
         {userRole === "owner" && (
         <div className="w-10 h-10 rounded-full bg-[#D9F5E9] text-[#145C48] flex items-center justify-center font-semibold overflow-hidden">
 
