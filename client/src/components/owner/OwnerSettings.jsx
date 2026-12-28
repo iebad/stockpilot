@@ -97,19 +97,10 @@ const handleBusinessSave = async () => {
     return (
         <div className="space-y-8">
 
-            <div>
-                <h1 className="text-2xl font-semibold text-gray-800">
-                    Settings
-                </h1>
-                <p className="text-sm text-gray-500 mt-1">
-                    Manage your business preferences.
-                </p>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 max-w-3xl">
+            <div className="bg-white dark:bg-zinc-950 rounded-4xl p-6 max-w-3xl">
 
                 <div className="mb-6">
-                    <h2 className="text-lg font-semibold text-gray-800">
+                    <h2 className="text-2xl font-semibold text-[#050505] dark:text-[#f1f1f1]">
                         Inventory Settings
                     </h2>
                     <p className="text-sm text-gray-500 mt-1">
@@ -123,7 +114,7 @@ const handleBusinessSave = async () => {
                     </p>
                 ) : (
                     <>
-                        <label className="block text-sm font-medium text-gray-700 mb-3">
+                        <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-3">
                             Low Stock Threshold
                         </label>
 
@@ -136,10 +127,10 @@ const handleBusinessSave = async () => {
                                         setThreshold(value);
                                         setMessage("");
                                     }}
-                                    className={`rounded-xl border p-4 transition ${
+                                    className={`rounded-4xl p-4 transition ${
                                         threshold === value
-                                            ? "border-teal-500 bg-teal-50 text-teal-700"
-                                            : "border-gray-200 hover:border-gray-300 text-gray-700"
+                                            ? "bg-[#019c5930] text-[#019c59]"
+                                            : "hover:border-gray-300 text-gray-500"
                                     }`}
                                 >
                                     <p className="text-2xl font-semibold">
@@ -161,7 +152,7 @@ const handleBusinessSave = async () => {
                             <button
                                 onClick={handleSave}
                                 disabled={saving || threshold === null}
-                                className="px-6 py-3 rounded-xl bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+                                className="flex items-center gap-3 cursor-pointer group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                             >
                                 {saving ? "Saving..." : "Save Changes"}
                             </button>
@@ -182,10 +173,10 @@ const handleBusinessSave = async () => {
                 )}
 
             </div>
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 max-w-3xl">
+            <div className="bg-white dark:bg-zinc-950 rounded-4xl p-6 max-w-3xl">
 
     <div className="mb-6">
-        <h2 className="text-lg font-semibold text-gray-800">
+        <h2 className="text-2xl font-semibold text-[#050505] dark:text-[#f1f1f1]">
             Business Profile
         </h2>
         <p className="text-sm text-gray-500 mt-1">
@@ -194,14 +185,14 @@ const handleBusinessSave = async () => {
     </div>
 
     {businessLoading ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-[#050505] dark:text-[#f1f1f1]">
             Loading business information...
         </p>
     ) : (
         <div className="space-y-5">
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-2">
                     Business Name
                 </label>
                 <input
@@ -209,12 +200,12 @@ const handleBusinessSave = async () => {
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Enter business name"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                    className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-2">
                     Business Email
                 </label>
                 <input
@@ -222,12 +213,12 @@ const handleBusinessSave = async () => {
                     value={businessEmail}
                     onChange={(e) => setBusinessEmail(e.target.value)}
                     placeholder="Enter business email"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                    className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-2">
                     Business Phone
                 </label>
                 <input
@@ -235,12 +226,12 @@ const handleBusinessSave = async () => {
                     value={businessPhone}
                     onChange={(e) => setBusinessPhone(e.target.value)}
                     placeholder="Enter business phone"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500"
+                    className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-2">
                     Business Address
                 </label>
                 <textarea
@@ -248,14 +239,14 @@ const handleBusinessSave = async () => {
                     onChange={(e) => setBusinessAddress(e.target.value)}
                     placeholder="Enter business address"
                     rows="3"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-teal-500 resize-none"
+                    className="w-full resize-none px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-4xl text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                 />
             </div>
 
             <button
                 onClick={handleBusinessSave}
                 disabled={businessSaving}
-                className="px-6 py-3 rounded-xl bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+                className="flex items-center gap-3 cursor-pointer group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
             >
                 {businessSaving ? "Saving..." : "Save Changes"}
             </button>
