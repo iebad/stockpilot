@@ -1,5 +1,5 @@
 
-import { Search, Plus, Receipt, DollarSign, ShoppingCart } from "lucide-react";
+import { Search, Plus, DollarSign, ShoppingCart, ArrowLeftRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 
@@ -118,36 +118,12 @@ function OwnerSales() {
 
     // Search Sales
     const filterSales = sales.filter((sale) =>
-        sale.customerName?.toLowerCase().includes(search.toLowerCase())
+        sale.customerName?.toLowerCase().includes(search.toLowerCase()) ||
+        sale._id.slice(-6)?.toLowerCase().includes(search.toLowerCase())
     );
 
     return (
         <div className="space-y-6">
-
-            {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-semibold text-gray-900">
-                        Sales
-                    </h1>
-
-                    <p className="mt-1 text-sm text-gray-500">
-                        Manage and track your business sales.
-                    </p>
-                </div>
-
-                <button
-                    onClick={() => {
-                        setSaleForm(true);
-                        setError("");
-                    }}
-                    className="flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
-                >
-                    <Plus size={18} />
-                    New Sale
-                </button>
-            </div>
-
             {/* New Sale Popup */}
             <div
                 className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
@@ -397,95 +373,126 @@ function OwnerSales() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                <div className="bg-white dark:bg-zinc-950 flex flex-col justify-between shadow-sm rounded-4xl p-5">
                     <div className="flex items-center justify-between">
-                        <p className="text-sm text-gray-500">Total Sales</p>
-                        <ShoppingCart size={20} className="text-teal-600" />
+                        <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">Total Sales</p>
+                        <ShoppingCart size={20} className="dark:text-[#f1f1f1] text-[#050505]" />
                     </div>
 
-                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                    <h2 className="mt-2 text-4xl font-semibold dark:text-[#f1f1f1] text-[#050505]">
                         {sales.filter((sale) => sale.status !== "Cancelled").length}
                     </h2>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                <div className="bg-white dark:bg-zinc-950 flex flex-col justify-between shadow-sm rounded-4xl p-5">
                     <div className="flex items-center justify-between">
-                        <p className="text-sm text-gray-500">Total Revenue</p>
-                        <DollarSign size={20} className="text-green-600" />
+                        <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">Total Revenue</p>
+                        <DollarSign size={20} className="dark:text-[#f1f1f1] text-[#050505]" />
                     </div>
 
-                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                    <h2 className="mt-2 text-4xl font-semibold dark:text-[#f1f1f1] text-[#050505]">
                         Rs. {sales.filter((sale) => sale.status !== "Cancelled").reduce((total, sale) => total + sale.totalAmount, 0).toLocaleString()}
                     </h2>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                <div className="bg-white dark:bg-zinc-950 flex flex-col justify-between shadow-sm rounded-4xl p-5">
                     <div className="flex items-center justify-between">
-                        <p className="text-sm text-gray-500">Transactions</p>
-                        <Receipt size={20} className="text-blue-600" />
+                        <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">Transactions</p>
+                        <ArrowLeftRight size={20} className="dark:text-[#f1f1f1] text-[#050505]" />
                     </div>
 
-                    <h2 className="mt-3 text-2xl font-semibold text-gray-900">
+                    <h2 className="mt-2 text-4xl font-semibold dark:text-[#f1f1f1] text-[#050505]">
                         {sales.filter((sale) => sale.status !== "Cancelled").length}
                     </h2>
                 </div>
-
-            </div>
-
-            {/* Search */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-5">
-                <div className="relative max-w-sm">
-
-                    <Search
-                        size={18}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-                    />
-
-                    <input
-                        type="text"
-                        placeholder="Search sales..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full rounded-xl border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-                    />
-
+                <div>
+                <button
+                    onClick={() => {
+                        setSaleForm(true);
+                        setError("");
+                    }}
+                     className="p-5 w-full h-full border hover:border-none hover:from-[#00b365] hover:via-[#008048] via-65% hover:to-[#005a33] bg-linear-to-tr shadow-sm gap-1 cursor-pointer flex flex-col justify-center items-center border-[#019c59] text-[#019c59] rounded-4xl hover:bg-[#019c59] hover:text-[#f1f1f1] transition"
+                >
+                    <Plus size={18} />
+                    New Sale
+                </button>
                 </div>
+
             </div>
 
+            
             {/* Sales Table */}
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <div className="bg-white dark:bg-zinc-950 pb-2 rounded-4xl overflow-x-clip">
+                {/* Search */}
+                <div className="sticky top-0 dark:bg-zinc-950 bg-white rounded-t-4xl p-7 border-b dark:border-[#0f0f0f] border-gray-100">
+                    <div className="relative max-w-sm">
+
+                        <Search
+                            size={18}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Search sales..."
+                            value={search}
+                            onChange={(e) => {
+                                setSearch(e.target.value)
+                            }}
+                            className="w-full pl-10 pr-4 py-2.5 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
+                        />
+
+                    </div>
+                </div>
+
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left">
+                    <table className="w-full text-sm">
+                        {/* Table Header */}
+                        <thead className="dark:bg-[#0505053f] bg-gray-50">
+                            <tr className="text-left text-gray-500">
+                                <th className="px-5 py-4 font-medium">
+                                    Sale ID
+                                </th>
 
-                        <thead className="border-b border-gray-200 bg-gray-50">
-                            <tr>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Sale ID</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Customer</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Items</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Amount</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Payment</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Date</th>
-                                <th className="px-6 py-4 text-sm font-medium text-gray-500">Status</th>
-                                <th></th>
+                                <th className="px-5 py-4 font-medium">
+                                    Customer
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Items
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Amount
+                                </th>
+
+                                <th className="px-5 py-4 font-medium">
+                                    Payment
+                                </th>
+                                <th className="px-5 py-4 font-medium">
+                                    Date
+                                </th>
+                                <th className="px-5 py-4 font-medium">
+                                    Action
+                                </th>
                             </tr>
                         </thead>
-
-                        <tbody>
+                        <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                             {filterSales.length > 0 ? (
                                 filterSales.map((sale) => (
-                                    <tr key={sale._id} className="border-b border-gray-100">
-                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                    <tr key={sale._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition"    >
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {sale._id.slice(-6).toUpperCase()}
                                         </td>
 
-                                        <td className="px-6 py-4 text-sm text-gray-900">
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {sale.customerName}
                                         </td>
 
-                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             <div className="flex flex-col gap-1">
                                                 {sale.items.map((item, index) => {
                                                     const selectedProduct =
@@ -498,7 +505,7 @@ function OwnerSales() {
                                                     return (
                                                         <span key={item._id || index}>
                                                             {selectedProduct?.productName || "Product unavailable"}
-                                                            <span className="ml-1 text-gray-400">
+                                                            <span className="ml-1 text-gray-500">
                                                                 × {item.quantity}
                                                             </span>
                                                         </span>
@@ -507,26 +514,28 @@ function OwnerSales() {
                                             </div>
                                         </td>
 
-                                        <td className="px-6 py-4 text-sm text-gray-700">
-                                            Rs. {sale.totalAmount}
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
+                                            <div className="flex gap-1">
+                                                Rs.
+                                                <span>
+                                                   {sale.totalAmount.toLocaleString()}
+                                                </span>
+                                            </div>
                                         </td>
 
-                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {sale.paymentMethod}
                                         </td>
 
-                                        <td className="px-6 py-4 text-sm text-gray-700">
+                                        <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {new Date(sale.createdAt).toLocaleDateString()}
-                                        </td>
-                                        <td className="px-6 py-4 text-sm text-gray-700">
-                                          {sale.status}
                                         </td>
                                         <td>
                                         <button
                                         onClick={() => salesCancel(sale._id)}
                                         disabled={sale.status === "Cancelled"}
-                                        className="mx-4 px-2 my-4 py-2 text-sm text-white rounded-sm"
-                                        style={{backgroundColor : sale.status === "Cancelled" ? "#cc1f1f54" : "#cc1f1f", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
+                                        className="w-27 mx-4 px-3 my-4 py-2 text-sm text-white rounded-full"
+                                        style={{backgroundColor : sale.status === "Cancelled" ? "#fb2c3650" : "#fb2c36", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
                                          >
                                           {sale.status === "Cancelled" ? "Cancelled" : "Cancel Sales"}
                                         </button>
@@ -537,11 +546,11 @@ function OwnerSales() {
                                 <tr>
                                     <td colSpan="6" className="px-6 py-16 text-center">
                                         <div className="flex flex-col items-center">
-                                            <div className="mb-4 rounded-2xl bg-gray-100 p-4 text-gray-400">
-                                                <Receipt size={28} />
+                                            <div className="mb-4 rounded-2xl bg-gray-100 dark:bg-black/50 p-4 text-[#050505] dark:text-[#f1f1f1]">
+                                                <ArrowLeftRight size={28} />
                                             </div>
 
-                                            <h3 className="text-base font-medium text-gray-900">
+                                            <h3 className="text-base font-medium text-[#050505] dark:text-[#f1f1f1]">
                                                 No sales yet
                                             </h3>
 
@@ -551,7 +560,7 @@ function OwnerSales() {
 
                                             <button
                                                 onClick={() => setSaleForm(true)}
-                                                className="mt-5 flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700"
+                                                className="mt-2 flex items-center cursor-pointer gap-2 group from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-5 py-3 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                                             >
                                                 <Plus size={18} />
                                                 Record your first sale

@@ -337,7 +337,7 @@ const OwnerProducts = () => {
                       <button className="p-5 w-full h-full border hover:border-none hover:from-[#00b365] hover:via-[#008048] via-65% hover:to-[#005a33] bg-linear-to-tr shadow-sm gap-1 cursor-pointer flex flex-col justify-center items-center border-[#019c59] text-[#019c59] rounded-4xl hover:bg-[#019c59] hover:text-[#f1f1f1] transition"  onClick={() => {
                           setProductForm(true)
                         }}>
-                          <Plus size={25}/>
+                          <Plus size={18}/>
                           Add Product
                       </button>
                 </div>
@@ -404,8 +404,6 @@ const OwnerProducts = () => {
                         <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                                         {filterProducts.map((product) => (
                             <tr key={product._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition">
-
-
                                                         <td className="px-6 dark:text-[#f1f1f1] text-[#050505]">
                                                           {editProduct === product._id ? (
                                                             <input
@@ -447,8 +445,8 @@ const OwnerProducts = () => {
                                                                 }}
                                                                  />
                                                               ) : (
-                                                                <div className="flex">
-                                                                  Rs.{" "} 
+                                                                <div className="flex gap-1">
+                                                                  Rs.
                                                                   <span>
                                                                   {product.price.toLocaleString()}
                                                                   </span>

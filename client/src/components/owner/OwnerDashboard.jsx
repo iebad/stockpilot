@@ -126,6 +126,7 @@ const items = [
 
                 <StatCard
                     title="Stock Value"
+                    currency="Rs."
                     value={allProducts.reduce((total, product) => total + product.price * product.quantity, 0)}
                     change="Current inventory"
                     icon={ChartCandlestick}
@@ -386,7 +387,7 @@ const items = [
     );
 };
 
-const StatCard = ({ title, value, change, icon }) => {
+const StatCard = ({ title, currency, value, change, icon }) => {
     const Icon = icon;
     return (
         <div className="group dark:bg-zinc-950 bg-white rounded-4xl p-5 first:from-[#00b365] first:via-[#008048] first:via-65% first:to-[#005a33] first:bg-linear-to-tr shadow-sm">
@@ -400,15 +401,18 @@ const StatCard = ({ title, value, change, icon }) => {
             </div>
 
             <h2 className="text-3xl font-bold dark:text-[#f1f1f1] text-[#050505] group-first:text-white mt-4 flex gap-2">
-                      {typeof value === "number"
-                        ? value >= 1_000_000_000
-                          ? `${(value / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`
-                          : value >= 1_000_000
-                            ? `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
-                            : value >= 1000
-                              ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`
-                              : value
-                        : value}
+                {currency}
+                 {
+                //  typeof value === "number"
+                //         ? value >= 1_000_000_000
+                //           ? `${(value / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`
+                //           : value >= 1_000_000
+                //             ? `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
+                //             : value >= 1000
+                //               ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`
+                //               : value
+                //         : 
+                        value.toLocaleString()}
             </h2>
             <p className="text-sm font-light mt-1 group-first:text-[#f1f1f1] text-gray-500">
                 {change}
