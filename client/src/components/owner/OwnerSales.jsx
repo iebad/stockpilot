@@ -1,7 +1,8 @@
 
-import { Search, Plus, DollarSign, ShoppingCart, ArrowLeftRight } from "lucide-react";
+import { Search, Plus, DollarSign, ShoppingCart, ArrowLeftRight, ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
+import { createPortal } from "react-dom";
 
 function OwnerSales() {
 
@@ -125,6 +126,7 @@ function OwnerSales() {
     return (
         <div className="space-y-6">
             {/* New Sale Popup */}
+            {createPortal(
             <div
                 className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
                     saleForm ? "visible" : "invisible"
@@ -142,7 +144,7 @@ function OwnerSales() {
                 {/* Form Modal */}
                 <form
                     onSubmit={addSale}
-                    className={`relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl transition-all duration-200 ${
+                    className={`relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl dark:bg-zinc-950 bg-white p-6 shadow-2xl transition-all duration-200 ${
                         saleForm
                             ? "scale-100 opacity-100"
                             : "scale-95 opacity-0"
@@ -152,7 +154,7 @@ function OwnerSales() {
                     {/* Header */}
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h2 className="text-xl font-semibold text-gray-900">
+                            <h2 className="text-xl font-semibold text-[#050505] dark:text-[#f1f1f1]">
                                 New Sale
                             </h2>
 
@@ -160,21 +162,13 @@ function OwnerSales() {
                                 Record a new sales transaction.
                             </p>
                         </div>
-
-                        <button
-                            type="button"
-                            onClick={() => setSaleForm(false)}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
-                        >
-                            ✕
-                        </button>
                     </div>
 
                     <div className="flex flex-col gap-4">
 
                         {/* Customer Name */}
                         <div>
-                            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                            <label className="mb-1.5 block text-sm font-medium text-[#050505] dark:text-[#f1f1f1]">
                                 Customer Name
                             </label>
 
@@ -183,38 +177,40 @@ function OwnerSales() {
                                 placeholder="Walk-in Customer"
                                 value={customerName}
                                 onChange={(e) => setCustomerName(e.target.value)}
-                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                             />
                         </div>
 
                         {/* Payment Method */}
                         <div>
-                            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                            <label className="mb-1.5 block text-sm font-medium text-[#050505] dark:text-[#f1f1f1]">
                                 Payment Method
                             </label>
-
+                            <div className="relative group rounded-2xl">
                             <select
                                 value={paymentMethod}
                                 onChange={(e) => setPaymentMethod(e.target.value)}
-                                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                className="w-full border bg-transparent cursor-pointer appearance-none text-[#050505] dark:text-[#f1f1f1] px-4 py-3 dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                             >
-                                <option value="Cash">Cash</option>
-                                <option value="Card">Card</option>
-                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option className="bg-white dark:bg-zinc-950 hover:bg-red-500" value="Cash">Cash</option>
+                                <option className="bg-white dark:bg-zinc-950 hover:bg-red-500" value="Card">Card</option>
+                                <option className="bg-white dark:bg-zinc-950 hover:bg-red-500" value="Bank Transfer">Bank Transfer</option>
                             </select>
+                                <ChevronDown size={20} className="absolute top-1/2 -translate-y-1/2 right-3 text-[#050505] dark:text-[#f1f1f1] group-focus-within:rotate-180 transition-all duration-300"/>
+                            </div>
                         </div>
 
                         {/* Products */}
                         <div>
                             <div className="mb-3 flex items-center justify-between">
-                                <label className="text-sm font-medium text-gray-700">
+                                <label className="text-sm font-medium text-[#050505] dark:text-[#f1f1f1]">
                                     Products
                                 </label>
 
                                 <button
                                     type="button"
                                     onClick={addItem}
-                                    className="flex items-center gap-1 text-sm font-medium text-teal-600 hover:text-teal-700"
+                                    className="flex items-center gap-1 text-sm font-medium cursor-pointer text-[#019c59] hover:text-[#019c59]/90"
                                 >
                                     <Plus size={16} />
                                     Add Product
@@ -232,18 +228,18 @@ function OwnerSales() {
                                     return (
                                         <div
                                             key={index}
-                                            className="rounded-xl border border-gray-200 p-4"
+                                            className="rounded-4xl border border-gray-50 dark:border-zinc-800 p-4"
                                         >
 
                                             <div className="flex items-center gap-2">
-
+                                                <div className="relative group">
                                                 <select
                                                     required
                                                     value={item.product}
                                                     onChange={(e) =>
                                                         updateItem(index, "product", e.target.value)
                                                     }
-                                                    className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-500"
+                                                    className="w-full border bg-transparent cursor-pointer appearance-none text-[#050505] dark:text-[#f1f1f1] px-4 py-3 dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                                                 >
                                                     <option value="">
                                                         Select Product
@@ -254,17 +250,20 @@ function OwnerSales() {
                                                             key={product._id}
                                                             value={product._id}
                                                             disabled={product.quantity <= 0}
+                                                            className="dark:bg-zinc-950 bg-white"
                                                         >
                                                             {product.productName} - Rs. {product.price}
                                                         </option>
                                                     ))}
                                                 </select>
+                                                    <ChevronDown size={20} className="absolute top-1/2 -translate-y-1/2 right-3 text-[#050505] dark:text-[#f1f1f1] group-focus-within:rotate-180 transition-all duration-300"/>
+                                                </div>
 
                                                 {items.length > 1 && (
                                                     <button
                                                         type="button"
                                                         onClick={() => removeItem(index)}
-                                                        className="rounded-lg px-3 py-2 text-red-500 transition hover:bg-red-50"
+                                                        className="rounded-full px-3.25 py-2 text-red-500 transition cursor-pointer hover:bg-red-100 dark:hover:bg-red-950"
                                                     >
                                                         ✕
                                                     </button>
@@ -289,7 +288,7 @@ function OwnerSales() {
                                                         onChange={(e) =>
                                                             updateItem(index, "quantity", e.target.value)
                                                         }
-                                                        className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500"
+                                                       className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                                                     />
                                                     {selectedProduct && (
                                                         <p className="mt-1 text-xs text-gray-400">
@@ -304,7 +303,7 @@ function OwnerSales() {
                                                         Subtotal
                                                     </label>
 
-                                                    <p className="py-2.5 text-sm font-semibold text-gray-900">
+                                                    <p className="py-2.5 text-sm font-semibold text-[#050505] dark:text-[#f1f1f1]">
                                                         Rs. {
                                                             selectedProduct
                                                                 ? selectedProduct.price * Number(item.quantity || 0)
@@ -323,13 +322,13 @@ function OwnerSales() {
                         </div>
 
                         {/* Total */}
-                        <div className="rounded-xl bg-teal-50 p-4">
+                        <div className="rounded-4xl bg-[#019c59]/10 p-5">
                             <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-teal-800">
+                                <span className="text-sm font-medium text-[#019c59]">
                                     Total Amount
                                 </span>
 
-                                <span className="text-xl font-semibold text-teal-700">
+                                <span className="text-xl font-semibold text-[#019c59]">
                                     Rs. {totalAmount.toLocaleString()}
                                 </span>
                             </div>
@@ -344,12 +343,12 @@ function OwnerSales() {
                     )}
 
                     {/* Footer */}
-                    <div className="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-5">
+                    <div className="mt-6 flex justify-end gap-3 pt-5">
 
                         <button
                             type="button"
                             onClick={() => setSaleForm(false)}
-                            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                            className="rounded-full border cursor-pointer dark:border-gray-500 px-4 py-2.5 text-sm font-medium text-gray-500 transition hover:text-[#f1f1f1] hover:bg-gray-500"
                         >
                             Cancel
                         </button>
@@ -362,7 +361,7 @@ function OwnerSales() {
                                     Number(item.quantity) < 1 ||
                                     (products.find((p) => p._id === item.product)?.quantity ?? 0) < Number(item.quantity)
                             )}
-                            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-full bg-[#019c59] cursor-pointer px-5 py-2.5 text-sm font-medium disabled:opacity-30 disabled:cursor-no-drop text-white transition"
                         >
                             Record Sale
                         </button>
@@ -370,7 +369,9 @@ function OwnerSales() {
                     </div>
 
                 </form>
-            </div>
+            </div>,
+            document.body
+            )}
 
             {/* Stats */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

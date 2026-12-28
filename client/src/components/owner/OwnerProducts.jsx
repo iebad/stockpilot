@@ -152,22 +152,22 @@ const OwnerProducts = () => {
 
         <div className="space-y-6">
 
-          {productForm && createPortal(            
+          {createPortal(            
             <div
-                className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${productForm ? "visible" : "invisible"} `}
               >
              {/* Backdrop */}
-             <div
-               className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity h-screen ${
-                 productForm ? "opacity-100" : "opacity-0"
-               }`}
-               onClick={() => setProductForm(false)}
-             ></div>
+                <div
+                    className={`absolute inset-0 h-screen bg-black/50 backdrop-blur-sm transition-opacity duration-200 ${
+                        productForm ? "opacity-100" : "opacity-0"
+                    }`}
+                    onClick={() => setProductForm(false)}
+                ></div>
             
              {/* Form Modal */}
              <form
              onSubmit={addProduct}
-               className={`relative z-10 w-full max-w-md rounded-4xl dark:bg-zinc-950 bg-white p-7 shadow-2xl transition-all duration-200 ${
+               className={`relative z-10 w-full max-w-md rounded-4xl dark:bg-zinc-950 bg-white p-7 shadow-2xl transition-all duration-200  ${
                  productForm
                    ? "scale-100 opacity-100"
                    : "scale-95 opacity-0"
