@@ -98,28 +98,18 @@ const OwnerStaff = () => {
     };
 
     return (
-        <div className="space-y-8">
-
-            {/* Header */}
-            <div>
-                <h1 className="text-2xl font-bold text-gray-800">
-                    Staff Management
-                </h1>
-                <p className="text-gray-500 mt-1">
-                    Manage your employees and their permissions.
-                </p>
-            </div>
+        <div className="space-y-6">
 
             {/* Staff Form */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6">
-                <h2 className="text-lg font-semibold text-gray-800 mb-5">
+            <div className="bg-white dark:bg-zinc-950 rounded-4xl p-6">
+                <h2 className="text-2xl font-semibold text-[#050505] dark:text-[#f1f1f1] mb-5">
                     {editId ? "Update Staff" : "Add New Staff"}
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium dark:text-[#f1f1f1] text-[#050505] mb-2">
                             Full Name
                         </label>
                         <input
@@ -128,14 +118,14 @@ const OwnerStaff = () => {
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Enter staff name"
                             required
-                            className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700"
+                            className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                         />
                     </div>
 
                     {!editId && (
                         <>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium dark:text-[#f1f1f1] text-[#050505] mb-2">
                                     Email
                                 </label>
                                 <input
@@ -144,12 +134,12 @@ const OwnerStaff = () => {
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="Enter email address"
                                     required
-                                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700"
+                                    className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium dark:text-[#f1f1f1] text-[#050505] mb-2">
                                     Password
                                 </label>
                                 <input
@@ -158,29 +148,38 @@ const OwnerStaff = () => {
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Create password"
                                     required
-                                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700"
+                                    className="w-full px-4 py-3 border dark:text-[#f1f1f1] dark:border-[#363636] border-gray-300 rounded-full text-sm outline-none focus:border-[#019c59] focus:ring-2 focus:ring-[#019c5931] transition"
                                 />
                             </div>
                         </>
                     )}
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-3">
+                        <label className="block text-sm font-medium text-[#050505] dark:text-[#f1f1f1] mb-3">
                             Permissions
                         </label>
 
-                        <div className="flex flex-wrap gap-4">
+                        <div className="flex flex-col gap-2">
                             {["sales", "products", "analytics"].map((permission) => (
                                 <label
                                     key={permission}
-                                    className="flex items-center gap-2 text-sm text-gray-600 capitalize"
+                                    className="flex items-center font-light gap-2 dark:hover:text-[#f1f1f190] hover:text-[#05050590] w-fit cursor-pointer text-lg dark:text-[#f1f1f1] text-[#050505] capitalize"
                                 >
                                     <input
                                         type="checkbox"
                                         checked={permissions.includes(permission)}
                                         onChange={() => handlePermission(permission)}
-                                        className="accent-green-700"
+                                        className="peer sr-only"
                                     />
+                                    <span className="flex h-5 w-5 items-center justify-center rounded-full dark:bg-black/50 bg-[#f1f1f1] text-transparent transition-all duration-200 group-hover:border-[#019c59] peer-checked:border-[#019c59] peer-checked:bg-[#019c59] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#22B879]/50">
+                                      <svg
+                                        viewBox="0 0 12 10"
+                                        fill="none"
+                                        className="h-2.5 w-2.5 stroke-current stroke-2"
+                                      >
+                                        <path d="M1 5.2L4.2 8.4L11 1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                      </svg>
+                                    </span>
                                     {permission}
                                 </label>
                             ))}
@@ -194,7 +193,7 @@ const OwnerStaff = () => {
                     <div className="flex gap-3">
                         <button
                             type="submit"
-                            className="bg-green-800 text-white px-6 py-3 rounded-xl hover:bg-green-900"
+                            className="flex items-center gap-3 group cursor-pointer from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                         >
                             {editId ? "Update Staff" : "Create Staff"}
                         </button>
@@ -203,7 +202,7 @@ const OwnerStaff = () => {
                             <button
                                 type="button"
                                 onClick={handleCancel}
-                                className="border border-gray-300 px-6 py-3 rounded-xl text-gray-600"
+                                className="border cursor-pointer border-gray-300 px-6 py-3 rounded-full text-[#050505] dark:text-[#f1f1f1]"
                             >
                                 Cancel
                             </button>
@@ -214,10 +213,10 @@ const OwnerStaff = () => {
             </div>
 
             {/* Staff List */}
-            <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+            <div className="bg-white dark:bg-zinc-950 rounded-4xl overflow-hidden">
 
-                <div className="p-6 border-b border-gray-200">
-                    <h2 className="text-lg font-semibold text-gray-800">
+                <div className="p-6">
+                    <h2 className="text-2xl font-semibold text-[#050505] dark:text-[#f1f1f1]">
                         All Staff ({staff.length})
                     </h2>
                 </div>
@@ -231,7 +230,7 @@ const OwnerStaff = () => {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
-                            <thead className="bg-gray-50 text-sm text-gray-500">
+                            <thead className="bg-gray-50 dark:bg-black/50 text-sm text-gray-500">
                                 <tr>
                                     <th className="px-6 py-4">Name</th>
                                     <th className="px-6 py-4">Email</th>
@@ -240,33 +239,47 @@ const OwnerStaff = () => {
                                 </tr>
                             </thead>
 
-                            <tbody>
+                            <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                                 {staff.map((member) => (
-                                    <tr key={member._id} className="border-t border-gray-100">
-                                        <td className="px-6 py-4 font-medium text-gray-800">
+                                    <tr key={member._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition">
+                                        <td className="px-6 py-4 font-medium text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {member.name}
                                         </td>
 
-                                        <td className="px-6 py-4 text-gray-600">
+                                        <td className="px-6 py-4 dark:text-[#f1f1f1] font-light text-[#050505]">
                                             {member.email}
                                         </td>
-
-                                        <td className="px-6 py-4 text-gray-600 capitalize">
-                                            {member.permissions.join(", ") || "No permissions"}
+                                        <td className="px-6 py-4">
+                                            <div className="flex flex-wrap gap-1">
+                                                {member.permissions.length > 0 ? (
+                                                    member.permissions.map((permission, index) => (
+                                                        <span
+                                                            key={index}
+                                                            className="px-3 py-2 text-xs font-medium rounded-full bg-[#019c59]/10 text-[#019c59] dark:bg-[#145C48]/20 dark:text-[#019c59] capitalize"
+                                                        >
+                                                            {permission}
+                                                        </span>
+                                                    ))
+                                                ) : (
+                                                    <span className="text-sm text-gray-500">
+                                                        No permissions
+                                                    </span>
+                                                )}
+                                            </div>
                                         </td>
 
                                         <td className="px-6 py-4">
-                                            <div className="flex gap-3">
+                                            <div className="flex gap-2">
                                                 <button
-                                                    onClick={() => handleEdit(member)}
-                                                    className="text-green-700 font-medium hover:text-green-900"
+                                                    onClick={() => {handleEdit(member), window.scrollTo({ top : 0, behavior : "smooth"})}}
+                                                    className="bg-blue-600 text-sm cursor-pointer py-2 px-4 rounded-full text-white"
                                                 >
                                                     Edit
                                                 </button>
 
                                                 <button
                                                     onClick={() => handleDelete(member._id)}
-                                                    className="text-red-600 font-medium hover:text-red-800"
+                                                    className="bg-red-500 text-sm cursor-pointer py-2 px-4 rounded-full text-white"
                                                 >
                                                     Delete
                                                 </button>

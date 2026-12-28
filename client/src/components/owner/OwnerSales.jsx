@@ -483,7 +483,7 @@ function OwnerSales() {
                         <tbody className="divide-y dark:divide-[#0f0f0f] divide-gray-100">
                             {filterSales.length > 0 ? (
                                 filterSales.map((sale) => (
-                                    <tr key={sale._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition"    >
+                                    <tr key={sale._id} className="dark:hover:bg-[#0505053f] hover:bg-gray-50 transition">
                                         <td className="px-6 py-4 text-sm dark:text-[#f1f1f1] text-[#050505]">
                                             {sale._id.slice(-6).toUpperCase()}
                                         </td>
