@@ -163,7 +163,7 @@ const OwnerNavbar = ({ notifications = [] }) => {
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
-                  className="w-12 h-12 rounded-full bg-slate-200 text-[#066649] shrink-0"
+                  className="w-12 h-12 rounded-full bg-slate-200 text-[#019c59] shrink-0"
                 >
                   {/* Head */}
                   <circle cx="12" cy="9.5" r="4" />

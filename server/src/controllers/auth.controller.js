@@ -40,7 +40,12 @@ const uploadProfilePicture = async (req, res) => {
             return res.status(404).json({ Error : "User Not Found"});
         };
 
-        user.profilePicture = req.file.path;
+        if(req.file){
+            user.profilePicture = req.file.path;
+        } else if (req.body?.profilePicture === "") {
+            user.profilePicture = "";
+        }
+
 
         await user.save();
 
