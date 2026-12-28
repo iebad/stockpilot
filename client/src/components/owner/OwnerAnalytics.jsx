@@ -1,8 +1,6 @@
 
 import { useEffect, useState } from "react";
 import {
-    LineChart,
-    Line,
     XAxis,
     YAxis,
     Tooltip,
@@ -11,7 +9,9 @@ import {
     PieChart,
     Pie,
     Cell,
-    Legend
+    Legend,
+    Area,
+    AreaChart
 } from "recharts";
 
 import api from "../../services/api";
@@ -20,10 +20,12 @@ import {
     DollarSign,
     Package,
     TrendingUp,
-    AlertTriangle
+    AlertTriangle,
 } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 function OwnerAnalytics() {
+    const { key: routeKey } = useLocation();
     const [revenue, setRevenue] = useState([]);
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -73,61 +75,55 @@ function OwnerAnalytics() {
             total + product.price * product.quantity,
         0
     );
+    const inStock = products.filter(p => p.status === "In Stock").length
+const lowStock = products.filter(p => p.status === "Low Stock").length
+const OutOfStock = products.filter(p => p.status === "Out of Stock").length
+const total = Math.max(products.length, 1);
 
-    const lowStock = products.filter(
-        (product) => product.status === "Low Stock"
-    ).length;
-
-    const outOfStock = products.filter(
-        (product) => product.status === "Out of Stock"
-    ).length;
-
-    const inStock = products.filter(
-        (product) => product.status === "In Stock"
-    ).length;
-
-    const stockData = [
-        { name: "In Stock", value: inStock },
-        { name: "Low Stock", value: lowStock },
-        { name: "Out of Stock", value: outOfStock }
-    ];
-
-    const stockColors = ["#22c55e", "#f59e0b", "#ef4444"];
+const items = [
+    {
+        label: "In Stock",
+        count: inStock,
+        bg: "bg-[#019c59]",
+        arch : "from-white/35 via-white/15 to-transparent",
+    },
+    {
+        label: "Low Stock",
+        count: lowStock,
+        bg: "bg-zinc-950",
+        arch : "from-white/35 via-white/15 to-transparent",
+    },
+    {
+        label: "Out of Stock",
+        count: OutOfStock,
+        bg: "bg-red-600/90",
+        arch : "from-white/35 via-white/15 to-transparent",
+    },
+]
 
     const stats = [
         {
             title: "Total Revenue",
             value: `Rs. ${totalRevenue.toLocaleString()}`,
-            icon: DollarSign,
-            color: "bg-green-100 text-green-600"
+            icon: DollarSign
         },
         {
             title: "Total Products",
             value: totalProducts.toLocaleString(),
-            icon: Package,
-            color: "bg-blue-100 text-blue-600"
+            icon: Package
         },
         {
             title: "Stock Value",
             value: `Rs. ${stockValue.toLocaleString()}`,
-            icon: TrendingUp,
-            color: "bg-purple-100 text-purple-600"
+            icon: TrendingUp
         },
         {
             title: "Low / Out of Stock",
-            value: `${lowStock + outOfStock}`,
-            icon: AlertTriangle,
-            color: "bg-orange-100 text-orange-600"
+            value: `${lowStock + OutOfStock}`,
+            icon: AlertTriangle
         }
     ];
 
-    if (loading) {
-        return (
-            <div className="flex justify-center items-center min-h-64">
-                <p className="text-gray-500">Loading analytics...</p>
-            </div>
-        );
-    }
 
     if (error) {
         return (
@@ -139,18 +135,6 @@ function OwnerAnalytics() {
 
     return (
         <div className="space-y-6">
-
-            {/* Header */}
-            <div>
-                <h1 className="text-2xl font-bold text-gray-800">
-                    Analytics
-                </h1>
-
-                <p className="text-gray-500 mt-1">
-                    Monitor your business performance and inventory.
-                </p>
-            </div>
-
             {/* Statistics Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
 
@@ -160,23 +144,23 @@ function OwnerAnalytics() {
                     return (
                         <div
                             key={index}
-                            className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm"
+                            className="dark:bg-zinc-950 bg-white rounded-4xl p-5 shadow-sm"
                         >
+                        <div>
                             <div className="flex items-center justify-between">
-
-                                <div>
-                                    <p className="text-sm text-gray-500">
+                                    <p className="text-sm text-[#050505] dark:text-[#f1f1f1]">
                                         {stat.title}
                                     </p>
-
-                                    <h2 className="text-xl font-bold text-gray-800 mt-2">
-                                        {stat.value}
-                                    </h2>
-                                </div>
-
-                                <div className={`p-3 rounded-xl ${stat.color}`}>
+                                    
+                                <div className={`p-2 rounded-xl dark:bg-black/50 dark:text-[#f1f1f1] text-[#050505] bg-gray-50`}>
                                     <Icon size={22} />
                                 </div>
+
+                                </div>
+                                    <h2 className="text-4xl font-bold text-[#050505] dark:text-[#f1f1f1] mt-2">
+                                        {stat.value}
+                                    </h2>
+
 
                             </div>
                         </div>
@@ -189,10 +173,10 @@ function OwnerAnalytics() {
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
 
                 {/* Revenue Chart */}
-                <div className="xl:col-span-2 bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                <div className="xl:col-span-2 dark:bg-zinc-950 bg-white rounded-4xl p-5 shadow-sm">
 
                     <div className="mb-6">
-                        <h2 className="text-lg font-semibold text-gray-800">
+                        <h2 className="text-2xl font-semibold text-[#050505] dark:text-[#f1f1f1]">
                             Revenue Overview
                         </h2>
 
@@ -202,134 +186,143 @@ function OwnerAnalytics() {
                     </div>
 
                     {revenue.length === 0 ? (
-                        <div className="h-72 flex items-center justify-center text-gray-400">
+                        <div className="h-72 text-sm flex items-center justify-center text-gray-400">
                             No revenue data available yet.
                         </div>
                     ) : (
-                        <div className="w-full h-72">
+    <div className="h-68">
 
+        {revenue.length === 0 ? (
+            <div className="h-full flex items-center justify-center">
+                <p className="text-gray-400 text-sm">
+                    No revenue data available yet.
+                </p>
+            </div>
+        ) : (
+                        <div className="w-full h-72">
+{revenue.length > 0 && (
+                    <div key={routeKey} className="animate-chart-reveal h-full w-full">
                             <ResponsiveContainer width="100%" height="100%">
-                                <LineChart data={revenue}>
+                                <AreaChart data={revenue}>
+                                    <defs>
+                                      <linearGradient id="strokeBottomGlow" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stopColor="#019c59" stopOpacity={0.5} />
+                                        <stop offset="100%" stopColor="#019c59" stopOpacity={0} />
+                                      </linearGradient>
+                                    </defs>
 
                                     <CartesianGrid
-                                        strokeDasharray="3 3"
-                                        vertical={false}
+                                          stroke="#6a7282"
+                                          strokeWidth={0.5}
+                                          strokeOpacity={0.7}
+                                          strokeDasharray="4 4"
                                     />
 
                                     <XAxis
                                         dataKey="date"
                                         tick={{ fontSize: 11 }}
+                                        axisLine={false}
+                                        tickLine={false}
                                     />
 
                                     <YAxis
                                         tickFormatter={(value) =>
-                                            value >= 1000
+                                            value >= 1000000000
+                                                ? `${value / 1000000000}B`
+                                                : value >= 1000000
+                                                ? `${value / 1000000}M`
+                                                : value >= 1000
                                                 ? `${value / 1000}k`
                                                 : value
                                         }
                                         tick={{ fontSize: 11 }}
+                                        axisLine={false}
+                                        tickLine={false}
                                     />
 
                                     <Tooltip
                                         formatter={(value) =>
                                             `Rs. ${Number(value).toLocaleString()}`
                                         }
+                                        contentStyle={{
+                                            backgroundColor: "white",
+                                            borderColor : "#f1f1f1",
+                                            borderRadius: "17px",
+                                        }}
+                                        cursor={{ className : "dark:stroke-[#f1f1f1] stroke-[#050505]", strokeWidth : '1'}}
+                                        isAnimationActive={true}
+                                        animationDuration={200}
+                                        animationEasing="ease-in-out"
                                     />
 
-                                    <Line
+                                    <Area
                                         type="monotone"
                                         dataKey="revenue"
-                                        stroke="#2563eb"
+                                        stroke="#019c59"
                                         strokeWidth={3}
-                                        dot={{ r: 4 }}
+                                        dot={{ r: 2 , opacity : 0.5}}
                                         activeDot={{ r: 6 }}
+                                        fillOpacity={1}
+                                        fill="url(#strokeBottomGlow)"
                                     />
+                                    
 
-                                </LineChart>
+                                </AreaChart>
                             </ResponsiveContainer>
+                    </div>
+)}
 
                         </div>
+        )}
+
+    </div>
                     )}
 
                 </div>
 
                 {/* Stock Distribution */}
-                <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+<div>
 
-                    <h2 className="text-lg font-semibold text-gray-800">
-                        Stock Distribution
-                    </h2>
+<div className="dark:bg-zinc-950 bg-white rounded-4xl p-6 shadow-sm">
+    <h3 className="font-semibold text-2xl dark:text-[#f1f1f1] text-[#050505]">
+        Inventory Status
+    </h3>
 
-                    <p className="text-sm text-gray-500 mt-1">
-                        Current inventory status.
-                    </p>
+    <p className="text-sm text-gray-500 mt-1">
+        Products stock summary
+    </p>
+</div>
+    <div className="grid-cols-3 grid gap-2">
+        {items.map((item) => {
+            const pct = item.count === 0 ? 0 : Math.max(18, Math.round((item.count / total) * 78));
+            return (
+                <div key={item.label}
+                className={`relative flex h-full min-h-75 shadow-sm mt-2 flex-col items-center overflow-hidden rounded-4xl px-3 pt-5 text-[#f1f1f1] ${item.bg}`}
+                >
+                    <span className="relative z-10 text-4xl text-[#f1f1f1]">
+                        {item.count}
+                    </span>
+                    <span className="relative z-10 text-sm text-[#f1f1f1] text-center"
+                    >{item.label}</span>
+                    <div
+                    style={{height: `${pct}%`}}
+                    className={`absolute bottom-0 -translate-x-1/2 rounded-t-full bg-linear-to-b left-1/2 w-[62%] transition-all duration-500 ${item.arch}`}
+                    >
 
-                    {totalProducts === 0 ? (
-                        <div className="h-64 flex items-center justify-center text-gray-400">
-                            No products available.
-                        </div>
-                    ) : (
-                        <>
-                            <div className="w-full h-64">
-
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <PieChart>
-
-                                        <Pie
-                                            data={stockData}
-                                            dataKey="value"
-                                            nameKey="name"
-                                            cx="50%"
-                                            cy="50%"
-                                            outerRadius={85}
-                                            innerRadius={55}
-                                            paddingAngle={3}
-                                        >
-                                            {stockData.map((entry, index) => (
-                                                <Cell
-                                                    key={entry.name}
-                                                    fill={stockColors[index]}
-                                                />
-                                            ))}
-                                        </Pie>
-
-                                        <Tooltip />
-                                        <Legend />
-
-                                    </PieChart>
-                                </ResponsiveContainer>
-
-                            </div>
-
-                            <div className="space-y-3 mt-2">
-
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-gray-500">In Stock</span>
-                                    <span className="font-semibold">{inStock}</span>
-                                </div>
-
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-gray-500">Low Stock</span>
-                                    <span className="font-semibold">{lowStock}</span>
-                                </div>
-
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-gray-500">Out of Stock</span>
-                                    <span className="font-semibold">{outOfStock}</span>
-                                </div>
-
-                            </div>
-                        </>
-                    )}
-
+                    </div>
                 </div>
+            )
+        })}
+
+    </div>
+</div>
 
             </div>
 
             {/* Inventory Summary */}
-            <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+            <div className="bg-white dark:bg-zinc-950 rounded-4xl p-5 shadow-sm">
 
-                <h2 className="text-lg font-semibold text-gray-800">
+                <h2 className="text2xl dark:text-[#f1f1f1] font-semibold text-[#050505]">
                     Inventory Summary
                 </h2>
 
@@ -339,22 +332,22 @@ function OwnerAnalytics() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
 
-                    <div className="bg-gray-50 rounded-lg p-4">
-                        <p className="text-sm text-gray-500">
+                    <div className="bg-gray-50 dark:bg-black/50 rounded-3xl p-5">
+                        <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">
                             Total Stock Units
                         </p>
 
-                        <h3 className="text-2xl font-bold text-gray-800 mt-2">
+                        <h3 className="text-4xl font-bold text-[#050505] dark:text-[#f1f1f1] mt-4">
                             {totalStock.toLocaleString()}
                         </h3>
                     </div>
 
-                    <div className="bg-gray-50 rounded-lg p-4">
-                        <p className="text-sm text-gray-500">
+                    <div className="bg-gray-50 dark:bg-black/50 rounded-3xl p-5">
+                        <p className="text-sm dark:text-[#f1f1f1] text-[#050505]">
                             Total Inventory Value
                         </p>
 
-                        <h3 className="text-2xl font-bold text-gray-800 mt-2">
+                        <h3 className="text-4xl font-bold text-[#050505] dark:text-[#f1f1f1] mt-4">
                             Rs. {stockValue.toLocaleString()}
                         </h3>
                     </div>

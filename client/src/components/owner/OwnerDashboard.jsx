@@ -153,7 +153,7 @@ const items = [
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
 {/* Sales Overview */}
-<div className="xl:col-span-2 dark:bg-zinc-950 bg-white shadow-md rounded-4xl p-6">
+<div className="xl:col-span-2 dark:bg-zinc-950 bg-white shadow-sm rounded-4xl p-6">
 
     <div className="mb-6">
         <h3 className="font-semibold text-2xl text-[#050505] dark:text-[#f1f1f1]">
@@ -256,7 +256,7 @@ const items = [
                 {/* Inventory status */}
 <div>
 
-<div className="dark:bg-zinc-950 bg-white rounded-4xl p-6 shadow-md">
+<div className="dark:bg-zinc-950 bg-white rounded-4xl p-6 shadow-sm">
     <h3 className="font-semibold text-2xl dark:text-[#f1f1f1] text-[#050505]">
         Inventory Status
     </h3>
@@ -270,7 +270,7 @@ const items = [
             const pct = item.count === 0 ? 0 : Math.max(18, Math.round((item.count / total) * 78));
             return (
                 <div key={item.label}
-                className={`relative flex h-full min-h-75 shadow-md mt-2 flex-col items-center overflow-hidden rounded-4xl px-3 pt-5 text-[#f1f1f1] ${item.bg}`}
+                className={`relative flex h-full min-h-75 shadow-sm mt-2 flex-col items-center overflow-hidden rounded-4xl px-3 pt-5 text-[#f1f1f1] ${item.bg}`}
                 >
                     <span className="relative z-10 text-4xl text-[#f1f1f1]">
                         {item.count}
@@ -293,7 +293,7 @@ const items = [
             </div>
 
             {/* Recent activity */}
-            <div className="bg-white dark:bg-zinc-950 shadow-md rounded-4xl mt-12 overflow-hidden">
+            <div className="bg-white dark:bg-zinc-950 shadow-sm rounded-4xl mt-12 overflow-hidden">
 
                 <div className="p-6 flex items-center justify-between">
                     <div>
