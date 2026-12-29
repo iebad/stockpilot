@@ -72,7 +72,7 @@ const OwnerSidebar = () => {
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
       <div
         onClick={() => setLogoutConfirmBtn(false)}
-        className="absolute inset-0 bg-black/30"
+        className="absolute inset-0 bg-black/30 backdrop-blur-sm"
       />
       <div className="relative z-10 flex h-60 w-80 flex-col justify-center rounded-4xl bg-white text-black shadow-2xl">
         {error ? (

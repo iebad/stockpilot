@@ -4,6 +4,7 @@ import api from "../../services/api";
 const OwnerProfile = () => {
   const [currentPicture, setCurrentPicture] = useState("");
   const [profilePicture, setProfilePicture] = useState("");
+  const [removeProfilePicture, setRemoveProfilePicture] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
@@ -13,6 +14,7 @@ const OwnerProfile = () => {
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [changed, setChanged] = useState(false);
   const [pfpChanged, setPfpChanged] = useState(false);
+  const [savingChanges, setSavingChanges] = useState(false);
 
 
   const [passwordChangedMessage, setPasswordChangedMessage] = useState("");
@@ -33,19 +35,15 @@ const OwnerProfile = () => {
   }, []);
 
 
-const handleRemove = async (e) => {
-  e.preventDefault();
+// const handleRemove = async (e) => {
+//   e.preventDefault();
 
-  try {
-    await api.put("/api/profile-picture", {
-      profilePicture: "",
-    });
+//   try {
 
-    setPfpChanged(true);
-  } catch (error) {
-    console.error(error.message);
-  }
-};
+//   } catch (error) {
+//     console.error(error.message);
+//   }
+// };
 
 
 
@@ -53,12 +51,20 @@ const handleForm = async (e) => {
   e.preventDefault();
 
   try {
+    setSavingChanges(true);
     if (profilePicture) {
       const formData = new FormData();
       formData.append("ProfilePicture", profilePicture);
       await api.put("/api/profile-picture", formData);
       setProfilePicture(null);
+    } else if (removeProfilePicture) {
+      await api.put("/api/profile-picture", {
+        profilePicture: "",
+      });
+      setRemoveProfilePicture(false);
+      setPfpChanged(true);
     }
+
 
     await api.patch("/api/profile/update-info", {
       name,
@@ -71,6 +77,8 @@ const handleForm = async (e) => {
 
   } catch (error) {
     console.error(error);
+  } finally {
+    setSavingChanges(false);
   }
 };
 
@@ -144,13 +152,18 @@ const handleForm = async (e) => {
           <div className="flex flex-col gap-2">
                 <label
                   htmlFor="profilePicture"
-                  className="flex items-center gap-3 group cursor-pointer from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
+                  className="flex w-fit items-center gap-3 group cursor-pointer from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg shadow-[#145C48]/20"
                   >
                   Choose Image
                 </label>
                 <label
-                  className="border cursor-pointer border-gray-300 px-6 py-3 rounded-full text-[#050505] dark:text-[#f1f1f1]"
-                  onClick={handleRemove}
+                  className="border w-fit cursor-pointer border-gray-300 px-6 py-3 rounded-full text-[#050505] dark:text-[#f1f1f1]"
+                  onClick={() => {
+                    setChanged(true);
+                    setPfpChanged(true);
+                    setRemoveProfilePicture(true);
+                    setProfilePicture(null);
+                  }}
                 >
                   Remove Image
                 </label>
@@ -216,10 +229,10 @@ const handleForm = async (e) => {
         <div className="flex justify-end pt-5">
             <button
                 type="submit"
-                disabled={!changed || !name || !email}
-                className="flex items-center gap-3 group cursor-pointer from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg disabled:opacity-50 disabled:cursor-default shadow-[#145C48]/20"
+                disabled={!changed || !name || !email || savingChanges}
+                className={`flex items-center gap-3 group cursor-pointer from-[#00b365] via-[#008048] via-65% to-[#005a33] bg-linear-to-tr text-white px-7 py-4 rounded-full font-light transition shadow-lg disabled:opacity-50 disabled:cursor-default shadow-[#145C48]/20 ${savingChanges && "opacity-50 cursor-no-drop"}`}
             >
-              Save Changes
+              {savingChanges ? "Saving..." : "Save Changes"}
             </button>
         </div>
 

@@ -1,5 +1,5 @@
 
-import { Search, Plus, DollarSign, ShoppingCart, ArrowLeftRight, ArrowRight, ChevronDown } from "lucide-react";
+import { Search, Plus, DollarSign, ShoppingCart, ArrowLeftRight, ArrowRight, ChevronDown, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import { createPortal } from "react-dom";
@@ -10,6 +10,8 @@ function OwnerSales() {
     const [products, setProducts] = useState([]);
 
     const [saleForm, setSaleForm] = useState(false);
+
+    const [cancelSales, setCancelSales] = useState(null);
 
     const [customerName, setCustomerName] = useState("");
     const [paymentMethod, setPaymentMethod] = useState("Cash");
@@ -79,14 +81,18 @@ function OwnerSales() {
       getSales();
     }, []);
 
-    const salesCancel = async (saleId) => {
-      const confirmCancel = window.confirm("Are You Sure You Want to Delete This Sale?");
+    const salesCancel = async () => {
+        if(!cancelSales) return;
+      try {
+          await api.patch(`/api/cancel-sales/${cancelSales}`);
+              setSales((prev) =>
+      prev.map((sale) => sale._id === cancelSales ? { ...sale, status: "Cancelled" } : sale)
+    );
+          setCancelSales(null)
+      } catch (error) {
+        console.error(error.message);
+      }
 
-      if(!confirmCancel) return;
-
-      await api.patch(`/api/cancel-sales/${saleId}`);
-
-      window.location.reload();
 
     }
     
@@ -124,6 +130,38 @@ function OwnerSales() {
     );
 
     return (
+        <>
+              {cancelSales && createPortal(
+        <div className="fixed top-0 left-0 z-90 w-full h-full">
+          <div className="flex flex-col w-full h-full justify-center">
+          <div className="bg-black/50 backdrop-blur-sm w-full h-full"
+          onClick={() => {
+            setCancelSales(null)
+          }}
+          />
+            <div className="dark:bg-zinc-950 bg-white absolute rounded-4xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-5 flex flex-col items-center">
+                <Trash size={30} color="#fb2c36"/>
+                <h3 className="dark:text-[#f1f1f1] text-[#050505] text-2xl text-center my-3">Confirm Sales Cancellation</h3>
+                <p className="text-gray-500 text-sm text-center mb-4">Are you sure you want to cancel this sales? <br />
+                This action cannot be undone.
+                </p>
+                <div className="flex justify-center gap-2 my-2">
+                  <button
+                  className="border border-red-500 cursor-pointer hover:bg-red-500 hover:text-[#f1f1f1] transition-all text-red-500 px-10 py-2 rounded-full"
+                  onClick={() => {
+                    setCancelSales(null)
+                  }}
+                  >Cancel</button>
+                  <button
+                  className="bg-red-500 cursor-pointer text-[#f1f1f1] px-10 py-2 rounded-full"
+                  onClick={salesCancel}
+                  >Delete</button>
+                </div>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
         <div className="space-y-6">
             {/* New Sale Popup */}
             {createPortal(
@@ -532,8 +570,10 @@ function OwnerSales() {
                                             {new Date(sale.createdAt).toLocaleDateString()}
                                         </td>
                                         <td>
-                                        <button
-                                        onClick={() => salesCancel(sale._id)}
+                                        <button             
+                                        onClick={() => {
+                                            setCancelSales(sale._id)
+                                        }}
                                         disabled={sale.status === "Cancelled"}
                                         className="w-27 mx-4 px-3 my-4 py-2 text-sm text-white rounded-full"
                                         style={{backgroundColor : sale.status === "Cancelled" ? "#fb2c3650" : "#fb2c36", cursor : sale.status === "Cancelled" ? "no-drop" : "pointer"}}
@@ -578,6 +618,7 @@ function OwnerSales() {
             </div>
 
         </div>
+        </>
     );
 }
 
