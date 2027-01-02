@@ -20,6 +20,7 @@ import ResetPassword from './pages/auth/ResetPassword'
 import OwnerStaff from './components/owner/OwnerStaff'
 import OwnerSettings from './components/owner/OwnerSettings'
 import Preloader from './components/Preloader'
+import GuestRoute from './components/GuestRoute'
 
 const App = () => {
   return (
@@ -32,11 +33,13 @@ const App = () => {
             <Route path='/features' element={<FeaturePage />} />
             <Route path='/about' element={<AboutPage /> } />
             <Route path='/contact' element={<ContactPage />} />
-            <Route path='/register' element={<RegisterPage />} />
-            <Route path='/login' element={<LoginPage /> } />
-            <Route path='/forgot-password' element={ <ForgotPassword />} />
-            <Route path='/verify-otp' element={<VerifyOTP />} />
-            <Route path='/reset-password' element={<ResetPassword />} />
+            <Route element={<GuestRoute />}>
+                <Route path='/register' element={<RegisterPage />} />
+                <Route path='/login' element={<LoginPage /> } />
+                <Route path='/forgot-password' element={ <ForgotPassword />} />
+                <Route path='/verify-otp' element={<VerifyOTP />} />
+                <Route path='/reset-password' element={<ResetPassword />} />
+            </Route>
         </Route>
 
 

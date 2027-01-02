@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import api from '../../services/api'
 import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 
 const RegisterForm = () => {
     const registerUser = async (e) => {
@@ -22,6 +23,7 @@ const RegisterForm = () => {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
 
     const [error, setError] = useState("")
@@ -113,8 +115,9 @@ const RegisterForm = () => {
                         Password
                     </label>
 
+                <div className='relative'>
                     <input
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         id="password"
                         name="password"
                         placeholder="Create a password"
@@ -126,7 +129,15 @@ const RegisterForm = () => {
                             setPassword(e.target.value)
                         }}
                     />
-
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                </div>
                     <p className="mt-2 text-xs text-gray-400">
                         Use at least 8 characters.
                     </p>

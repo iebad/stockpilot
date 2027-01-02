@@ -30,7 +30,7 @@ const Footer = () => {
 
         <WordmarkFooter
         name="STOCKPILOT"
-        year={2026}
+        year={new Date().getFullYear()}
         description="A smarter way to manage your inventory and grow your business."
         email="support@stockpilot.com"
         status="All systems normal"

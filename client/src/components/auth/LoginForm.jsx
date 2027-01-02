@@ -1,4 +1,5 @@
 import api from '../../services/api'
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -7,6 +8,7 @@ const LoginForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
@@ -87,9 +89,9 @@ const LoginForm = () => {
                     >
                         Password
                     </label>
-
+                <div className='relative'>
                     <input
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         id="password"
                         name="password"
                         placeholder="password"
@@ -100,6 +102,15 @@ const LoginForm = () => {
                           setPassword(e.target.value);
                         }}
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                    </div>
                 </div>
 
                 {/* Remember Me & Forgot Password */}
